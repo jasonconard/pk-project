@@ -21,7 +21,7 @@ Le menu prend **tout l'écran**, comme dans un RPG.
 
 | Rubrique | Ce qu'elle montre |
 |---|---|
-| **Équipe** | une carte par membre : portrait, niveau, PV, PM, son état, ce qu'il porte ; les places libres. Toucher un membre ouvre sa fiche ([24](24-menu-equipe.md)) |
+| **Équipe** | une carte par membre : portrait, niveau, PV, PM, son état, ce qu'il porte ; les places libres. Toucher un membre montre sa fiche : stats, équipement à changer, éléments, armes, compétences ([24](24-menu-equipe.md)) |
 | **Sac** | les objets portés ([23](23-sac.md)) |
 | **Liens** | une carte par lien noué, le plus fort d'abord : portrait, nom, niveau, points vers le niveau suivant, ce que le lien apporte |
 | **Agenda** | le mois (aujourd'hui en doré, un petit carré de couleur sous chaque jour spécial ; les flèches changent de mois), les moments de la journée avec celui en cours, et les prochains jours spéciaux |
@@ -29,7 +29,7 @@ Le menu prend **tout l'écran**, comme dans un RPG.
 | **Sauver** | trois emplacements : où était le joueur, la date, l'heure, la météo et quand la partie a été sauvée. **Sauver ici**, **Charger**, **Écraser**, **Supprimer** ; ces trois derniers demandent un second appui (le bouton devient rouge) |
 | **Paramètres** | les réglages du joueur, ci-dessous |
 
-Le menu s'ouvre sur Équipe. Les sept rubriques sont des pages du menu. Seule la fiche d'un membre de l'équipe ouvre encore sa fenêtre d'avant ; la fermer ramène au menu.
+Le menu s'ouvre sur Équipe. Les sept rubriques sont des pages du menu : plus aucune fenêtre à part. Dans Équipe, Échap remonte d'un cran à la fois (la liste d'une place, la fiche, les cartes) avant de fermer le menu.
 
 Tant que le menu ou une de ses fenêtres est ouvert, le jeu attend.
 
@@ -63,7 +63,7 @@ Un outil qui essaie le jeu (combat simulé, donjon, variables, test) quitte l'é
 
 ## Dans le code
 
-- `game/game-menu/` : le menu plein écran (les rubriques, le titre, l'argent, les transitions) ; `menu-team/` sa page Équipe. `game/game-settings/` : sa page Paramètres. `game/bag/` : sa page Sac. `game/links/` : sa page Liens. `game/agenda/` : sa page Agenda. `game/map-plan/` : sa page Carte. `game/game-saves/` : sa page Sauver. La fiche d'un membre est encore la fenêtre `game/team/` (`GameComponent.openMember`, `closeTeam` ramène au menu).
+- `game/game-menu/` : le menu plein écran (les rubriques, le titre, l'argent, les transitions) ; `menu-team/` sa page Équipe. `game/game-settings/` : sa page Paramètres. `game/bag/` : sa page Sac. `game/links/` : sa page Liens. `game/agenda/` : sa page Agenda. `game/map-plan/` : sa page Carte. `game/game-saves/` : sa page Sauver. `menu-member/` : la fiche d'un membre, dans la page Équipe.
 - `core/_pixel.scss` : le thème ardoise et or (police, panneau), commun au combat et au jeu. Chiffres jamais en gras.
 - `assets/game/ui/` : les icônes des rubriques, dessinées avec PixelLab.
 - `game/debug-panel/` : le Debug, avec `game/shared/_menu-sheet.scss` ; `game/shared/menu-keys.ts` : le clavier pris par un menu ouvert.
@@ -71,4 +71,4 @@ Un outil qui essaie le jeu (combat simulé, donjon, variables, test) quitte l'é
 
 ## À venir
 
-La fiche d'un membre deviendra une page du menu, puis la boutique, les dialogues et les messages passeront en pixel art. Les boutons Courir, Action et le stick aussi.
+Hors du menu, il reste à passer en pixel art : la boutique, les dialogues et les messages, les bandeaux et les toasts, le choix d'un cadeau et des graines, le bandeau et la mini-carte du donjon, et sur l'écran de jeu les boutons Courir, Action et le stick.

@@ -155,8 +155,8 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
   `DatabaseStore.flowEdit`; its preview is a flat 2D scene drawn at a moment (`shared/flow-scene.ts`, pure).
 - Bag (`docs/editeur/23-sac.md`): Menu → Sac, `game/bag/` the menu's page (the item touched shown under the list), `model/bag.ts` (items carried by kind, `previewUse` /
   `useItem` outside a fight: heal, cure, `MemberProgress.statUps` raised for good, element experience; `dropItem`);
-  `game/shared/_item-sheet.scss` the look of the shop and the team window (`--accent`), until they are redrawn.
-- Team menu (`docs/editeur/24-menu-equipe.md`): Menu → Équipe, `game/team/` the window, `model/team.ts` (`memberCard`,
+  `game/shared/_item-sheet.scss` is now the shop's look only (`--accent`), until it is redrawn.
+- Team menu (`docs/editeur/24-menu-equipe.md`): Menu → Équipe, `game/game-menu/menu-team/` and `menu-member/`, `model/team.ts` (`memberCard`,
   `memberSheet`, `equipChoices`); the equipment worn in the game is `MemberProgress.equipment` (`party.ts`: `asWorn`
   gives the character wearing it — use it before `characterStats` / `wornItems` for a team member; `equip` swaps
   with the bag).
@@ -166,7 +166,8 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
   in (`animate.enter` / `animate.leave` `page-in` / `page-out`, every animation in `steps()` and off with reduced
   motion). Each rubric is a page (`menu-team/`, `bag/`, `links/`, `agenda/`, `map-plan/`,
   `game-saves/`, `game-settings/`; a page's host gets the class `page` and the menu's height: lay its blocks out from the
-  top, `align-content: start`); only a member's sheet is still the old window (`game/team/`, `GameComponent.openMember`). The clock is
+  top, `align-content: start`); a member's sheet is `menu-member/`, shown in the Équipe page (Escape steps back: slot
+  list, sheet, cards, then the menu). The clock is
   read only in the game (`weather-panel` `gameMode`). The engine's tools live in the editor: `game/debug-panel/` (the
   bar's Debug; `game/shared/_menu-sheet.scss`, `menu-keys.ts`). Never add an engine tool to the game's menu.
 - Map plan (`docs/editeur/25-carte.md`): Menu → Carte, `game/map-plan/` the menu's page, `model/map-plan.ts` (`drawMapPlan`: a
