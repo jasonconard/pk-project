@@ -44,7 +44,7 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
     (terrain, height, stairs, bucket strokes)),
     `map-storage` (maps in the browser), `game-map`, `scene`, `basic-mesh` (`makeModel`), `material`, `player`,
     `event` (`actionAt`, `armed`: enter / automatic events), `sequence` (plays the actions), `sfx` (synthesized sound
-    effects: games', fights', steps, creatures' voices; `playSound(id, preview, {pitch, gain})`), `game-music`, `game-saves` (saved game slots), `project-file` (`.pk`).
+    effects: games', fights', steps, creatures' voices; `playSound(id, preview, {pitch, gain})`), `sfx-fight` (the fights' sounds, each one built from moving filters, sliding tones, ringing metal: `FIGHT_SOUNDS`, a level per sound), `game-music`, `game-saves` (saved game slots), `project-file` (`.pk`).
   - `shared/model/`: `MapHelper` (chunks, bounds, `refreshModels`; `ChunkGround` the painted ground, water, reliefs and stairs;
     `mesh-fading` objects fading near the camera / see-through), `Terrain`, `GroundMesh`, `SceneMap`,
     `SceneBuilding`, `SceneModel`, `ModelChoice` (`MODEL_CHOICES`, palette thumbnails), `ModelInstances`,
@@ -70,6 +70,9 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
   shown, the pixel editor / weathers windows); `effects-editor/` (skills' and items' effects), `anim-field/` (an effect animation's fields and preview: skills, weapon types), `sheets/calendar-sheet/` (the game's calendar: the `calendar` table holds one row, shown without a list; `DbCalendar` in `database.ts`), `schedule-field/` (an NPC's schedule), `link-field/` (a social link: pace, bonuses or advantages, gifts; logic in `shared/links.ts`, points kept in `party.ts`), `walk-field/` (the walking sheet on the map, 16×24 × 4 directions × 3; `shared/walk-sheet.ts`; the player uses the team leader's, `game/shared/model/player-look.ts`), `learn-select/`,
   `pixel-editor/`, `sheet-editor/` (combat sprite sheets; format in `shared/sprite-sheet.ts`, docs/editeur/11-planches.md;
   drawn with PixelLab through the `planche-combat` skill),
+  `shared/skill-anim.ts` (a skill's effect animation: a strip, row 1 the effect, row 2 the projectile; made with PixelLab's
+  `vfx_workbench` and put in strips by `design-resources/animations-competences/build.mjs`; skill icons 16×16 from
+  `create_image_pixen`, kept in `design-resources/icones-competences/`),
   `stepper/`; `_popup.scss` the windows over it; `_sheets.scss` the sheets' shared fields (global, inside `app-database-editor`, in
   `styles.scss`). `shared/database.ts` (types, rules), `database-storage` (`pk-database`, else
   `assets/database/database.ts`), `party` (the team in the game being played: members, items, money).

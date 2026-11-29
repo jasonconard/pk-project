@@ -117,7 +117,30 @@ Ce que le combat lit dans la base :
 - **Sur la carte d'un donjon** : près d'un ennemi (moins de 7 à 8 cases), on entend sa voix de temps en temps, plus fort quand il voit l'équipe, et ses pas quand il marche ; plus on est loin, plus c'est faible.
 - **Un boss vaincu** (case « C'est un boss ») : son animation de mort passe au ralenti, il clignote en rouge, l'écran tremble pendant 2,6 secondes avec des explosions et son dernier rugissement, puis il s'efface lentement avant la fenêtre de victoire.
 
-Le son **Foudre** est fabriqué à part, comme le tonnerre de la météo : un claquement sec avec un ou deux échos, puis un grondement qui roule pendant une seconde et demie, jamais deux fois pareil.
+Chaque son de combat est fabriqué pour ce qu'il raconte, et n'est jamais deux fois tout à fait pareil :
+
+| Son | Ce qu'on entend |
+|---|---|
+| **Coup d'épée** | la lame qui siffle dans l'air, puis la coupe, sèche et tranchante |
+| **Coup lourd** | un grand geste plus grave, puis un choc sourd qui fait trembler |
+| **Coup** | un choc simple : un poing, une patte, une massue |
+| **Flèche** | la corde, le sifflement, puis la flèche plantée qui vibre |
+| **Coup paré** | métal contre métal, qui résonne |
+| **Sans effet** | un souffle dans le vide |
+| **Soin** | des clochettes douces qui montent, un scintillement |
+| **Renfort** | une force qui monte, puis qui brille |
+| **Feu** | une bouffée de flammes qui gonfle et retombe, le feu qui crépite tout du long et un peu après |
+| **Glace** | un craquement, des notes de verre, un souffle froid |
+| **Foudre** | un claquement sec avec un ou deux échos, puis un grondement qui roule, comme le tonnerre de la météo |
+| **Vent** | une rafale qui gonfle et siffle, deux lames d'air dedans |
+| **Terre** | le sol qui gronde, des rochers qui tombent l'un après l'autre, du gravier |
+| **Lumière** | un rayon qui monte, puis un accord clair qui reste |
+| **Ténèbres** | deux voix fausses et graves qui s'enfoncent, un souffle |
+| **Poison** | des bulles épaisses qui éclatent, comme dans la météo empoisonnée |
+| **Magie** | des étincelles qui grimpent, pour un sort sans élément |
+| **Ennemi vaincu** | l'air qui se referme, une voix qui tombe |
+
+Pour les écouter : Base de données → une compétence ou un type d'arme → la liste **Son** de son animation, ou l'action d'événement « Jouer un son ».
 
 Tous ces sons sont fabriqués par le jeu (pas de fichier), comme ceux de l'action « Jouer un son », où ils sont aussi proposés.
 - **Interrompre** : une **attaque forte** qui touche un combattant pendant qu'il charge sa compétence ou qu'il marche vers sa cible **annule** son action et le renvoie à 2/5 (« Interruption : Venin ») ; plus tôt sur la jauge, elle le **retarde** un peu. Celui qui se défend n'est pas interrompu. Les ennemis peuvent le faire aussi. Un point violet marque, dans la liste des cibles, ceux qu'on peut interrompre.
