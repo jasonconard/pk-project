@@ -28,13 +28,17 @@ Toute la carte est dessinée, même les morceaux loin du joueur.
 
 Tant que le menu du jeu ou une de ses fenêtres est ouvert (Sac, Équipe, Liens, Agenda, Carte, Sauver), le joueur, les ennemis, les événements et l'horloge attendent : aucun ennemi ne vient pendant qu'on lit le plan. Le décor reste animé (météo, objets qui bougent).
 
+## Dans un donjon
+
+Dans un donjon, la fenêtre ne montre pas le plan complet (il dévoilerait tout) : elle montre la **carte explorée**, la mini-carte du donjon en grand. Seuls les chemins déjà vus sont dessinés, et la liste devient « Sorties trouvées » : escalier, porte de salle, cristal de sauvegarde, passage. Voir [12-donjons](12-donjons.md), « La mini-carte ».
+
 ## Limites
 
-- Les portes de salle d'un donjon ne sont pas des passages : elles ne sont pas numérotées. La mini-carte de donjon viendra plus tard.
 - Un passage ne se touche pas pour voyager : le plan montre, il n'emmène pas.
 
 ## Dans le code
 
 - `game/map-plan/` : la fenêtre (le plan dans un canevas, les repères par-dessus).
 - `game/shared/model/map-plan.ts` : `drawMapPlan` dessine le plan d'une carte à partir de ses données seules (2 unités du monde par pixel) et liste ses passages.
+- `game/shared/model/dungeon-map.ts` : `exploredPlan`, la carte explorée d'un donjon donnée comme un plan.
 - `Game.held` (`GameService.setHeld`) : le jeu attend sous le menu et ses fenêtres.

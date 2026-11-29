@@ -65,6 +65,22 @@ Pour maîtriser le parcours, tout se pose dans l'éditeur de cartes, rien n'est 
 - **Sortir** : le cristal de sauvegarde, l'escalier du dernier étage, ou une défaite ramènent l'équipe là où elle est entrée, avec la météo du dehors.
 - **Les sauvegardes de partie** gardent le donjon : l'étage, les salles tirées, les coffres ouverts. Les coffres des étages faits à la main restent ouverts pour toujours ; ceux des étages générés, le temps de la visite.
 
+## La mini-carte
+
+Dans un donjon, un petit carré en haut à droite montre une carte simplifiée, une case de carte par case du sol. Rien à régler : le jeu la fait tout seul.
+
+- **Les chemins** : seulement la forme de là où l'on peut marcher. Le jeu la trouve à partir du sol (même niveau, escaliers, marche que l'on descend) et de ce que les objets bloquent. Un petit objet que l'on contourne ne ferme pas sa case.
+- **Elle se remplit en avançant** : on voit les cases à quelques pas autour de soi (5 cases), sans voir à travers les parois. Un bord sombre est une paroi, un bord en pointillé veut dire que le chemin continue.
+- **Les sorties aperçues sont signalées** : escalier (doré), porte de salle (violet), cristal de sauvegarde (bleu), passage vers une autre carte (vert d'eau). Les coffres fermés aussi ; un coffre ouvert disparaît de la carte.
+- **Le joueur** est la flèche orange, tournée du côté où il marche. La carte reste centrée sur lui.
+- **La toucher** ouvre Menu → Carte, qui montre la carte explorée en grand, avec la liste des sorties trouvées.
+- **Les ennemis** ne sont pas sur la carte.
+
+Ce que l'on a exploré est gardé :
+
+- sur une carte **faite à la main**, pour de bon : en revenant plus tard, la carte est déjà dessinée (elle est dans la partie sauvegardée) ;
+- sur un étage **généré**, le temps de l'étage : les salles sont tirées au hasard à chaque visite, leur carte s'efface en changeant d'étage ou en sortant. La mini-carte montre la salle où l'on est, et se souvient des salles déjà vues.
+
 ## Un exemple : la Grotte de cristal
 
 Le jeu contient un donjon complet, à ouvrir dans les éditeurs pour voir comment tout s'assemble :
@@ -98,6 +114,9 @@ Ouvrir une salle depuis le gestionnaire de cartes sert à la dessiner, pas à la
 | `game/shared/model/dungeon-object.ts` | Les objets de l'onglet Donjon (`dg:<sorte>`) et les ennemis sur la carte (`foe:<groupe>`), leurs images |
 | `game/shared/model/dungeon-state.ts` | Ce qui est gardé (`pk-dungeon`) : coffres ouverts, donjon en cours |
 | `game/dungeon-chip/` | Le bandeau du donjon |
+| `game/shared/model/dungeon-map.ts` | La mini-carte : les cases où l'on marche, ce que l'on voit, le dessin |
+| `game/shared/services/dungeon-map.service.ts` | Tient la mini-carte à jour ; les cases vues sont dans `pk-dungeon` (`explored`) |
+| `game/dungeon-map/` | Le carré de la mini-carte, en haut à droite |
 | `game/dungeon-try/` | Menu → Essayer un donjon (étage, équipe de test) |
 | `battle/team-setup/` | Le choix d'une équipe d'essai (aussi dans Simuler un combat) |
 | `src/assets/dungeon/*.png` | Les images des objets (dessinées avec PixelLab et à la main) |

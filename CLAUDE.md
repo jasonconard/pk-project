@@ -94,6 +94,9 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
   (`dg:<kind>` objects of the editor's Donjon tab, `foe:<group>` enemies, pictures in `src/assets/dungeon/`),
   `model/dungeon-state.ts` (`pk-dungeon`: chests opened, the run), `game/dungeon-chip/`, `game/dungeon-try/` (Menu →
   Essayer un donjon: straight into a floor, with a team made for the try (`battle/team-setup/`), `DungeonService.tryOut`);
+  the mini-map (`model/dungeon-map.ts`: walkable cells found on the ground's grid, cells seen around the player, drawn
+  simplified; `services/dungeon-map.service.ts`, `game/dungeon-map/` the corner; cells seen kept in `pk-dungeon`: for
+  good on a hand-made map, for the floor in generated rooms; Menu → Carte shows it in large, `exploredPlan`);
   an enemy's map sprite is `DbEnemy.walk` (`MapWalk`: 8 direction rows × step columns, drawn by `makeFoeMesh` /
   `setFoeFrame`); the database table `dungeons`
   (`sheets/dungeon-sheet/`); the `DUNGEON` instruction and `dungeon:<id>` teleports.
