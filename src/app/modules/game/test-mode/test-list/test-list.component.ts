@@ -26,7 +26,7 @@ import { loadMap } from "../../shared/services/map-storage";
 import { TestModeService } from "../../shared/services/test-mode.service";
 
 /**
- * Menu → Mode test (design/main-view.pen, Mode test): the named tests, each with Régler (its window) and Lancer (at its
+ * Debug → Mode test (design/main-view.pen, Mode test): the named tests, each with Régler (its window) and Lancer (at its
  * own spot), and Nouveau test (the game now, where the player is).
  */
 @Component({

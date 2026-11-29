@@ -41,7 +41,7 @@ import {
 import { gainGrowth, gainXp, knownSkills } from "./progress";
 
 /**
- * A member of a simulated fight's team (menu → Simuler un combat): its level and its levels in the elements (the
+ * A member of a simulated fight's team (Debug → Simuler un combat): its level and its levels in the elements (the
  * others as the character starts).
  */
 export interface SimMember {
@@ -238,7 +238,7 @@ export class BattleService {
   }
 
   /**
-   * The next fight is a simulation (menu → Simuler un combat) played by this team: nothing it changes is kept (the
+   * The next fight is a simulation (Debug → Simuler un combat) played by this team: nothing it changes is kept (the
    * team's progress, its items and money are put back as they were when it ends).
    */
   simulateNext(team: SimMember[], arena?: string): void {

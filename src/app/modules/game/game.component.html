@@ -96,7 +96,7 @@
       (pickArrival)="pickArrival()"
       (cancelPick)="cancelPick()"
       (ambiance)="openAmbiance()"
-      (settings)="menuOpen.set(true)"
+      (settings)="debugOpen.set(true)"
       (editorPanel)="openEditorPanel($event)"
       [modelsVersion]="modelsVersion()"
     />
@@ -189,18 +189,25 @@
   </div>
 }
 
+<!-- The game's menu and its settings: the player's own -->
 @if (menuOpen() && hud()) {
-  <game-menu
+  <game-menu (closed)="menuOpen.set(false)" (opened)="openEntry($event)" />
+}
+
+@if (settingsOpen()) {
+  <game-settings
     [version]="appVersion"
-    (closed)="menuOpen.set(false)"
-    (ambiance)="openAmbiance()"
+    (closed)="settingsOpen.set(false)"
     (releaseNotes)="openReleaseNotes()"
-    (saves)="openSaves()"
-    (agenda)="openAgenda()"
-    (links)="openLinks()"
-    (bag)="openBag()"
-    (team)="openTeam()"
-    (plan)="openPlan()"
+  />
+}
+
+<!-- The engine's debug panel (the editor's bar) -->
+@if (debugOpen() && hud()) {
+  <game-debug-panel
+    [version]="appVersion"
+    (closed)="debugOpen.set(false)"
+    (settings)="openSettings()"
     (variablesTest)="openVariablesTest()"
     (battleSim)="openBattleSim()"
     (testMode)="openTestList()"
@@ -211,12 +218,12 @@
 @if (dungeonTryOpen()) {
   <game-dungeon-try
     (closed)="dungeonTryOpen.set(false)"
-    (back)="backToMenu()"
+    (back)="backToDebug()"
   />
 }
 
 @if (testListOpen()) {
-  <game-test-list (closed)="testListOpen.set(false)" (back)="backToMenu()" />
+  <game-test-list (closed)="testListOpen.set(false)" (back)="backToDebug()" />
 }
 
 @if (testMode.request(); as request) {

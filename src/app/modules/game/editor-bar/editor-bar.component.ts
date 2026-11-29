@@ -56,7 +56,6 @@ import {
   LucidePlay,
   LucidePlus,
   LucideRedo2,
-  LucideSettings,
   LucideSquareMinus,
   LucideSquarePlus,
   LucideTrash,
@@ -64,6 +63,7 @@ import {
   LucideVariable,
   LucideX,
   LucideZap,
+  LucideBug,
 } from "@lucide/angular";
 import { MapManagerComponent } from "../map-manager/map-manager.component";
 import { Passage } from "../shared/model/Passage";
@@ -298,6 +298,7 @@ import { ActionZone, zoneSummary } from "../shared/model/action-zone";
 @Component({
   selector: "game-editor-bar",
   imports: [
+    LucideBug,
     MapManagerComponent,
     ZoneEditorComponent,
     LucideDynamicIcon,
@@ -331,7 +332,6 @@ import { ActionZone, zoneSummary } from "../shared/model/action-zone";
     LucidePlay,
     LucidePlus,
     LucideRedo2,
-    LucideSettings,
     LucideSquareMinus,
     LucideSquarePlus,
     LucideTrash,

@@ -137,8 +137,8 @@ export class WeatherPanelComponent {
   /** Music volume 0..1 (the songs of the music editor). */
   readonly musicVolume = input(0.6);
   /**
-   * Game mode: the clock (time of day, weather, temperature) shows, top left; touching it unfolds the ambiance tools
-   * under it. In the map editor, its more menu unfolds them (openAmbiance).
+   * Game mode: the clock (time of day, weather, temperature) shows, top left, and nothing can be changed: the
+   * ambiance belongs to the engine. In the map editor, its bar unfolds the ambiance tools (openAmbiance).
    */
   readonly gameMode = input(false);
   /** Air temperature (°C, rounded) and its color, shown on the clock. */
@@ -325,12 +325,6 @@ export class WeatherPanelComponent {
     this.ambianceOpen.set(true);
   }
 
-  protected toggleAmbiance(event: Event): void {
-    this.dropFocus(event);
-    this.panel.set(null);
-    this.ambianceOpen.update((open) => !open);
-  }
-
   protected openCatalog(event?: Event): void {
     if (event) {
       this.dropFocus(event);
@@ -437,7 +431,8 @@ export class WeatherPanelComponent {
   }
 
   private onKeyDown(ev: KeyboardEvent): void {
-    if (this.catalog().isOpen() || isTyping(ev)) {
+    // (in the game, the ambiance belongs to the engine: no shortcut changes it)
+    if (this.gameMode() || this.catalog().isOpen() || isTyping(ev)) {
       return;
     }
     const key = ev.key.toLowerCase();

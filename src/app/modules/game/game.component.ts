@@ -16,6 +16,7 @@ import {
   signal,
   untracked,
   viewChild,
+  WritableSignal,
 } from "@angular/core";
 import {
   isGameCovered,
@@ -55,7 +56,9 @@ import {
   WEATHER_CHOICES,
   WeatherType,
 } from "./shared/weather/Weather";
-import { GameMenuComponent } from "./game-menu/game-menu.component";
+import { DebugPanelComponent } from "./debug-panel/debug-panel.component";
+import { GameMenuComponent, MenuAction } from "./game-menu/game-menu.component";
+import { GameSettingsComponent } from "./game-settings/game-settings.component";
 import { GameSavesComponent } from "./game-saves/game-saves.component";
 import { AgendaComponent } from "./agenda/agenda.component";
 import { LinksComponent } from "./links/links.component";
@@ -114,7 +117,9 @@ import { ActionZone } from "./shared/model/action-zone";
     WeatherPanelComponent,
     EditorBarComponent,
     ReleaseNotesComponent,
+    DebugPanelComponent,
     GameMenuComponent,
+    GameSettingsComponent,
     GameSavesComponent,
     VariablesTestComponent,
     BattleSimComponent,
@@ -189,6 +194,10 @@ export class GameComponent {
   protected readonly editorPanel = signal<EditorPanel | null>(null);
   /** Game menu (button top right, or Escape; the editor's Réglages). */
   protected readonly menuOpen = signal(false);
+  /** Menu → Paramètres. */
+  protected readonly settingsOpen = signal(false);
+  /** The engine's debug panel, opened from the editor's bar. */
+  protected readonly debugOpen = signal(false);
   /** Version of the game (package.json): tells if the installed app (PWA) is up to date. */
   protected readonly appVersion = version;
   /** "What's new" dialog, opened from the version number, and by itself the first time a new version starts. */
@@ -210,10 +219,10 @@ export class GameComponent {
     id: string;
     context: EventContext;
   } | null>(null);
-  /** The variables test panel (menu → Test des variables). */
+  /** The variables test panel (Debug → Test des variables). */
   protected readonly variablesTestOpen = signal(false);
   protected readonly battleSimOpen = signal(false);
-  /** Menu → Mode test: the named tests. */
+  /** Debug → Mode test: the named tests. */
   protected readonly testListOpen = signal(false);
   protected readonly dungeonTryOpen = signal(false);
   protected readonly testMode = inject(TestModeService);
@@ -265,6 +274,7 @@ export class GameComponent {
     effect(() =>
       this.gameService.setHeld(
         this.menuOpen() ||
+          this.settingsOpen() ||
           this.savesOpen() ||
           this.agendaOpen() ||
           this.linksOpen() ||
@@ -317,6 +327,8 @@ export class GameComponent {
         !isGameCovered() &&
         this.playing() &&
         !this.menuOpen() &&
+        !this.settingsOpen() &&
+        !this.debugOpen() &&
         !this.releaseNotes() &&
         !this.savesOpen() &&
         !this.agendaOpen() &&
@@ -428,7 +440,7 @@ export class GameComponent {
   }
 
   protected openVariablesTest(): void {
-    this.menuOpen.set(false);
+    this.debugOpen.set(false);
     this.variablesTestOpen.set(true);
   }
 
@@ -441,19 +453,19 @@ export class GameComponent {
   }
 
   protected openTestList(): void {
-    this.menuOpen.set(false);
+    this.debugOpen.set(false);
     this.testListOpen.set(true);
   }
 
   protected openDungeonTry(): void {
-    this.menuOpen.set(false);
+    this.debugOpen.set(false);
     this.dungeonTryOpen.set(true);
   }
 
-  protected backToMenu(): void {
+  protected backToDebug(): void {
     this.testListOpen.set(false);
     this.dungeonTryOpen.set(false);
-    this.menuOpen.set(true);
+    this.debugOpen.set(true);
   }
 
   /** The editor's Tester: waiting for the tap on the map (pressed again: no more). */
@@ -466,23 +478,29 @@ export class GameComponent {
   }
 
   protected openBattleSim(): void {
-    this.menuOpen.set(false);
+    this.debugOpen.set(false);
     this.battleSimOpen.set(true);
   }
 
-  protected openLinks(): void {
+  /** An entry of the game's menu: the menu closes, its window opens. */
+  protected openEntry(action: MenuAction): void {
     this.menuOpen.set(false);
-    this.linksOpen.set(true);
+    const open: Record<MenuAction, WritableSignal<boolean>> = {
+      team: this.teamOpen,
+      bag: this.bagOpen,
+      links: this.linksOpen,
+      agenda: this.agendaOpen,
+      plan: this.planOpen,
+      saves: this.savesOpen,
+      settings: this.settingsOpen,
+    };
+    open[action].set(true);
   }
 
-  protected openBag(): void {
-    this.menuOpen.set(false);
-    this.bagOpen.set(true);
-  }
-
-  protected openTeam(): void {
-    this.menuOpen.set(false);
-    this.teamOpen.set(true);
+  /** The game's settings, from its menu or from the debug panel. */
+  protected openSettings(): void {
+    this.debugOpen.set(false);
+    this.settingsOpen.set(true);
   }
 
   protected openPlan(): void {
@@ -500,11 +518,6 @@ export class GameComponent {
     this.sequenceService.giftDone(gain);
   }
 
-  protected openAgenda(): void {
-    this.menuOpen.set(false);
-    this.agendaOpen.set(true);
-  }
-
   protected openSaves(): void {
     this.menuOpen.set(false);
     this.savesOpen.set(true);
@@ -512,7 +525,7 @@ export class GameComponent {
 
   protected openReleaseNotes(event?: Event): void {
     (event?.currentTarget as HTMLElement | undefined)?.blur();
-    this.menuOpen.set(false);
+    this.settingsOpen.set(false);
     this.releaseNotes.set(true);
   }
 
@@ -585,9 +598,8 @@ export class GameComponent {
     this.menuOpen.set(true);
   }
 
-  /** From the game menu or the editor's more menu: the ambiance tools unfold (top left). */
+  /** From the editor's bar: the ambiance tools unfold (top left). */
   protected openAmbiance(): void {
-    this.menuOpen.set(false);
     this.weatherPanel().openAmbiance();
   }
 

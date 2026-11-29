@@ -1,0 +1,219 @@
+<div class="backdrop" (click)="closed.emit()"></div>
+<section
+  class="sheet"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="debug-title"
+>
+  <span class="grip" aria-hidden="true"></span>
+  <header>
+    <h2 id="debug-title">Debug</h2>
+    <button
+      type="button"
+      class="close"
+      aria-label="Fermer"
+      title="Fermer (Échap)"
+      (click)="closed.emit()"
+    >
+      <svg lucideX></svg>
+    </button>
+  </header>
+
+  <div class="settings">
+    <button type="button" class="row" (click)="settings.emit()">
+      <svg lucideSettings class="row-icon"></svg>
+      <span class="row-text"
+        ><b>Paramètres du jeu</b
+        ><small>Plein écran, son, qualité graphique, nouveautés</small></span
+      >
+      <svg lucideChevronRight class="chevron"></svg>
+    </button>
+    <button
+      type="button"
+      class="row"
+      role="switch"
+      [attr.aria-checked]="teamFollows()"
+      (click)="toggleTeamFollows()"
+    >
+      <svg lucideUsers class="row-icon"></svg>
+      <span class="row-text">
+        <b>L'équipe me suit</b>
+        <small>{{ followersLabel() }}</small>
+      </span>
+      <span class="toggle" [class.on]="teamFollows()" aria-hidden="true"></span>
+    </button>
+    <button
+      type="button"
+      class="row"
+      role="switch"
+      [attr.aria-checked]="!!hud()?.diagnosticsOpen"
+      (click)="toggleDiagnostics()"
+    >
+      <svg lucideGauge class="row-icon"></svg>
+      <span class="row-text">
+        <b>Console de diagnostic</b>
+        <small
+          >Images par seconde, rendu
+          @if (hud()?.framePerSec; as fps) {
+            · {{ fps }} fps
+          }
+        </small>
+      </span>
+      <span
+        class="toggle"
+        [class.on]="!!hud()?.diagnosticsOpen"
+        aria-hidden="true"
+      ></span>
+    </button>
+    <button
+      type="button"
+      class="row"
+      [attr.aria-expanded]="projectOpen()"
+      (click)="toggleProject()"
+    >
+      <svg lucideFolderArchive class="row-icon"></svg>
+      <span class="row-text"
+        ><b>Projet de jeu</b
+        ><small>Cartes, modèles, musiques, variables : fichier .pk</small></span
+      >
+      @if (projectOpen()) {
+        <svg lucideChevronDown class="chevron"></svg>
+      } @else {
+        <svg lucideChevronRight class="chevron"></svg>
+      }
+    </button>
+    @if (projectOpen()) {
+      <div class="project">
+        @if (pendingImport(); as pending) {
+          <p>Remplacer toutes les créations de cet appareil par ce projet ?</p>
+          <p class="current"><b>Ce fichier :</b> {{ pending.label }}</p>
+          @if (deviceSummary(); as device) {
+            <p class="current"><b>Sera remplacé :</b> {{ device }}</p>
+          }
+          <div class="actions">
+            <button
+              type="button"
+              class="danger"
+              [disabled]="projectBusy()"
+              (click)="confirmImport()"
+            >
+              Remplacer
+            </button>
+            <button
+              type="button"
+              [disabled]="projectBusy()"
+              (click)="pendingImport.set(null)"
+            >
+              Annuler
+            </button>
+          </div>
+        } @else if (pendingReset()) {
+          <p>Tout effacer sur cet appareil ?</p>
+          <p class="current">
+            Vos cartes, modèles, musiques, variables, base de données, parties
+            sauvegardées et réglages seront perdus. Le jeu redémarre comme à la
+            première visite. Exportez d'abord votre projet pour le garder.
+          </p>
+          <div class="actions">
+            <button
+              type="button"
+              class="danger"
+              [disabled]="projectBusy()"
+              (click)="confirmReset()"
+            >
+              Tout effacer
+            </button>
+            <button
+              type="button"
+              [disabled]="projectBusy()"
+              (click)="pendingReset.set(false)"
+            >
+              Annuler
+            </button>
+          </div>
+        } @else {
+          <p class="current">
+            Toutes vos créations dans un fichier, pour les passer du téléphone à
+            l'ordinateur (et inversement).
+          </p>
+          @if (deviceSummary(); as device) {
+            <p class="summary">Sur cet appareil : {{ device }}</p>
+          }
+          <div class="actions">
+            <button
+              type="button"
+              [disabled]="projectBusy()"
+              (click)="exportProject()"
+            >
+              @if (sharesProject) {
+                <svg lucideShare2></svg> Envoyer…
+              } @else {
+                <svg lucideDownload></svg> Exporter
+              }
+            </button>
+            <button
+              type="button"
+              [disabled]="projectBusy()"
+              (click)="fileInput.click()"
+            >
+              <svg lucideUpload></svg> Importer…
+            </button>
+            <!-- Android's file picker crashes on an extension it doesn't know (.pk): no filter there -->
+            <input
+              #fileInput
+              type="file"
+              [attr.accept]="sharesProject ? null : '.pk'"
+              hidden
+              (change)="pickProject($event)"
+            />
+          </div>
+          <div class="actions">
+            <button
+              type="button"
+              class="danger"
+              [disabled]="projectBusy()"
+              (click)="pendingReset.set(true)"
+            >
+              <svg lucideRotateCcw></svg> Tout remettre à zéro
+            </button>
+          </div>
+        }
+        @if (projectMessage(); as message) {
+          <p class="current" role="status">{{ message }}</p>
+        }
+      </div>
+    }
+    <button type="button" class="row" (click)="testMode.emit()">
+      <svg lucideFlaskConical class="row-icon"></svg>
+      <span class="row-text"
+        ><b>Mode test</b
+        ><small>Essayer une scène sans jouer depuis le début</small></span
+      >
+      <svg lucideChevronRight class="chevron"></svg>
+    </button>
+    <button type="button" class="row" (click)="battleSim.emit()">
+      <svg lucideSwords class="row-icon"></svg>
+      <span class="row-text"
+        ><b>Simuler un combat</b
+        ><small>Un groupe d'ennemis, une carte, une équipe choisie</small></span
+      >
+      <svg lucideChevronRight class="chevron"></svg>
+    </button>
+    <button type="button" class="row" (click)="dungeonTry.emit()">
+      <svg lucideDoorOpen class="row-icon"></svg>
+      <span class="row-text"
+        ><b>Essayer un donjon</b
+        ><small>Entrer tout de suite à l'étage choisi</small></span
+      >
+      <svg lucideChevronRight class="chevron"></svg>
+    </button>
+    <button type="button" class="row" (click)="variablesTest.emit()">
+      <svg lucideVariable class="row-icon"></svg>
+      <span class="row-text"
+        ><b>Test des variables</b
+        ><small>Voir et changer leur valeur pendant la partie</small></span
+      >
+      <svg lucideChevronRight class="chevron"></svg>
+    </button>
+  </div>
+</section>

@@ -31,7 +31,7 @@ import {
 import { resetParty } from "../../database-editor/shared/party";
 
 /**
- * Variables test (menu → Test des variables): every variable with its value in the game being played, to change by
+ * Variables test (Debug → Test des variables): every variable with its value in the game being played, to change by
  * hand and try what depends on it; Tout remettre au début = a new game for the variables (pressed twice). Closed
  * by the ✕, the backdrop or Escape.
  */

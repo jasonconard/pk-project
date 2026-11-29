@@ -1,12 +1,5 @@
 @if (gameMode()) {
-  <button
-    type="button"
-    class="clock"
-    [class.open]="ambianceOpen()"
-    [attr.aria-expanded]="ambianceOpen()"
-    title="Ambiance : météo, heure, vent, nuages, son"
-    (click)="toggleAmbiance($event)"
-  >
+  <div class="clock" role="status">
     <span class="clock-thumb">
       @if (!thumbMissing()) {
         <img [src]="currentThumb()" alt="" (error)="thumbError($event)" />
@@ -24,10 +17,10 @@
         ></span
       >
     </span>
-  </button>
+  </div>
 }
 
-@if (ambianceOpen()) {
+@if (ambianceOpen() && !gameMode()) {
   <div class="toolbar" role="toolbar" aria-label="Météo et ambiance">
     <div class="tool">
       <button
@@ -321,6 +314,7 @@
 }
 
 <game-weather-catalog
+  [shortcut]="!gameMode()"
   #catalog
   [weather]="weather()"
   [night]="night()"

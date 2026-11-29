@@ -127,6 +127,8 @@ const CATEGORY_ICONS: Record<WeatherCategory, LucideIcon> = {
   },
 })
 export class WeatherCatalogComponent {
+  /** The M key opens it (not in the game: the ambiance belongs to the engine). */
+  readonly shortcut = input(true);
   private readonly keyService = inject(KeyService);
 
   readonly weather = input.required<WeatherType>();
@@ -310,7 +312,12 @@ export class WeatherCatalogComponent {
     const typing = isTyping(ev);
     if (!this.isOpen()) {
       // Shortcut from the game (not while typing somewhere else)
-      if (ev.key.toLowerCase() === SHORTCUT && !typing && !ev.repeat) {
+      if (
+        this.shortcut() &&
+        ev.key.toLowerCase() === SHORTCUT &&
+        !typing &&
+        !ev.repeat
+      ) {
         ev.stopPropagation();
         this.show();
       }

@@ -36,7 +36,7 @@ export interface DungeonRun {
   map?: string;
   /** The weather outside, given back on the way out. */
   weatherBefore?: string;
-  /** A try with a team made for it (Menu → Essayer un donjon): the real team, given back on the way out. */
+  /** A try with a team made for it (Debug → Essayer un donjon): the real team, given back on the way out. */
   partyBefore?: PartyState;
   /** A generated floor: its rooms and the room the team is in. */
   rooms?: RunRoom[];

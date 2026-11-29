@@ -119,7 +119,7 @@ const SNAP_MARGIN = 0.75;
  * - the player is shown where it was a moment ago (2.5 steps), in between the two steps around that time (the usual
  *   fixed time step interpolation): an even walk whatever the bursts of steps, never past where it stops;
  * - the camera follows that shown place, with a lag behind a walking player that it catches up when it stops
- *   (like in Pokémon; « Caméra glissante » in Menu → Qualité graphique, else no lag);
+ *   (like in Pokémon; « Caméra glissante » in Menu → Paramètres → Qualité graphique, else no lag);
  * - the player's sprite (not the camera: the map would shake) is moved by the fraction of a pixel that puts its
  *   feet on a pixel border, so it stays pixel-sharp.
  */

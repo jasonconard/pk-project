@@ -46,7 +46,7 @@ interface SimSetup {
 }
 
 /**
- * Simulate a fight (menu → Simuler un combat): an enemy group, a map (its arrival point, or here), a team of up to 4
+ * Simulate a fight (Debug → Simuler un combat): an enemy group, a map (its arrival point, or here), a team of up to 4
  * with each one's level and its levels in the elements; Lancer plays the fight there, then the player comes back.
  * Nothing the fight changes is kept (BattleService.simulateNext). Closed by the ✕, the backdrop or Escape.
  */

@@ -1,9 +1,10 @@
-/* The clock (game mode, top left) and the ambiance tools, folded: unfolded in a column top left (under the clock, or
-   under the editor's bar), each popover to the right of its button. Last style file: it wins over the toolbar's
+/* The clock (game mode, top left, read only) and the ambiance tools of the editor, folded: unfolded in a column top
+   left (under the editor's bar), each popover to the right of its button. Last style file: it wins over the toolbar's
    former places (top right). */
 
 .clock {
-  pointer-events: auto;
+  // (read only: in the game the ambiance belongs to the engine, touches go through to the map)
+  pointer-events: none;
   position: absolute;
   left: calc(10px + var(--safe-left));
   top: calc(10px + var(--safe-top));
@@ -16,15 +17,6 @@
   background: var(--panel-bg);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
   text-align: left;
-  transition: background 150ms ease-in-out, box-shadow 150ms ease-in-out;
-
-  &:hover {
-    background: rgba(64, 66, 78, 0.95);
-  }
-
-  &.open {
-    box-shadow: 0 0 0 2px #5aa8ff, 0 1px 4px rgba(0, 0, 0, 0.3);
-  }
 }
 
 .clock-thumb {

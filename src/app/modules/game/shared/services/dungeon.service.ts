@@ -1056,7 +1056,7 @@ export class DungeonService {
     }
   }
 
-  /** Menu → Essayer un donjon: straight into a floor (0 first), whatever the opening hours. */
+  /** Debug → Essayer un donjon: straight into a floor (0 first), whatever the opening hours. */
   public tryOut(id: string, floor = 0, team?: SimMember[]): void {
     const before = currentRun()?.partyBefore;
     const partyBefore = team
@@ -1429,7 +1429,7 @@ export class DungeonService {
         message(
           run?.rooms
             ? "Le passage est bouché."
-            : "Ce passage ne mène nulle part : les salles sont reliées quand on entre dans le donjon (Menu → Essayer un donjon)."
+            : "Ce passage ne mène nulle part : les salles sont reliées quand on entre dans le donjon (Debug → Essayer un donjon)."
         ),
       ]);
       return;

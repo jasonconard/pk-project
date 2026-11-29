@@ -50,7 +50,7 @@ interface TryFloor {
 }
 
 /**
- * Menu → Essayer un donjon: the database's dungeons, each floor with Lancer. The team goes straight into that floor,
+ * Debug → Essayer un donjon: the database's dungeons, each floor with Lancer. The team goes straight into that floor,
  * whatever the opening hours, with its rooms linked and its enemies placed like in the game; the way out leads back
  * to where the player was. « Équipe de test »: a team made for the try (characters, levels), the real one given back
  * on the way out.
