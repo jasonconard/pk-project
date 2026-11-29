@@ -29,7 +29,7 @@ Le menu prend **tout l'écran**, comme dans un RPG.
 | **Sauver** | les parties sauvegardées |
 | **Paramètres** | les réglages du joueur, ci-dessous |
 
-Le menu s'ouvre sur Équipe. Pour l'instant, **Équipe**, **Sac**, **Liens**, **Agenda** et **Paramètres** sont des pages du menu ; les deux autres rubriques (Carte, Sauver) ouvrent encore leur fenêtre d'avant, et la fermer ramène au menu. Elles deviendront des pages une à une.
+Le menu s'ouvre sur Équipe. Toutes les rubriques sont des pages du menu, sauf **Sauver**, qui ouvre encore sa fenêtre d'avant (la fermer ramène au menu). La fiche d'un membre de l'équipe aussi.
 
 Tant que le menu ou une de ses fenêtres est ouvert, le jeu attend.
 
@@ -57,11 +57,13 @@ En mode Créer, le bouton **Debug** de la barre (l'insecte ; sur téléphone, da
 | **Essayer un donjon** | entrer tout de suite à l'étage choisi ([12](12-donjons.md)) |
 | **Test des variables** | voir et changer leur valeur ([08](08-variables.md)) |
 
+Un outil qui essaie le jeu (combat simulé, donjon, variables, test) quitte l'éditeur tout seul en s'ouvrant.
+
 **L'ambiance** (météo, heure, vent, nuages) se règle aussi en mode Créer, avec son bouton dans la barre. Les raccourcis M, H, W, N et V ne font plus rien en jeu.
 
 ## Dans le code
 
-- `game/game-menu/` : le menu plein écran (les rubriques, le titre, l'argent, les transitions) ; `menu-team/` sa page Équipe. `game/game-settings/` : sa page Paramètres. `game/bag/` : sa page Sac. `game/links/` : sa page Liens. `game/agenda/` : sa page Agenda. `PAGES` dit quelles rubriques sont des pages ; les autres ouvrent leur fenêtre (`GameComponent.openEntry`, `closeWindow` ramène au menu).
+- `game/game-menu/` : le menu plein écran (les rubriques, le titre, l'argent, les transitions) ; `menu-team/` sa page Équipe. `game/game-settings/` : sa page Paramètres. `game/bag/` : sa page Sac. `game/links/` : sa page Liens. `game/agenda/` : sa page Agenda. `game/map-plan/` : sa page Carte. `PAGES` dit quelles rubriques sont des pages ; les autres ouvrent leur fenêtre (`GameComponent.openEntry`, `closeWindow` ramène au menu).
 - `core/_pixel.scss` : le thème ardoise et or (police, panneau), commun au combat et au jeu. Chiffres jamais en gras.
 - `assets/game/ui/` : les icônes des rubriques, dessinées avec PixelLab.
 - `game/debug-panel/` : le Debug, avec `game/shared/_menu-sheet.scss` ; `game/shared/menu-keys.ts` : le clavier pris par un menu ouvert.
@@ -69,4 +71,4 @@ En mode Créer, le bouton **Debug** de la barre (l'insecte ; sur téléphone, da
 
 ## À venir
 
-Les rubriques Carte et Sauver deviendront des pages du menu, comme la fiche d'un membre, puis la boutique, les dialogues et les messages passeront en pixel art. Les boutons Courir, Action et le stick aussi.
+La rubrique Sauver deviendra une page du menu, comme la fiche d'un membre, puis la boutique, les dialogues et les messages passeront en pixel art. Les boutons Courir, Action et le stick aussi.

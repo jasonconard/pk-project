@@ -164,12 +164,12 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
   gold (`core/_pixel.scss`: `font`, `panel`; numbers never bold). `game/game-menu/` is an RPG menu over the whole screen
   (design/main-view.pen « Menu RPG »): seven rubrics as PixelLab pictures (`assets/game/ui/`), the open one's page sliding
   in (`animate.enter` / `animate.leave` `page-in` / `page-out`, every animation in `steps()` and off with reduced
-  motion). `PAGES` lists the rubrics that are pages (`menu-team/`, `bag/`, `links/`, `agenda/`, `game-settings/`; a page's host gets the class `page` and the
+  motion). `PAGES` lists the rubrics that are pages (`menu-team/`, `bag/`, `links/`, `agenda/`, `map-plan/`, `game-settings/`; a page's host gets the class `page` and the
   menu's height: lay its blocks out from the top, `align-content: start`); the others still open their old
   window (`GameComponent.openEntry`, `closeWindow` comes back to the menu) until each is redrawn as a page. The clock is
   read only in the game (`weather-panel` `gameMode`). The engine's tools live in the editor: `game/debug-panel/` (the
   bar's Debug; `game/shared/_menu-sheet.scss`, `menu-keys.ts`). Never add an engine tool to the game's menu.
-- Map plan (`docs/editeur/25-carte.md`): Menu → Carte, `game/map-plan/` the window, `model/map-plan.ts` (`drawMapPlan`: a
+- Map plan (`docs/editeur/25-carte.md`): Menu → Carte, `game/map-plan/` the menu's page, `model/map-plan.ts` (`drawMapPlan`: a
   map drawn from above from its data alone — ground, reliefs, the objects' pictures standing on their footprint — and
   its passages). `Game.held` (`GameService.setHeld`, set by `game.component` while the menu or one of its windows is
   open): the player, enemies, events and clock wait, the scene is still drawn — add a new menu window to that effect.

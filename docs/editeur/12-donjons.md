@@ -73,7 +73,7 @@ Dans un donjon, un petit carré en haut à droite montre une carte simplifiée, 
 - **Elle se remplit en avançant** : on voit les cases à quelques pas autour de soi (5 cases), sans voir à travers les parois. Un bord sombre est une paroi, un bord en pointillé veut dire que le chemin continue.
 - **Les sorties aperçues sont signalées** : escalier (doré), porte de salle (violet), cristal de sauvegarde (bleu), passage vers une autre carte (vert d'eau). Les coffres fermés aussi ; un coffre ouvert disparaît de la carte.
 - **Le joueur** est la flèche orange, tournée du côté où il marche. La carte reste centrée sur lui.
-- **La toucher** ouvre Menu → Carte, qui montre la carte explorée en grand, avec la liste des sorties trouvées.
+- **La toucher** ouvre le menu du jeu sur sa rubrique Carte, qui montre la carte explorée en grand, avec la liste des sorties trouvées.
 - **Les ennemis** ne sont pas sur la carte.
 
 Ce que l'on a exploré est gardé :
