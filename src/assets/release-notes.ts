@@ -14,6 +14,16 @@ export interface ReleaseNote {
  */
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '0.0.54',
+    date: '2026-11-29',
+    notes: [
+      'Combats : les sons sont refaits. La lame tranche, le feu crépite, le poison fait des bulles, et chaque élément a son propre son.',
+      'Cinq attaques ont maintenant leur animation : Éclat de cristal, Éboulement, Toile, Nuage de spores et Rayon prismatique.',
+      'Nouvelles icônes pour les compétences, les objets, les éléments, les armes et les états.',
+      'Le Gluant, la Chauve-souris, le Gluant des neiges, Hugo et Jason ont une icône qui leur ressemble.',
+    ],
+  },
+  {
     version: '0.0.53',
     date: '2026-11-29',
     notes: [
