@@ -57,7 +57,6 @@ import {
 } from "./shared/weather/Weather";
 import { DebugPanelComponent } from "./debug-panel/debug-panel.component";
 import { GameMenuComponent, MenuAction } from "./game-menu/game-menu.component";
-import { TeamComponent } from "./team/team.component";
 import { LinkToastComponent } from "./link-toast/link-toast.component";
 import { GiftPickerComponent } from "./gift-picker/gift-picker.component";
 import { ShopComponent } from "./shop/shop.component";
@@ -92,7 +91,6 @@ import { ActionZone } from "./shared/model/action-zone";
   imports: [
     StickComponent,
     MessageComponent,
-    TeamComponent,
     LinkToastComponent,
     GiftPickerComponent,
     ShopComponent,
@@ -182,15 +180,12 @@ export class GameComponent {
   protected readonly menuOpen = signal(false);
   /** The rubric the menu opens on (Paramètres from the debug panel). */
   protected readonly menuStart = signal<MenuAction>("team");
-  /** The member whose sheet the team window opens on (chosen in the menu). */
-  protected readonly teamMember = signal<string | null>(null);
   /** The engine's debug panel, opened from the editor's bar. */
   protected readonly debugOpen = signal(false);
   /** Version of the game (package.json): tells if the installed app (PWA) is up to date. */
   protected readonly appVersion = version;
   /** "What's new" dialog, opened from the version number, and by itself the first time a new version starts. */
   protected readonly releaseNotes = signal(false);
-  protected readonly teamOpen = signal(false);
   /** The Offrir action of an event: the NPC to give a gift to (null: none asked). */
   protected readonly giftFor = signal<string | null>(null);
   /** The crops: the seeds window, the harvest's message. */
@@ -253,8 +248,8 @@ export class GameComponent {
     );
     // An editor over the game: the game sleeps (no frames, moves, time, sounds, music, keys) until it is closed
     effect(() => setGameCovered(!!this.editorPanel()));
-    // The game menu or one of its windows open: the game waits (no enemy comes while reading the plan)
-    effect(() => this.gameService.setHeld(this.menuOpen() || this.teamOpen()));
+    // The game menu open: the game waits (no enemy comes while reading the plan)
+    effect(() => this.gameService.setHeld(this.menuOpen()));
     // The map editor closed (B) or another map: the cutscene editor closes too (not while one of its cutscenes plays)
     effect(() => {
       const host = this.cutsceneHost();
@@ -301,7 +296,6 @@ export class GameComponent {
         !this.menuOpen() &&
         !this.debugOpen() &&
         !this.releaseNotes() &&
-        !this.teamOpen() &&
         !this.variablesTestOpen() &&
         !this.battleSimOpen() &&
         !this.testListOpen() &&
@@ -455,21 +449,6 @@ export class GameComponent {
   protected openBattleSim(): void {
     this.playForTool();
     this.battleSimOpen.set(true);
-  }
-
-  /** A member chosen in the menu: its sheet, in the team window. */
-  protected openMember(id: string): void {
-    this.teamMember.set(id);
-    this.menuOpen.set(false);
-    this.teamOpen.set(true);
-  }
-
-  /** The member's sheet closed: back to the menu, on its Équipe page. */
-  protected closeTeam(): void {
-    this.teamOpen.set(false);
-    this.teamMember.set(null);
-    this.menuStart.set("team");
-    this.menuOpen.set(true);
   }
 
   /** The game's settings from the debug panel: the menu, on its Paramètres page. */

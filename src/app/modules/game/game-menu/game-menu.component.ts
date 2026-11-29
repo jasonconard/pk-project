@@ -113,8 +113,6 @@ export class GameMenuComponent {
   readonly closed = output<void>();
   /** A saved game was loaded: back to it. */
   readonly loaded = output<void>();
-  /** A member of the team was chosen: its sheet. */
-  readonly member = output<string>();
   readonly releaseNotes = output<void>();
 
   protected readonly rubrics = RUBRICS;

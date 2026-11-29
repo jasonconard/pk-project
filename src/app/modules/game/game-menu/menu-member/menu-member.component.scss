@@ -1,0 +1,396 @@
+@use '../../../../core/pixel';
+
+/* A member's sheet in the menu: who it is, its stats and equipment, then its elements, weapons and skills (beside
+   them in landscape). */
+
+:host {
+  --inset: #141a2c;
+  --line: #2f3a5c;
+  --soft: #b9c0d8;
+  --good: #5fd68a;
+  --bad: #ff9a8a;
+
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+.back {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 7px 8px;
+  border: 2px solid var(--line);
+  background: var(--inset);
+  font-size: 14px;
+
+  &:hover {
+    border-color: pixel.$gold;
+  }
+}
+
+.columns, .col {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
+}
+
+.panel {
+  @include pixel.panel;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  animation: panel-in 200ms steps(4) both;
+}
+
+.col .panel:nth-child(2) {
+  animation-delay: 50ms;
+}
+
+.col .panel:nth-child(3) {
+  animation-delay: 100ms;
+}
+
+@keyframes panel-in {
+  from {
+    translate: 0 10px;
+    opacity: 0;
+  }
+}
+
+h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: pixel.$text-gold;
+}
+
+/* --- Who it is --- */
+
+.who {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.portrait {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border: 2px solid pixel.$gold-dark;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.id {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.name {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+
+  strong {
+    font-size: 20px;
+  }
+
+  /* (numbers are never bold: the pixel font's bold 2 and 3 read as 8) */
+  .level {
+    font-size: 14px;
+    color: pixel.$text-gold;
+  }
+}
+
+.gauge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+
+  .g-name {
+    width: 28px;
+    color: var(--soft);
+  }
+
+  .value {
+    min-width: 66px;
+    text-align: right;
+  }
+}
+
+.track {
+  flex: 1;
+  height: 8px;
+  background: pixel.$ink;
+
+  i {
+    display: block;
+    height: 100%;
+    background: pixel.$gold;
+
+    &.hp {
+      background: #5fd68a;
+    }
+
+    &.mp {
+      background: #5aa8ff;
+    }
+  }
+}
+
+/* --- Stats --- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 5px 2px 6px;
+  background: var(--inset);
+
+  small {
+    font-size: 12px;
+    color: var(--soft);
+  }
+
+  .num {
+    font-size: 18px;
+  }
+
+  i {
+    min-height: 14px;
+    font-size: 12px;
+    font-style: normal;
+    color: var(--good);
+
+    &.worse {
+      color: var(--bad);
+    }
+  }
+}
+
+/* --- Equipment, and a slot's list in its place --- */
+
+.gear-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  small {
+    font-size: 12px;
+    color: var(--soft);
+  }
+}
+
+.mini {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--line);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  background: var(--inset);
+  text-align: left;
+
+  &:hover {
+    background: #2a355499;
+  }
+
+  &.on {
+    background: #2a3554;
+    box-shadow: inset 3px 0 0 pixel.$gold;
+  }
+
+  .brings {
+    max-width: 45%;
+    font-size: 12px;
+    color: var(--soft);
+    text-align: right;
+  }
+}
+
+.texts {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+
+  b {
+    font-size: 15px;
+    font-weight: 400;
+
+    &.none {
+      color: #6a7396;
+    }
+  }
+
+  small {
+    font-size: 12px;
+    color: var(--soft);
+  }
+}
+
+.icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--soft);
+
+  img {
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+}
+
+.changes {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 12px;
+  color: var(--good);
+
+  .worse {
+    color: var(--bad);
+  }
+}
+
+.go {
+  padding: 8px 12px 10px;
+  background: pixel.$gold;
+  color: pixel.$ink;
+  font-size: 15px;
+  font-weight: 700;
+  animation: panel-in 140ms steps(3) both;
+}
+
+.empty, .hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.empty {
+  padding: 10px 0;
+  text-align: center;
+  color: #6a7396;
+}
+
+.notice {
+  margin: 0;
+  padding: 5px 8px 7px;
+  background: var(--inset);
+  box-shadow: inset 3px 0 0 var(--good);
+  font-size: 13px;
+}
+
+/* --- Elements, weapon types, skills --- */
+
+.growth {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.grow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 6px;
+  padding: 5px 8px 7px;
+  background: var(--inset);
+  font-size: 13px;
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+
+    img {
+      width: 16px;
+      height: 16px;
+      image-rendering: pixelated;
+    }
+  }
+
+  .num {
+    color: pixel.$text-gold;
+  }
+
+  .track {
+    grid-column: 1 / -1;
+    height: 6px;
+  }
+}
+
+.skill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 8px 6px;
+  background: var(--inset);
+
+  img {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    image-rendering: pixelated;
+  }
+
+  .cost {
+    flex: none;
+    font-size: 13px;
+    color: #8fc4ff;
+  }
+}
+
+/* Landscape and computers: the sheet on the left, what it has learned on the right */
+@media (min-width: 700px), (orientation: landscape) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, .go {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}

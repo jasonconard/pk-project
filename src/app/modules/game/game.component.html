@@ -201,7 +201,6 @@
     [mapHelper]="hud()?.mapHelper"
     (closed)="menuOpen.set(false)"
     (loaded)="menuOpen.set(false)"
-    (member)="openMember($event)"
     (releaseNotes)="openReleaseNotes()"
   />
 }
@@ -243,10 +242,6 @@
 }
 
 <game-test-banner />
-
-@if (teamOpen()) {
-  <game-team [start]="teamMember()" (closed)="closeTeam()" />
-}
 
 @if (farm.plantAsk()) {
   <game-seed-picker [day]="gameDay()" (done)="farm.plantDone($event)" />

@@ -1,0 +1,208 @@
+@if (card(); as m) {
+  <button type="button" class="back" (click)="back.emit()">
+    <svg lucideArrowLeft></svg> Équipe
+  </button>
+
+  <div class="columns">
+    <div class="col">
+      <section class="panel who">
+        @if (m.c.portrait ?? m.c.icon; as pic) {
+          <img class="portrait" [src]="pic" alt="" />
+        }
+        <div class="id">
+          <div class="name">
+            <strong>{{ m.c.name }}</strong>
+            <span class="level">Niv. {{ m.level }}</span>
+          </div>
+          <span class="gauge">
+            <span class="g-name">PV</span>
+            <span class="track"
+              ><i class="hp" [style.width.%]="(100 * m.hp) / m.hpMax"></i
+            ></span>
+            <span class="value">{{ m.hp }} / {{ m.hpMax }}</span>
+          </span>
+          <span class="gauge">
+            <span class="g-name">PM</span>
+            <span class="track"
+              ><i
+                class="mp"
+                [style.width.%]="m.mpMax ? (100 * m.mp) / m.mpMax : 0"
+              ></i
+            ></span>
+            <span class="value">{{ m.mp }} / {{ m.mpMax }}</span>
+          </span>
+          <span class="gauge">
+            <span class="g-name">Exp.</span>
+            <span class="track"
+              ><i class="xp" [style.width.%]="m.xpPercent"></i
+            ></span>
+            <span class="value">{{
+              m.xpLeft ? "encore " + m.xpLeft : "max"
+            }}</span>
+          </span>
+        </div>
+      </section>
+
+      @if (sheet(); as s) {
+        <section class="panel">
+          <h3>Stats</h3>
+          <div class="stats">
+            @for (st of s.stats; track st.id) {
+              <span class="stat" [attr.title]="st.label">
+                <small>{{ st.label.slice(0, 3) }}.</small>
+                <span class="num">{{ st.value }}</span>
+                <i [class.worse]="st.bonus < 0">{{
+                  st.bonus ? signed(st.bonus) : ""
+                }}</i>
+              </span>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- (keyed on the slot open or not: the list takes the equipment's place, and back) -->
+      @for (view of [slot() ?? "all"]; track view) {
+        <section class="panel gear">
+          @if (worn(); as w) {
+            <div class="gear-head">
+              <button
+                type="button"
+                class="mini"
+                aria-label="Retour à l'équipement"
+                (click)="slot.set(null)"
+              >
+                <svg lucideArrowLeft></svg>
+              </button>
+              <span class="texts">
+                <h3>{{ w.label }}</h3>
+                <small>
+                  @if (w.item) {
+                    Porte : {{ w.item.name
+                    }}{{ w.brings ? " · " + w.brings : "" }}
+                  } @else {
+                    Ne porte rien
+                  }
+                </small>
+              </span>
+            </div>
+            @for (c of choices(); track c.item?.id ?? "") {
+              @let open = picked() === (c.item?.id ?? "");
+              <button
+                type="button"
+                class="line"
+                [class.on]="open"
+                [attr.aria-pressed]="open"
+                (click)="pick(c)"
+              >
+                <span class="icon">
+                  @if (c.item?.icon; as icon) {
+                    <img [src]="icon" alt="" />
+                  } @else if (c.item) {
+                    <svg lucidePackage></svg>
+                  } @else {
+                    <svg lucideCircleOff></svg>
+                  }
+                </span>
+                <span class="texts">
+                  @if (c.item; as item) {
+                    <b>{{ item.name }}</b>
+                    <small>{{ brings(c) || item.note }}</small>
+                  } @else {
+                    <b>Retirer</b>
+                    <small>Remet {{ w.item?.name }} dans le sac.</small>
+                  }
+                </span>
+                <span class="changes">
+                  @for (ch of c.changes; track ch.text) {
+                    <span [class.worse]="!ch.better">{{ ch.text }}</span>
+                  }
+                </span>
+              </button>
+              @if (open) {
+                <button type="button" class="go" (click)="wear(c)">
+                  {{ c.item ? "Équiper" : "Retirer" }}
+                </button>
+              }
+            } @empty {
+              <p class="empty">
+                Rien dans le sac que {{ m.c.name }} puisse porter ici.
+              </p>
+            }
+            <p class="hint">
+              Vert : mieux qu'avec l'objet porté. Rouge : moins bien.
+            </p>
+          } @else {
+            <h3>Équipement</h3>
+            @for (w of m.slots; track w.slot) {
+              <button type="button" class="line" (click)="openSlot(w.slot)">
+                <span class="icon">
+                  @if (w.item?.icon; as icon) {
+                    <img [src]="icon" alt="" />
+                  } @else if (w.item) {
+                    <svg lucidePackage></svg>
+                  } @else {
+                    <svg lucidePlus></svg>
+                  }
+                </span>
+                <span class="texts">
+                  <small>{{ w.label }}</small>
+                  <b [class.none]="!w.item">{{ w.item?.name ?? "Rien" }}</b>
+                </span>
+                <small class="brings">{{
+                  w.item ? w.brings : "Toucher pour équiper"
+                }}</small>
+              </button>
+            }
+            @if (notice(); as told) {
+              <p class="notice" role="status">{{ told }}</p>
+            }
+          }
+        </section>
+      }
+    </div>
+
+    @if (sheet(); as s) {
+      <div class="col">
+        @if (s.growth.length) {
+          <section class="panel">
+            <h3>Éléments et armes</h3>
+            <div class="growth">
+              @for (g of s.growth; track g.id) {
+                <span class="grow">
+                  <span class="head">
+                    @if (g.icon) {
+                      <img [src]="g.icon" alt="" />
+                    }
+                    {{ g.name }}
+                  </span>
+                  <span class="num">Niv. {{ g.level }}</span>
+                  <span class="track"><i [style.width.%]="g.percent"></i></span>
+                </span>
+              }
+            </div>
+          </section>
+        }
+
+        <section class="panel">
+          <h3>Compétences</h3>
+          @for (sk of s.skills; track sk.id) {
+            <div class="skill">
+              @if (sk.icon) {
+                <img [src]="sk.icon" alt="" />
+              }
+              <span class="texts">
+                <b>{{ sk.name }}</b>
+                @if (sk.note) {
+                  <small>{{ sk.note }}</small>
+                }
+              </span>
+              <span class="cost">{{ sk.mp }} PM</span>
+            </div>
+          } @empty {
+            <p class="empty">Aucune compétence pour l'instant.</p>
+          }
+        </section>
+      </div>
+    }
+  </div>
+}
