@@ -38,7 +38,7 @@ La mise en page dépend de l'écran (`EditorBarComponent.layout`, attribut `data
 
 ### Téléphone en portrait
 
-- **La barre, en haut** : **Jouer** (quitter l'édition), la **carte ouverte** (son nom : ouvre le gestionnaire de cartes, voir [05](05-sauvegarde-export.md)), **annuler**, **refaire**, et **⋮** : Grille des cases, Ambiance, Réglages (le menu du jeu : plein écran, son, qualité, nouveautés), et les éditeurs Modèles 3D et Musique.
+- **La barre, en haut** : **Jouer** (quitter l'édition), la **carte ouverte** (son nom : ouvre le gestionnaire de cartes, voir [05](05-sauvegarde-export.md)), **annuler**, **refaire**, et **⋮** : Grille des cases, Ambiance, **Debug** (les outils de test et le projet de jeu, voir [26](26-menu-et-debug.md)), et les éditeurs Modèles 3D et Musique.
 - **Sous la barre** : un rappel des gestes de l'outil choisi. Sa croix le masque jusqu'au prochain changement d'outil.
 - **Le dock, en bas** : les onglets en icônes (Objets, Sols, Reliefs, Zones ; Événements grisé, à venir), seul l'onglet choisi montre son nom ; pour Sols et Reliefs, la taille du pinceau (1, 2, 3, pot de peinture) ; puis la palette, qui défile de côté. « Aucun » reste toujours en tête : le doigt sélectionne et déplace la vue.
 - **Un objet touché** : sa fiche remplace le dock (voir [Objets](02-objets.md)). La croix, ou Échap, le désélectionne.
@@ -55,7 +55,7 @@ La hauteur manque : les panneaux passent sur les côtés.
 
 ### Ordinateur
 
-- **La barre, sur toute la largeur** : Jouer (B), la carte ouverte, annuler, refaire, Grille ; à droite **l'ambiance** (la météo et l'heure, ouvre les réglages d'ambiance), **Réglages**, et le lanceur **Éditeurs** (Modèles 3D, Musique ; Dialogues, Base de données, Portraits et sprites, Cinématiques grisés, à venir).
+- **La barre, sur toute la largeur** : Jouer (B), la carte ouverte, annuler, refaire, Grille ; à droite **l'ambiance** (la météo et l'heure, ouvre les réglages d'ambiance), **Debug** (l'insecte : les outils de test et le projet de jeu, voir [26](26-menu-et-debug.md)), et le lanceur **Éditeurs** (Modèles 3D, Musique ; Dialogues, Base de données, Portraits et sprites, Cinématiques grisés, à venir).
 - **À gauche** : les onglets avec leur nom, la taille du pinceau, une **recherche** d'objet (sans accents : « batiment » trouve « Bâtiment » ; Échap la vide) et la palette **par familles** (Nature, Bâtiments, Décor ; `MODEL_FAMILIES`).
 - **À droite** : la fiche de l'objet sélectionné.
 - **En bas** : l'aide clavier et souris de l'outil choisi (Clic, Glisser, R, Ctrl D, Suppr, Échap, Molette…), à la place du rappel des gestes.
@@ -63,7 +63,7 @@ La hauteur manque : les panneaux passent sur les côtés.
 ### Commun
 
 - **Grille** : trace le contour de chaque case (16 unités) au-dessus du sol, à la hauteur de la case et en pente sur les escaliers. Un jeu de lignes par zone de carte, construit quand elle entre dans la vue et refait quand ses reliefs changent (`EditorGrid.build`, dans `map-editor/editor-grid.ts`).
-- La console de diagnostic (Réglages → Qualité graphique) s'affiche sous la barre, à droite du panneau d'outils en paysage et sur ordinateur.
+- La console de diagnostic (Debug → Console de diagnostic) s'affiche sous la barre, à droite du panneau d'outils en paysage et sur ordinateur.
 
 ## Raccourcis
 

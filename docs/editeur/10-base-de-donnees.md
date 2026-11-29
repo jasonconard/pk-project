@@ -230,11 +230,11 @@ Sans rien changer, la base contient 7 compétences (Boule de feu, Lance de glace
 
 ## Pendant la partie
 
-Les [événements](09-evenements.md) donnent et retirent des objets et de l'argent, font entrer ou sortir des personnages de l'équipe et lancent des combats contre les groupes ; leurs conditions vérifient ce que l'équipe a. L'équipe (membres, objets, argent) est gardée dans le navigateur, et dans les [sauvegardes de partie](05-sauvegarde-export.md#sauvegarde-de-partie). **Tout remettre au début** (Menu → Test des variables) la remet comme au début d'une partie.
+Les [événements](09-evenements.md) donnent et retirent des objets et de l'argent, font entrer ou sortir des personnages de l'équipe et lancent des combats contre les groupes ; leurs conditions vérifient ce que l'équipe a. L'équipe (membres, objets, argent) est gardée dans le navigateur, et dans les [sauvegardes de partie](05-sauvegarde-export.md#sauvegarde-de-partie). **Tout remettre au début** (Debug → Test des variables) la remet comme au début d'une partie.
 
 ## Simuler un combat
 
-Pour essayer un combat sans écrire d'événement : **Menu → Simuler un combat**, pendant la partie.
+Pour essayer un combat sans écrire d'événement : **Debug → Simuler un combat**, pendant la partie.
 
 - **Ennemis** : le groupe à combattre (ses ennemis sont écrits dessous).
 - **Lieu** : **Ici, où est le joueur**, ou une carte : le combat a lieu à son point d'arrivée, puis le joueur revient où il était.

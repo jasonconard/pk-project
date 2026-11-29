@@ -101,7 +101,7 @@ Les planches de la Grotte de cristal viennent de PixelLab : un petit personnage 
 
 ## Essayer un donjon
 
-**Menu → Essayer un donjon** liste les donjons de la base et leurs étages ; **Lancer** fait entrer l'équipe tout de suite à cet étage, même si le donjon est fermé à cette heure. Le jeu relie les salles, place les ennemis, les coffres et l'escalier comme en vrai. La sortie (ou la défaite) ramène là où on était. **Équipe de test** remplace l'équipe de la partie le temps de l'essai : on coche les personnages (4 au plus), on règle leur niveau et leurs niveaux d'éléments, ou on met tout le monde au même niveau avec **Appliquer** (les éléments passent alors à la moitié du niveau). La fenêtre indique le niveau des ennemis du donjon. L'équipe de la partie revient à la sortie. Depuis un étage, on peut relancer un autre étage par le même menu.
+**Debug → Essayer un donjon** liste les donjons de la base et leurs étages ; **Lancer** fait entrer l'équipe tout de suite à cet étage, même si le donjon est fermé à cette heure. Le jeu relie les salles, place les ennemis, les coffres et l'escalier comme en vrai. La sortie (ou la défaite) ramène là où on était. **Équipe de test** remplace l'équipe de la partie le temps de l'essai : on coche les personnages (4 au plus), on règle leur niveau et leurs niveaux d'éléments, ou on met tout le monde au même niveau avec **Appliquer** (les éléments passent alors à la moitié du niveau). La fenêtre indique le niveau des ennemis du donjon. L'équipe de la partie revient à la sortie. Depuis un étage, on peut relancer un autre étage par le même menu.
 
 Ouvrir une salle depuis le gestionnaire de cartes sert à la dessiner, pas à la jouer : ses portes ne sont reliées à rien tant qu'on n'est pas entré dans le donjon.
 
@@ -117,6 +117,6 @@ Ouvrir une salle depuis le gestionnaire de cartes sert à la dessiner, pas à la
 | `game/shared/model/dungeon-map.ts` | La mini-carte : les cases où l'on marche, ce que l'on voit, le dessin |
 | `game/shared/services/dungeon-map.service.ts` | Tient la mini-carte à jour ; les cases vues sont dans `pk-dungeon` (`explored`) |
 | `game/dungeon-map/` | Le carré de la mini-carte, en haut à droite |
-| `game/dungeon-try/` | Menu → Essayer un donjon (étage, équipe de test) |
+| `game/dungeon-try/` | Debug → Essayer un donjon (étage, équipe de test) |
 | `battle/team-setup/` | Le choix d'une équipe d'essai (aussi dans Simuler un combat) |
 | `src/assets/dungeon/*.png` | Les images des objets (dessinées avec PixelLab et à la main) |

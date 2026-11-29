@@ -29,6 +29,7 @@ L'éditeur permet de modifier la carte directement dans le jeu : poser des bâti
 23. [Le sac](23-sac.md) : Menu → Sac, les objets portés par sorte, les utiliser hors combat sur un membre de l'équipe, les jeter.
 24. [Le menu Équipe](24-menu-equipe.md) : Menu → Équipe, la fiche de chaque membre (stats, éléments, compétences) et son équipement, changé avec les objets du sac.
 25. [La carte](25-carte.md) : Menu → Carte, le plan du lieu dessiné tout seul, le joueur et les passages vers les autres cartes ; le jeu attend sous le menu et ses fenêtres.
+26. [Le menu du jeu, les Paramètres et le Debug](26-menu-et-debug.md) : ce que voit le joueur (sept entrées, Paramètres) et ce qui reste au moteur (Debug, ambiance).
 
 Le [plan des sols et reliefs](plan-sols-reliefs.md) retrace la construction étape par étape.
 

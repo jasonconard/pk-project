@@ -35,7 +35,7 @@ Dans le jeu : les combats de la Grotte de cristal se jouent dans l'**Arène de l
 
 ## Essayer une arène
 
-**Menu → Simuler un combat** a une liste **Arène** : celle du groupe ou du lieu, sur place, ou une arène précise.
+**Debug → Simuler un combat** a une liste **Arène** : celle du groupe ou du lieu, sur place, ou une arène précise.
 
 ## Limites
 

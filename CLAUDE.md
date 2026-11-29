@@ -81,7 +81,7 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
   gauges, turns, commands, the action played, the end), `battle-rules` (stats, damage / heal, elements, weather,
   the enemies' choices), `battle-field` (the fighters placed on the map, moved,
   the camera, put back after), `sheet-sprite` (a fighter drawn from its sprite sheet), `progress` (experience, levels, element / weapon
-  growth, skills known), `battle-types`; `battle-hud/` the interface, in pixel art (design/combat.pen « interface pixel art »: the commands' ring in `battle-hud.ring.scss`, the team's cards in `battle-hud.team.scss`, `battle-target-info/` the aimed one's window; the look (`panel`, `font` mixins) in `battle/_pixel.scss`; numbers never bold: the font's bold 2 and 3 read as 8; icons in `assets/battle/ui/`, the font Pixelify Sans in `assets/fonts/`), `battle-outcome/` the end window, `battle-sim/` the fight simulation (menu → Simuler un combat; `BattleService.simulateNext`, the party put back after)
+  growth, skills known), `battle-types`; `battle-hud/` the interface, in pixel art (design/combat.pen « interface pixel art »: the commands' ring in `battle-hud.ring.scss`, the team's cards in `battle-hud.team.scss`, `battle-target-info/` the aimed one's window; the look (`panel`, `font` mixins) in `battle/_pixel.scss`; numbers never bold: the font's bold 2 and 3 read as 8; icons in `assets/battle/ui/`, the font Pixelify Sans in `assets/fonts/`), `battle-outcome/` the end window, `battle-sim/` the fight simulation (Debug → Simuler un combat; `BattleService.simulateNext`, the party put back after)
   (design/combat.pen). The team's progress is kept in `party.ts` (`members`, `memberProgress`, `saveProgress`). Steps in docs/idees.md (point 9).
 - Crystal cave (the first dungeon, `dg-crystal-cave`): maps `src/assets/map/grotte-*/` (walls style `SceneMap.walls`
   → `WALL_STYLES` in `GroundMesh.ts`; leaning walls painted per cell with the Reliefs tab's Paroi brushes,
@@ -112,7 +112,7 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
 - Mode test (`docs/editeur/14-mode-test.md`): `model/test-preset.ts` (named tests `pk-tests`, also in the `.pk`;
   `testFromGame`, `applyTest`), `services/test-mode.service.ts` (the sheet asked, start / restart / quit; the game set
   aside in `pk-test-run`, given back at the next start), `game-saves.ts` `captureGame` / `restoreProgress`,
-  `game/test-mode/` (`test-sheet` Tester ici, `test-settings`, `test-list` Menu → Mode test, `test-banner`).
+  `game/test-mode/` (`test-sheet` Tester ici, `test-settings`, `test-list` Debug → Mode test, `test-banner`).
 - Action zones (`docs/editeur/15-zones-action.md`): `model/action-zone.ts` (cells of the footprint + side; `inZone`,
   `zoneFacing`), on `SceneModel.zone` / `SceneBuilding.zone` / `SceneEventCondition.zone` (`EventService.zoneOf`),
   `game/zone-editor/` (grid + side, shared by the model editor, the object sheet, the event window),
@@ -130,7 +130,7 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
 - Team following (`docs/editeur/18-equipe.md`): `model/team-followers.ts` (`TeamFollowers`: the leader's trail, up to 3
   members in single file, regrouped after a jump), updated by `GameMapService.updateFollowers`; hidden by
   `SceneMap.followers === false`, `PartyState.teamHidden` (the `TEAM` instruction / `team` action) or `Game.teamFollows`
-  (Menu → L'équipe me suit).
+  (Debug → L'équipe me suit).
 - Lights (`docs/editeur/19-lumieres.md`): `model/light.ts` (`LightSpec`, `ModelLight` on `SceneModel.lights`, the
   invisible `light` object with `SceneBuilding.light`, the lantern, `isLightOn` / `PartyState.lights` switched by the
   `LIGHT` instruction), `model/lights-view.ts` (`LightsView`: additive ground pools for every light, the nearest ones as
@@ -158,6 +158,12 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
   `memberSheet`, `equipChoices`); the equipment worn in the game is `MemberProgress.equipment` (`party.ts`: `asWorn`
   gives the character wearing it — use it before `characterStats` / `wornItems` for a team member; `equip` swaps
   with the bag).
+- Game vs engine (`docs/editeur/26-menu-et-debug.md`): the game shows only a player's screens — `game/game-menu/` (seven
+  entries: Équipe, Sac, Liens, Agenda, Carte, Sauver, Paramètres), `game/game-settings/` (full screen, sound, graphics,
+  what's new) — and the clock is read only in the game (`weather-panel` `gameMode`: no ambiance tools, no shortcuts). The
+  engine's tools live in the editor: `game/debug-panel/` (the bar's Debug: test mode, simulated fight, dungeon try,
+  variables test, team following, diagnostics, game project). The three sheets share `game/shared/_menu-sheet.scss` and
+  `menu-keys.ts`. Never add an engine tool to the game's menu. Next: the game's screens in pixel art like the fight.
 - Map plan (`docs/editeur/25-carte.md`): Menu → Carte, `game/map-plan/` the window, `model/map-plan.ts` (`drawMapPlan`: a
   map drawn from above from its data alone — ground, reliefs, the objects' pictures standing on their footprint — and
   its passages). `Game.held` (`GameService.setHeld`, set by `game.component` while the menu or one of its windows is

@@ -28,7 +28,7 @@ La valeur **Au début** est celle d'une nouvelle partie. Pendant le jeu, chaque 
 
 ## Test des variables
 
-Pour essayer ce qui dépend d'une variable : **Menu → Test des variables**, pendant la partie.
+Pour essayer ce qui dépend d'une variable : **Debug → Test des variables**, pendant la partie.
 
 - Chaque variable montre sa valeur du moment, à changer à la main (Non / Oui, ou − / + et le nombre), et sa valeur au début.
 - Une variable qui n'est plus à sa valeur au début a un trait jaune à gauche ; le bas de la fenêtre dit combien ont changé.

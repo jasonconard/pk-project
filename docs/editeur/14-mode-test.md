@@ -9,7 +9,7 @@ Quatre endroits :
 1. **Dans l'éditeur de carte** : le bouton **Tester** (la fiole, à côté de Jouer). « Touche la carte : le joueur apparaît là » ; on touche la case, la feuille **Tester ici** s'ouvre. Appuyer de nouveau sur Tester annule.
 2. **Dans la fenêtre d'un événement** : **Tester** (en haut). L'événement est gardé tel qu'il est, le joueur apparaît devant l'objet, puis l'événement se joue tout de suite (sans regarder son déclencheur ni ses conditions).
 3. **Dans l'éditeur de cinématiques** : **Voir → Tester avec des réglages**. Le joueur reste où il est, la cinématique se joue depuis le début, puis on peut continuer à jouer. (**Voir → Voir ici** la joue avec la partie de maintenant, comme avant.)
-4. **Dans le menu du jeu** : **Menu → Mode test**, la liste des tests gardés : **Régler** ouvre ses réglages, **Lancer** le joue à l'endroit où il a été gardé. **Nouveau test** garde la partie de maintenant, là où est le joueur.
+4. **Dans le menu du jeu** : **Debug → Mode test**, la liste des tests gardés : **Régler** ouvre ses réglages, **Lancer** le joue à l'endroit où il a été gardé. **Nouveau test** garde la partie de maintenant, là où est le joueur.
 
 ## La feuille « Tester ici »
 
@@ -50,6 +50,6 @@ Une fenêtre (plein écran sur téléphone ; sur ordinateur, les tests gardés �
 - `shared/model/test-preset.ts` : un test gardé (`TestPreset`, `pk-tests`), `testFromGame` (la partie de maintenant), `applyTest` (la partie prend l'état du test).
 - `shared/services/test-mode.service.ts` : les tests gardés, la feuille demandée, lancer / recommencer / quitter ; la partie mise de côté est gardée dans `pk-test-run` (rendue au démarrage si le jeu s'est fermé pendant un test).
 - `shared/services/game-saves.ts` : `captureGame` / `restoreProgress` (aussi utilisés par les sauvegardes).
-- `test-mode/` : `test-sheet` (Tester ici), `test-settings` (les réglages), `test-list` (Menu → Mode test), `test-banner` (le bandeau et Quitter le test ?).
+- `test-mode/` : `test-sheet` (Tester ici), `test-settings` (les réglages), `test-list` (Debug → Mode test), `test-banner` (le bandeau et Quitter le test ?).
 
 (Chemins relatifs à `src/app/modules/game/`.)
