@@ -1,34 +1,56 @@
-@use '../shared/dialog';
+@use '../../../core/pixel';
 
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 0 16px 16px;
-  overflow-y: auto;
+/* The menu's Liens page: one card per link met. */
+
+:host {
+  --soft: #b9c0d8;
+  --heart: #ff7a90;
+
+  display: block;
 }
 
 .intro {
-  margin: 0;
-  color: #b8bbc8;
-  font-size: 12px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--soft);
 }
 
-article {
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+li {
+  @include pixel.panel;
+
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.06);
+  padding: 10px;
+  animation: link-in 200ms steps(4) both;
+  animation-delay: calc(min(var(--i, 0), 8) * 50ms);
+}
 
-  img, .no-face {
-    flex-shrink: 0;
-    width: 56px;
-    height: 56px;
-    border-radius: 12px;
-    image-rendering: pixelated;
-    background: #2a2b33;
+@keyframes link-in {
+  from {
+    translate: 0 10px;
+    opacity: 0;
+  }
+}
+
+.portrait {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border: 2px solid pixel.$gold-dark;
+  object-fit: cover;
+  image-rendering: pixelated;
+
+  &.none {
+    background: pixel.$ink;
   }
 }
 
@@ -38,44 +60,98 @@ article {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
 
-  small {
-    color: #b8bbc8;
-    font-size: 11px;
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+
+  strong {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 
-.top, .bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-
+/* (numbers are never bold: the pixel font's bold 2 and 3 read as 8) */
 .level {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #ff9ab0;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 14px;
+  color: pixel.$text-gold;
 
   svg {
-    width: 13px;
-    height: 13px;
-    color: #ff6a8a;
+    font-size: 13px;
+    color: var(--heart);
+    fill: var(--heart);
   }
 }
 
-.bar {
-  height: 6px;
-  border-radius: 3px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.1);
+.role {
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.gauge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+
+  .track {
+    flex: 1;
+    height: 8px;
+    background: pixel.$ink;
+  }
 
   i {
     display: block;
     height: 100%;
-    background: #ff6a8a;
+    background: var(--heart);
+  }
+
+  .value {
+    min-width: 52px;
+    text-align: right;
+  }
+}
+
+.brings {
+  font-size: 13px;
+  color: #5fd68a;
+}
+
+.empty {
+  justify-content: center;
+  padding: 24px 12px;
+  border-color: #2f3a5c;
+  box-shadow: none;
+  background: #141a2c;
+  font-size: 14px;
+  color: #6a7396;
+  text-align: center;
+}
+
+/* Landscape and computers: two links side by side */
+@media (min-width: 700px), (orientation: landscape) {
+  .links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .empty {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  li {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
   }
 }

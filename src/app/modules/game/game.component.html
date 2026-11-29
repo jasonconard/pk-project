@@ -243,10 +243,6 @@
 
 <game-test-banner />
 
-@if (linksOpen()) {
-  <game-links (closed)="closeWindow(linksOpen)" />
-}
-
 @if (teamOpen()) {
   <game-team [start]="teamMember()" (closed)="closeWindow(teamOpen)" />
 }

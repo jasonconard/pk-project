@@ -60,7 +60,6 @@ import { DebugPanelComponent } from "./debug-panel/debug-panel.component";
 import { GameMenuComponent, MenuAction } from "./game-menu/game-menu.component";
 import { GameSavesComponent } from "./game-saves/game-saves.component";
 import { AgendaComponent } from "./agenda/agenda.component";
-import { LinksComponent } from "./links/links.component";
 import { TeamComponent } from "./team/team.component";
 import { MapPlanComponent } from "./map-plan/map-plan.component";
 import { LinkToastComponent } from "./link-toast/link-toast.component";
@@ -98,7 +97,6 @@ import { ActionZone } from "./shared/model/action-zone";
     StickComponent,
     MessageComponent,
     AgendaComponent,
-    LinksComponent,
     TeamComponent,
     MapPlanComponent,
     LinkToastComponent,
@@ -204,7 +202,6 @@ export class GameComponent {
   /** The saved games dialog (menu → Sauver). */
   protected readonly savesOpen = signal(false);
   protected readonly agendaOpen = signal(false);
-  protected readonly linksOpen = signal(false);
   protected readonly teamOpen = signal(false);
   protected readonly planOpen = signal(false);
   /** The Offrir action of an event: the NPC to give a gift to (null: none asked). */
@@ -274,7 +271,6 @@ export class GameComponent {
         this.menuOpen() ||
           this.savesOpen() ||
           this.agendaOpen() ||
-          this.linksOpen() ||
           this.teamOpen() ||
           this.planOpen()
       )
@@ -327,7 +323,6 @@ export class GameComponent {
         !this.releaseNotes() &&
         !this.savesOpen() &&
         !this.agendaOpen() &&
-        !this.linksOpen() &&
         !this.teamOpen() &&
         !this.planOpen() &&
         !this.variablesTestOpen() &&
@@ -481,7 +476,6 @@ export class GameComponent {
   protected openEntry(action: MenuAction): void {
     const open: Partial<Record<MenuAction, WritableSignal<boolean>>> = {
       team: this.teamOpen,
-      links: this.linksOpen,
       agenda: this.agendaOpen,
       plan: this.planOpen,
       saves: this.savesOpen,

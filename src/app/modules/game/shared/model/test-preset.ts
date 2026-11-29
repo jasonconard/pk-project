@@ -22,6 +22,7 @@ import {
   restoreVariableValues,
   VariableValues,
 } from "../../../variables-editor/shared/variable-values";
+import { CODE_TESTS } from "../../../../../assets/tests/tests";
 import { WeatherType } from "../weather/Weather";
 import { restoreCutscenesSeen, seenCutscenes } from "./cutscene-seen";
 import { restoreDungeonState } from "./dungeon-state";
@@ -51,6 +52,11 @@ export interface TestPreset {
   team: string[];
   /** Character id → its level. */
   levels: Record<string, number>;
+  /**
+   * Character id → how it starts when it is not at its best: the share of its PV and PM it has (0 to 1; missing:
+   * full) and its states. Only in the tests the game comes with (the test's sheet does not set it).
+   */
+  hurt?: Record<string, { hp?: number; mp?: number; states?: string[] }>;
   /** Item id → how many. */
   items: Record<string, number>;
   money: number;
@@ -73,9 +79,12 @@ export interface TestTime {
   weather: WeatherType;
 }
 
+/** The browser's tests; until it keeps a list of its own, the ones the game comes with (assets/tests/tests.ts). */
 export function loadTests(): TestPreset[] {
   const list = readJson<unknown>(TESTS_KEY);
-  return Array.isArray(list) ? list.filter(isTest) : [];
+  return Array.isArray(list)
+    ? list.filter(isTest)
+    : structuredClone(CODE_TESTS);
 }
 
 /** False if the browser refused (no room). */
@@ -140,7 +149,7 @@ export function linkPointsAt(id: string, level: number, db: GameDatabase) {
 }
 
 /**
- * The game takes a test's state: its variables, its team (levels, full health), bag, money and links, the cutscenes
+ * The game takes a test's state: its variables, its team (levels, full health unless `hurt`), bag, money and links, the cutscenes
  * it has seen; no dungeon run, the objects moved by events back to their place. (Where and when: the game's.)
  */
 export function applyTest(test: TestPreset): void {
@@ -155,13 +164,18 @@ export function applyTest(test: TestPreset): void {
       c.levelMax,
       Math.max(1, test.levels[c.id] ?? c.levelStart)
     );
+    const hurt = test.hurt?.[c.id];
+    const share = (max: number, part = 1) =>
+      Math.max(1, Math.round(max * Math.min(1, Math.max(0, part))));
     members[c.id] = {
       ...memberProgress(c),
       level,
       xp: 0,
-      hp: statAt(c, "hp", level),
-      mp: statAt(c, "mp", level),
-      states: [],
+      hp: share(statAt(c, "hp", level), hurt?.hp),
+      mp: share(statAt(c, "mp", level), hurt?.mp),
+      states: (hurt?.states ?? []).filter((id) =>
+        db.states.some((state) => state.id === id)
+      ),
     };
   }
   const party: PartyState = {
