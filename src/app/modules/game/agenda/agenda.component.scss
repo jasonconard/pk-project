@@ -1,116 +1,201 @@
-@use '../shared/dialog';
+@use '../../../core/pixel';
 
-.content {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 0 16px 16px;
+/* The menu's Agenda page: the month, today's moments, the days to come (side by side in landscape). */
+
+:host {
+  --inset: #141a2c;
+  --line: #2f3a5c;
+  --soft: #b9c0d8;
+
+  display: grid;
+  gap: 10px;
+  align-items: start;
+  // (the page is as tall as the menu: its blocks stay at the top, not spread over it)
+  align-content: start;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+.side {
+  display: grid;
+  gap: 10px;
+}
+
+.panel {
+  @include pixel.panel;
+
+  padding: 10px;
+  animation: panel-in 200ms steps(4) both;
+}
+
+.side .panel:nth-child(1) {
+  animation-delay: 60ms;
+}
+
+.side .panel:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+@keyframes panel-in {
+  from {
+    translate: 0 10px;
+    opacity: 0;
+  }
+}
+
+/* --- The month --- */
+
+.calendar {
+  overflow: hidden;
 }
 
 .month {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
 
   button {
-    width: 36px;
-    height: 36px;
-    display: inline-flex;
+    width: 34px;
+    height: 34px;
+    display: flex;
     align-items: center;
     justify-content: center;
-    border: 0;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.08);
-    color: inherit;
+    background: var(--line);
+    font-size: 18px;
+
+    &:hover {
+      background: #3d4a70;
+    }
   }
 
+  /* (it holds the year: never bold) */
   b {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 16px;
+    font-size: 17px;
+    font-weight: 500;
 
     svg {
-      color: var(--c);
+      color: var(--c, #{pixel.$gold});
     }
   }
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  gap: 2px;
-  padding: 8px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.06);
+  grid-template-columns: repeat(var(--cols, 7), minmax(0, 1fr));
+  gap: 3px;
+  animation: month-in 200ms steps(4) both;
+
+  &.from-left {
+    animation-name: month-in-left;
+  }
+}
+
+@keyframes month-in {
+  from {
+    translate: 24px 0;
+    opacity: 0;
+  }
+}
+
+@keyframes month-in-left {
+  from {
+    translate: -24px 0;
+    opacity: 0;
+  }
 }
 
 .weekday {
-  padding-bottom: 4px;
+  padding-bottom: 2px;
   text-align: center;
-  font-size: 11px;
-  font-weight: 600;
-  color: #b8bbc8;
+  font-size: 12px;
+  color: var(--soft);
 }
 
 .day {
   position: relative;
-  height: 36px;
+  aspect-ratio: 1;
+  max-height: 44px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
-  font-size: 13px;
+  background: var(--inset);
+  font-size: 15px;
 
   &.past {
-    color: #8a8d9c;
+    color: #6a7396;
   }
 
   &.today {
-    background: rgba(255, 176, 74, 0.2);
-    box-shadow: inset 0 0 0 1.5px #ffb04a;
-    color: #ffb04a;
-    font-weight: 700;
+    background: pixel.$gold;
+    color: pixel.$ink;
+    box-shadow: inset 0 0 0 2px pixel.$text-gold;
+    animation: today-blink 1.2s steps(2, jump-none) infinite;
   }
 }
 
+@keyframes today-blink {
+  50% {
+    box-shadow: inset 0 0 0 2px pixel.$gold-dark;
+  }
+}
+
+/* A special day: small squares of its colour under the number */
 .marks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
   display: flex;
+  justify-content: center;
   gap: 2px;
 
   i {
     width: 5px;
     height: 5px;
-    border-radius: 50%;
+    box-shadow: 0 0 0 1px pixel.$ink;
   }
 }
+
+/* --- Today --- */
 
 .today-head {
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+
+  b {
+    font-size: 16px;
+    font-weight: 500;
+  }
 
   span {
-    color: #b8bbc8;
-    font-size: 13px;
+    font-size: 15px;
+    color: pixel.$text-gold;
   }
 }
 
-.today-special, .coming li {
+.today-special {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0;
-  font-size: 13px;
+  margin: 0 0 6px;
+  font-size: 14px;
 
   i {
-    flex-shrink: 0;
     width: 8px;
     height: 8px;
-    border-radius: 50%;
     background: var(--c);
   }
 }
@@ -119,66 +204,116 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.06);
+  display: grid;
+  gap: 3px;
 
   li {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 9px 12px;
+    padding: 6px 8px;
+    background: var(--inset);
 
-    & + li {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    svg {
+      flex: none;
+      font-size: 16px;
+      color: var(--soft);
     }
 
     &.past {
-      opacity: 0.55;
+      opacity: 0.5;
     }
 
     &.now {
-      color: #ffb04a;
-    }
+      background: #2a3554;
+      box-shadow: inset 3px 0 0 pixel.$gold;
 
-    svg {
-      width: 18px;
-      height: 18px;
+      svg, b, .what {
+        color: pixel.$text-gold;
+      }
     }
   }
 
   .texts {
     flex: 1;
+    min-width: 0;
     display: flex;
-    flex-direction: column;
+    align-items: baseline;
+    gap: 8px;
+
+    b {
+      font-size: 15px;
+      font-weight: 400;
+    }
 
     small {
-      color: #b8bbc8;
-      font-size: 11px;
+      font-size: 12px;
+      color: var(--soft);
     }
   }
 
   .what {
-    font-size: 12px;
+    font-size: 13px;
+    color: var(--soft);
+    text-align: right;
   }
 }
 
+/* --- To come --- */
+
 h3 {
-  margin: 4px 0 0;
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #b8bbc8;
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: pixel.$text-gold;
 }
 
 .coming {
   margin: 0;
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: grid;
+  gap: 5px;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  i {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background: var(--c);
+  }
+
+  b {
+    flex: none;
+    font-weight: 500;
+  }
 
   span {
-    color: #b8bbc8;
+    color: var(--soft);
+  }
+}
+
+/* Landscape and computers: the month on the left, today and what comes on the right */
+@media (min-width: 700px), (orientation: landscape) {
+  :host {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .day {
+    max-height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, .grid, .day.today {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+    animation-iteration-count: 1;
   }
 }

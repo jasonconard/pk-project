@@ -47,6 +47,13 @@
           animate.leave="page-out"
         />
       }
+      @case ("agenda") {
+        <game-agenda
+          class="page"
+          animate.enter="page-in"
+          animate.leave="page-out"
+        />
+      }
       @case ("links") {
         <game-links
           class="page"

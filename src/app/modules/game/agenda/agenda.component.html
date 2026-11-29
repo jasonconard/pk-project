@@ -1,61 +1,48 @@
-<div class="backdrop" (click)="closed.emit()"></div>
-<section
-  class="dialog"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="agenda-title"
->
-  <header>
-    <h2 id="agenda-title">Agenda</h2>
-    <button
-      type="button"
-      class="close"
-      aria-label="Fermer"
-      title="Fermer (Échap)"
-      (click)="closed.emit()"
-    >
-      <svg lucideX></svg>
+<section class="panel calendar" aria-label="Calendrier">
+  <div class="month">
+    <button type="button" aria-label="Mois d'avant" (click)="moveMonth(-1)">
+      <svg lucideChevronLeft></svg>
     </button>
-  </header>
-  <div class="content">
-    <div class="month">
-      <button type="button" aria-label="Mois d'avant" (click)="moveMonth(-1)">
-        <svg lucideChevronLeft></svg>
-      </button>
-      <b [style.--c]="monthColor()">
-        @switch (monthIcon()) {
-          @case ("sprout") {
-            <svg lucideSprout></svg>
-          }
-          @case ("sun") {
-            <svg lucideSun></svg>
-          }
-          @case ("leaf") {
-            <svg lucideLeaf></svg>
-          }
-          @case ("snowflake") {
-            <svg lucideSnowflake></svg>
-          }
-          @case ("flower") {
-            <svg lucideFlower></svg>
-          }
-          @case ("cloud-rain") {
-            <svg lucideCloudRain></svg>
-          }
-          @case ("moon") {
-            <svg lucideMoon></svg>
-          }
-          @default {
-            <svg lucideStar></svg>
-          }
+    <b [style.--c]="monthColor()">
+      @switch (monthIcon()) {
+        @case ("sprout") {
+          <svg lucideSprout></svg>
         }
-        {{ monthTitle() }}
-      </b>
-      <button type="button" aria-label="Mois d'après" (click)="moveMonth(1)">
-        <svg lucideChevronRight></svg>
-      </button>
-    </div>
-    <div class="grid" [style.--cols]="weekNames.length">
+        @case ("sun") {
+          <svg lucideSun></svg>
+        }
+        @case ("leaf") {
+          <svg lucideLeaf></svg>
+        }
+        @case ("snowflake") {
+          <svg lucideSnowflake></svg>
+        }
+        @case ("flower") {
+          <svg lucideFlower></svg>
+        }
+        @case ("cloud-rain") {
+          <svg lucideCloudRain></svg>
+        }
+        @case ("moon") {
+          <svg lucideMoon></svg>
+        }
+        @default {
+          <svg lucideStar></svg>
+        }
+      }
+      {{ monthTitle() }}
+    </b>
+    <button type="button" aria-label="Mois d'après" (click)="moveMonth(1)">
+      <svg lucideChevronRight></svg>
+    </button>
+  </div>
+  <!-- (keyed on the month: its grid slides in at each change) -->
+  @for (key of [monthTitle()]; track key) {
+    <div
+      class="grid"
+      [class.from-left]="monthBack()"
+      [style.--cols]="weekNames.length"
+    >
       @for (d of weekNames; track $index) {
         <span class="weekday">{{ d }}</span>
       }
@@ -82,7 +69,11 @@
         }
       }
     </div>
+  }
+</section>
 
+<div class="side">
+  <section class="panel today" aria-label="Aujourd'hui">
     <div class="today-head">
       <b>{{ todayText() }}</b>
       <span>{{ hourText() }}</span>
@@ -117,8 +108,10 @@
         </li>
       }
     </ol>
+  </section>
 
-    @if (coming().length) {
+  @if (coming().length) {
+    <section class="panel" aria-label="À venir">
       <h3>À venir</h3>
       <ul class="coming">
         @for (c of coming(); track c.special.id) {
@@ -134,6 +127,6 @@
           </li>
         }
       </ul>
-    }
-  </div>
-</section>
+    </section>
+  }
+</div>

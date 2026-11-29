@@ -273,10 +273,6 @@
 
 <game-link-toast />
 
-@if (agendaOpen()) {
-  <game-agenda (closed)="closeWindow(agendaOpen)" />
-}
-
 @if (savesOpen()) {
   <game-saves
     [version]="appVersion"

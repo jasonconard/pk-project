@@ -10,6 +10,7 @@ import {
   signal,
 } from "@angular/core";
 import { currentParty } from "../../database-editor/shared/party";
+import { AgendaComponent } from "../agenda/agenda.component";
 import { BagComponent } from "../bag/bag.component";
 import { LinksComponent } from "../links/links.component";
 import { GameSettingsComponent } from "../game-settings/game-settings.component";
@@ -48,7 +49,12 @@ const RUBRICS: Rubric[] = [
     icon: "links",
     hint: "Les liens noués, le plus fort d'abord",
   },
-  { action: "agenda", label: "Agenda", icon: "agenda", hint: "" },
+  {
+    action: "agenda",
+    label: "Agenda",
+    icon: "agenda",
+    hint: "Le mois, la journée, les jours à venir",
+  },
   { action: "plan", label: "Carte", icon: "map", hint: "" },
   { action: "saves", label: "Sauver", icon: "save", hint: "" },
   {
@@ -60,7 +66,13 @@ const RUBRICS: Rubric[] = [
 ];
 
 /** The rubrics that are a page of the menu; the others still open their own window (until they are redrawn). */
-const PAGES = new Set<MenuAction>(["team", "bag", "links", "settings"]);
+const PAGES = new Set<MenuAction>([
+  "team",
+  "bag",
+  "links",
+  "agenda",
+  "settings",
+]);
 
 /**
  * The game's menu (the Menu button, or Escape), like an RPG's (design/main-view.pen, Menu RPG): the whole screen, in
@@ -71,6 +83,7 @@ const PAGES = new Set<MenuAction>(["team", "bag", "links", "settings"]);
 @Component({
   selector: "game-menu",
   imports: [
+    AgendaComponent,
     BagComponent,
     GameSettingsComponent,
     LinksComponent,

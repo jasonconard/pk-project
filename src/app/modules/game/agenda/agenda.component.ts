@@ -11,17 +11,14 @@ import {
   LucideSun,
   LucideSunrise,
   LucideSunset,
-  LucideX,
 } from "@lucide/angular";
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
   inject,
-  output,
   signal,
 } from "@angular/core";
-import { EscapeService } from "../../../core/shared/service/escape.service";
 import { GameService } from "../shared/services/game.service";
 import {
   dateLabel,
@@ -41,9 +38,8 @@ const AHEAD_DAYS = 60;
 const AHEAD_MAX = 4;
 
 /**
- * The Agenda (game menu, design/main-view.pen, Temps · Jeu · Agenda): a month of the game's calendar (today, the
- * special days marked), today's moments of the day, and the special days to come. Closed by the ✕, the backdrop or
- * Escape.
+ * The menu's Agenda page (design/main-view.pen, Temps · Jeu · Agenda, in the menu's slate and gold): a month of the
+ * game's calendar (today, the special days marked), today's moments of the day, and the special days to come.
  */
 @Component({
   selector: "game-agenda",
@@ -60,15 +56,12 @@ const AHEAD_MAX = 4;
     LucideSun,
     LucideSunrise,
     LucideSunset,
-    LucideX,
   ],
   templateUrl: "./agenda.component.html",
   styleUrl: "./agenda.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AgendaComponent {
-  readonly closed = output<void>();
-
   private readonly gameService = inject(GameService);
   protected readonly calendar = gameCalendar();
   protected readonly today = this.gameService.date;
@@ -82,6 +75,8 @@ export class AgendaComponent {
   });
   protected readonly weekNames = this.calendar.week.map(shortWeekday);
 
+  /** The month shown comes from the left (the month before was asked). */
+  protected readonly monthBack = signal(false);
   /** The month shown (year, month index): today's first. */
   protected readonly shown = signal({
     year: this.today().year,
@@ -187,13 +182,10 @@ export class AgendaComponent {
     return found;
   });
 
-  constructor() {
-    inject(EscapeService).whileAlive(() => this.closed.emit());
-  }
-
   /** The month before (-1) or after (+1). */
   protected moveMonth(by: -1 | 1): void {
     const months = this.calendar.months.length;
+    this.monthBack.set(by < 0);
     this.shown.update(({ year, month }) => {
       let m = month + by;
       let y = year;

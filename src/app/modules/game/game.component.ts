@@ -59,7 +59,6 @@ import {
 import { DebugPanelComponent } from "./debug-panel/debug-panel.component";
 import { GameMenuComponent, MenuAction } from "./game-menu/game-menu.component";
 import { GameSavesComponent } from "./game-saves/game-saves.component";
-import { AgendaComponent } from "./agenda/agenda.component";
 import { TeamComponent } from "./team/team.component";
 import { MapPlanComponent } from "./map-plan/map-plan.component";
 import { LinkToastComponent } from "./link-toast/link-toast.component";
@@ -96,7 +95,6 @@ import { ActionZone } from "./shared/model/action-zone";
   imports: [
     StickComponent,
     MessageComponent,
-    AgendaComponent,
     TeamComponent,
     MapPlanComponent,
     LinkToastComponent,
@@ -201,7 +199,6 @@ export class GameComponent {
   protected readonly releaseNotes = signal(false);
   /** The saved games dialog (menu → Sauver). */
   protected readonly savesOpen = signal(false);
-  protected readonly agendaOpen = signal(false);
   protected readonly teamOpen = signal(false);
   protected readonly planOpen = signal(false);
   /** The Offrir action of an event: the NPC to give a gift to (null: none asked). */
@@ -270,7 +267,6 @@ export class GameComponent {
       this.gameService.setHeld(
         this.menuOpen() ||
           this.savesOpen() ||
-          this.agendaOpen() ||
           this.teamOpen() ||
           this.planOpen()
       )
@@ -322,7 +318,6 @@ export class GameComponent {
         !this.debugOpen() &&
         !this.releaseNotes() &&
         !this.savesOpen() &&
-        !this.agendaOpen() &&
         !this.teamOpen() &&
         !this.planOpen() &&
         !this.variablesTestOpen() &&
@@ -476,7 +471,6 @@ export class GameComponent {
   protected openEntry(action: MenuAction): void {
     const open: Partial<Record<MenuAction, WritableSignal<boolean>>> = {
       team: this.teamOpen,
-      agenda: this.agendaOpen,
       plan: this.planOpen,
       saves: this.savesOpen,
     };
