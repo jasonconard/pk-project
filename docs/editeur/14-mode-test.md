@@ -45,6 +45,22 @@ Une fenêtre (plein écran sur téléphone ; sur ordinateur, les tests gardés �
 - Les tests gardés font partie du projet de jeu (fichier `.pk`), comme les autres créations.
 - En commençant au début d'un moment, le bandeau « Le soir tombe » peut s'afficher.
 
+## Le test fourni : « Tout pour tester »
+
+Tant que l'appareil n'a pas sa propre liste de tests, le jeu en propose un : **Tout pour tester**. Il sert à voir tous les écrans du menu remplis, sans rien préparer.
+
+- **L'équipe** : Hugo (niveau 6) et Jason (niveau 5). Hugo commence blessé (4 PV sur 10), à moitié de ses PM et empoisonné ; Jason à trois quarts de ses PV. De quoi essayer une potion, un remède et le Soin.
+- **Le sac** : des objets de chaque sorte — potions, remèdes, graine de force, cristaux de feu, graines à planter, de l'équipement (épée, arc, bouclier, amulette, casque, cœur de prisme), une clé, la houe et l'arrosoir, des cadeaux.
+- **L'argent** : 1 250.
+- **Les liens** : niveau 3 avec Jason (ses bonus de combat s'affichent) et niveau 4 avec Bernard le boulanger (son avantage s'affiche).
+- Il démarre sur la carte du monde, le premier matin, par temps neutre.
+
+On le lance depuis **Créer → Debug → Mode test → Lancer**. Dès qu'on crée ou qu'on supprime un test, l'appareil garde sa propre liste, et ce test en fait partie comme les autres (on peut le régler ou le supprimer).
+
+Les liens de Jason et de Bernard sont réglés dans la base de données fournie : Jason apporte des bonus de stats et une compétence, Bernard un avantage par niveau, avec des cadeaux qu'il aime (braisepomme, bulbe de lune) et un qu'il n'aime pas (minerai brut).
+
+Les blessures et les états de départ ne se règlent pas depuis la fiche d'un test : seulement dans le fichier du jeu (`src/assets/tests/tests.ts`, champ `hurt`).
+
 ## Dans le code
 
 - `shared/model/test-preset.ts` : un test gardé (`TestPreset`, `pk-tests`), `testFromGame` (la partie de maintenant), `applyTest` (la partie prend l'état du test).

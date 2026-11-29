@@ -109,7 +109,9 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
   freezes the input and the camera follow; `preview` for the editor), `game/cutscene-overlay/` (bars, fade, title,
   bubbles, Passer held 2 s, ⏩), `game/cutscene-editor/` (opened from Éditeurs → Cinématiques over the map editor, talks
   to the game through `CutsceneHost`, see `GameService.cutsceneHost`); the `CUTSCENE` instruction.
-- Mode test (`docs/editeur/14-mode-test.md`): `model/test-preset.ts` (named tests `pk-tests`, also in the `.pk`;
+- Mode test (`docs/editeur/14-mode-test.md`): `model/test-preset.ts` (named tests `pk-tests`, also in the `.pk`; until the
+  browser keeps its own list, the ones of `src/assets/tests/tests.ts` — « Tout pour tester » fills every menu page: a hurt
+  and poisoned member (`TestPreset.hurt`), every kind of item, money, links with Jason and Bernard; use it to verify UI work;
   `testFromGame`, `applyTest`), `services/test-mode.service.ts` (the sheet asked, start / restart / quit; the game set
   aside in `pk-test-run`, given back at the next start), `game-saves.ts` `captureGame` / `restoreProgress`,
   `game/test-mode/` (`test-sheet` Tester ici, `test-settings`, `test-list` Debug → Mode test, `test-banner`).
@@ -162,7 +164,7 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
   gold (`core/_pixel.scss`: `font`, `panel`; numbers never bold). `game/game-menu/` is an RPG menu over the whole screen
   (design/main-view.pen « Menu RPG »): seven rubrics as PixelLab pictures (`assets/game/ui/`), the open one's page sliding
   in (`animate.enter` / `animate.leave` `page-in` / `page-out`, every animation in `steps()` and off with reduced
-  motion). `PAGES` lists the rubrics that are pages (`menu-team/`, `bag/`, `game-settings/`); the others still open their old
+  motion). `PAGES` lists the rubrics that are pages (`menu-team/`, `bag/`, `links/`, `game-settings/`); the others still open their old
   window (`GameComponent.openEntry`, `closeWindow` comes back to the menu) until each is redrawn as a page. The clock is
   read only in the game (`weather-panel` `gameMode`). The engine's tools live in the editor: `game/debug-panel/` (the
   bar's Debug; `game/shared/_menu-sheet.scss`, `menu-keys.ts`). Never add an engine tool to the game's menu.
