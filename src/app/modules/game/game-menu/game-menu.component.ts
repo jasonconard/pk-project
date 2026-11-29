@@ -12,6 +12,8 @@ import {
 import { currentParty } from "../../database-editor/shared/party";
 import { AgendaComponent } from "../agenda/agenda.component";
 import { BagComponent } from "../bag/bag.component";
+import { MapPlanComponent } from "../map-plan/map-plan.component";
+import { MapHelper } from "../shared/model/MapHelper";
 import { LinksComponent } from "../links/links.component";
 import { GameSettingsComponent } from "../game-settings/game-settings.component";
 import { captureMenuKeys } from "../shared/menu-keys";
@@ -55,7 +57,12 @@ const RUBRICS: Rubric[] = [
     icon: "agenda",
     hint: "Le mois, la journée, les jours à venir",
   },
-  { action: "plan", label: "Carte", icon: "map", hint: "" },
+  {
+    action: "plan",
+    label: "Carte",
+    icon: "map",
+    hint: "Glisser le plan pour le déplacer",
+  },
   { action: "saves", label: "Sauver", icon: "save", hint: "" },
   {
     action: "settings",
@@ -71,6 +78,7 @@ const PAGES = new Set<MenuAction>([
   "bag",
   "links",
   "agenda",
+  "plan",
   "settings",
 ]);
 
@@ -87,6 +95,7 @@ const PAGES = new Set<MenuAction>([
     BagComponent,
     GameSettingsComponent,
     LinksComponent,
+    MapPlanComponent,
     MenuTeamComponent,
   ],
   templateUrl: "./game-menu.component.html",
@@ -99,6 +108,8 @@ export class GameMenuComponent {
   /** « Lun. 1er printemps » and « Matin ». */
   readonly dateText = input("");
   readonly momentText = input("");
+  /** The map the player is on, for the plan. */
+  readonly mapHelper = input<MapHelper | null>();
   /** Installed version (package.json), for the settings. */
   readonly version = input.required<string>();
 

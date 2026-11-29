@@ -60,7 +60,6 @@ import { DebugPanelComponent } from "./debug-panel/debug-panel.component";
 import { GameMenuComponent, MenuAction } from "./game-menu/game-menu.component";
 import { GameSavesComponent } from "./game-saves/game-saves.component";
 import { TeamComponent } from "./team/team.component";
-import { MapPlanComponent } from "./map-plan/map-plan.component";
 import { LinkToastComponent } from "./link-toast/link-toast.component";
 import { GiftPickerComponent } from "./gift-picker/gift-picker.component";
 import { ShopComponent } from "./shop/shop.component";
@@ -96,7 +95,6 @@ import { ActionZone } from "./shared/model/action-zone";
     StickComponent,
     MessageComponent,
     TeamComponent,
-    MapPlanComponent,
     LinkToastComponent,
     GiftPickerComponent,
     ShopComponent,
@@ -200,7 +198,6 @@ export class GameComponent {
   /** The saved games dialog (menu → Sauver). */
   protected readonly savesOpen = signal(false);
   protected readonly teamOpen = signal(false);
-  protected readonly planOpen = signal(false);
   /** The Offrir action of an event: the NPC to give a gift to (null: none asked). */
   protected readonly giftFor = signal<string | null>(null);
   /** The crops: the seeds window, the harvest's message. */
@@ -265,10 +262,7 @@ export class GameComponent {
     // The game menu or one of its windows open: the game waits (no enemy comes while reading the plan)
     effect(() =>
       this.gameService.setHeld(
-        this.menuOpen() ||
-          this.savesOpen() ||
-          this.teamOpen() ||
-          this.planOpen()
+        this.menuOpen() || this.savesOpen() || this.teamOpen()
       )
     );
     // The map editor closed (B) or another map: the cutscene editor closes too (not while one of its cutscenes plays)
@@ -319,7 +313,6 @@ export class GameComponent {
         !this.releaseNotes() &&
         !this.savesOpen() &&
         !this.teamOpen() &&
-        !this.planOpen() &&
         !this.variablesTestOpen() &&
         !this.battleSimOpen() &&
         !this.testListOpen() &&
@@ -424,8 +417,16 @@ export class GameComponent {
     this.gameService.setTimeFlow(flowing);
   }
 
-  protected openVariablesTest(): void {
+  /** A debug tool that tries the game: the editor is left first (the tool is opened from its bar). */
+  private playForTool(): void {
     this.debugOpen.set(false);
+    if (this.hud()?.editMode) {
+      this.toggleEditMode();
+    }
+  }
+
+  protected openVariablesTest(): void {
+    this.playForTool();
     this.variablesTestOpen.set(true);
   }
 
@@ -443,7 +444,7 @@ export class GameComponent {
   }
 
   protected openDungeonTry(): void {
-    this.debugOpen.set(false);
+    this.playForTool();
     this.dungeonTryOpen.set(true);
   }
 
@@ -463,7 +464,7 @@ export class GameComponent {
   }
 
   protected openBattleSim(): void {
-    this.debugOpen.set(false);
+    this.playForTool();
     this.battleSimOpen.set(true);
   }
 
@@ -471,7 +472,6 @@ export class GameComponent {
   protected openEntry(action: MenuAction): void {
     const open: Partial<Record<MenuAction, WritableSignal<boolean>>> = {
       team: this.teamOpen,
-      plan: this.planOpen,
       saves: this.savesOpen,
     };
     const window = open[action];
@@ -506,10 +506,10 @@ export class GameComponent {
     this.menuOpen.set(true);
   }
 
-  /** The plan from the dungeon's mini-map. */
+  /** The plan from the dungeon's mini-map: the menu, on its Carte page. */
   protected openPlan(): void {
-    this.backToMenu = false;
-    this.planOpen.set(true);
+    this.menuStart.set("plan");
+    this.menuOpen.set(true);
   }
 
   protected shopDone(): void {

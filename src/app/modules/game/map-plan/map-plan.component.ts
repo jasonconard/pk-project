@@ -1,10 +1,8 @@
 import {
   LucideDoorOpen,
   LucideLocateFixed,
-  LucideMap,
   LucideMinus,
   LucidePlus,
-  LucideX,
 } from "@lucide/angular";
 import {
   afterNextRender,
@@ -15,11 +13,9 @@ import {
   ElementRef,
   inject,
   input,
-  output,
   signal,
   viewChild,
 } from "@angular/core";
-import { EscapeService } from "../../../core/shared/service/escape.service";
 import { loadDatabase } from "../../database-editor/shared/database-storage";
 import {
   exploredPlan,
@@ -56,31 +52,23 @@ const EXITS: Partial<Record<MiniTone, { name: string; kind: string }>> = {
 const DUNGEON = "dungeon:";
 
 /**
- * Menu → Carte (design/main-view.pen, Carte): the plan of the map the player is on (see map-plan.ts), drawn once when
- * the window opens. Over it: the player (an orange dot), a number on each passage to another map, listed under the
- * plan. The plan is dragged, zoomed with + / − (or the wheel), the target button comes back to the player. Closed by
- * the ✕, the backdrop or Escape.
+ * The menu's Carte page (design/main-view.pen, Carte, in the menu's slate and gold): the plan of the map the player is
+ * on (see map-plan.ts), drawn once when the page opens. Over it: the player (an orange dot), a number on each passage
+ * to another map, listed beside the plan. The plan is dragged, zoomed with + / − (or the wheel), the target button
+ * comes back to the player.
  *
  * In a dungeon (design/main-view.pen, Mini-carte), the plan is the mini-map in large: only what the team has seen,
  * the exits seen in place of the passages.
  */
 @Component({
   selector: "game-map-plan",
-  imports: [
-    LucideDoorOpen,
-    LucideLocateFixed,
-    LucideMap,
-    LucideMinus,
-    LucidePlus,
-    LucideX,
-  ],
+  imports: [LucideDoorOpen, LucideLocateFixed, LucideMinus, LucidePlus],
   templateUrl: "./map-plan.component.html",
   styleUrl: "./map-plan.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MapPlanComponent {
   readonly mapHelper = input.required<MapHelper>();
-  readonly closed = output<void>();
 
   private readonly view =
     viewChild.required<ElementRef<HTMLCanvasElement>>("view");
@@ -138,7 +126,6 @@ export class MapPlanComponent {
   protected readonly canZoomOut = computed(() => this.zoom() > this.zoomMin());
 
   constructor() {
-    inject(EscapeService).whileAlive(() => this.closed.emit());
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       const canvas = this.view().nativeElement;

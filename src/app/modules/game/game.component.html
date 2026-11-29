@@ -198,6 +198,7 @@
     [dateText]="dateText()"
     [momentText]="momentText()"
     [version]="appVersion"
+    [mapHelper]="hud()?.mapHelper"
     (closed)="menuOpen.set(false)"
     (opened)="openEntry($event)"
     (member)="openMember($event)"
@@ -245,10 +246,6 @@
 
 @if (teamOpen()) {
   <game-team [start]="teamMember()" (closed)="closeWindow(teamOpen)" />
-}
-
-@if (planOpen() && hud()?.mapHelper; as mapHelper) {
-  <game-map-plan [mapHelper]="mapHelper" (closed)="closeWindow(planOpen)" />
 }
 
 @if (farm.plantAsk()) {

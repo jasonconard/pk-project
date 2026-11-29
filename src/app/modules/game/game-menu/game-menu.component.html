@@ -54,6 +54,16 @@
           animate.leave="page-out"
         />
       }
+      @case ("plan") {
+        @if (mapHelper(); as helper) {
+          <game-map-plan
+            class="page"
+            animate.enter="page-in"
+            animate.leave="page-out"
+            [mapHelper]="helper"
+          />
+        }
+      }
       @case ("links") {
         <game-links
           class="page"
