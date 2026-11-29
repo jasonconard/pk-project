@@ -1,3 +1,8 @@
+@use '../../../core/pixel';
+
+/* A cutscene's overlay, in the game's slate and gold: the black bars, the fade, the title, the bubbles over the
+   actors' heads, Passer and the fast forward. */
+
 :host {
   // (no box of its own: the bars, the fade and the bubbles go under the messages, the buttons over them)
   display: contents;
@@ -9,11 +14,12 @@
 .bubble,
 .controls,
 .speed {
+  @include pixel.font;
+
   position: fixed;
   z-index: 850;
   pointer-events: none;
-  font-family: Roboto, sans-serif;
-  color: #fafafa;
+  color: pixel.$text;
 }
 
 .bar {
@@ -39,48 +45,61 @@
   }
 }
 
+/* A title in the middle of the screen: gold letters, a hard shadow under them */
 .title {
   left: 16px;
   right: 16px;
   top: 40%;
   margin: 0;
   text-align: center;
-  font-size: clamp(22px, 5vw, 40px);
+  font-size: clamp(24px, 5.5vw, 44px);
   font-weight: 700;
   letter-spacing: 0.04em;
-  text-shadow: 0 2px 12px #000c;
+  color: pixel.$text-gold;
+  text-shadow: 0 3px 0 pixel.$ink, 3px 0 0 pixel.$ink, -3px 0 0 pixel.$ink, 0 -3px 0 pixel.$ink;
 }
 
+/* A bubble over an actor's head: a small white square with an ink edge and a tail, popping in a few steps */
 .bubble {
-  width: 40px;
-  height: 36px;
-  margin: -44px 0 0 -20px;
-  border-radius: 13px;
-  background: #fff;
-  color: #1b1c22;
+  width: 36px;
+  height: 32px;
+  margin: -44px 0 0 -18px;
+  border: 3px solid pixel.$ink;
+  background: #fffdf2;
+  color: pixel.$ink;
   display: grid;
   place-items: center;
-  box-shadow: 0 2px 6px #0005;
-  animation: pop 0.25s ease-out;
+  box-shadow: 0 3px 0 #0e122099;
+  animation: pop 0.2s steps(3);
 
-  &::after {
+  &::before, &::after {
     content: "";
     position: absolute;
-    left: 14px;
-    bottom: -7px;
+    left: 10px;
     border: 6px solid transparent;
-    border-top: 7px solid #fff;
     border-bottom: 0;
+  }
+
+  /* (the tail: an ink triangle, a white one over it) */
+  &::before {
+    bottom: -9px;
+    border-top: 7px solid pixel.$ink;
+  }
+
+  &::after {
+    bottom: -5px;
+    border-top: 7px solid #fffdf2;
   }
 
   b {
     font-size: 22px;
+    font-weight: 700;
     line-height: 1;
   }
 
   svg {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
   }
 
   .heart {
@@ -103,7 +122,7 @@
 
 @keyframes pop {
   from {
-    transform: scale(0.3);
+    translate: 0 8px;
     opacity: 0;
   }
 }
@@ -112,39 +131,40 @@
   right: calc(16px + var(--safe-right, 0px));
   bottom: calc(22px + var(--safe-bottom, 0px));
   z-index: 950;
-
-  // A message open (core-message, 80 px high on phones, 160 px wider): the buttons above it
-  &.raised {
-    bottom: calc(106px + var(--safe-bottom, 0px));
-
-    @media (min-width: 851px) {
-      bottom: calc(186px + var(--safe-bottom, 0px));
-    }
-  }
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 6px;
+
+  // A message open (core-message: about 100 px high on phones, 140 px wider): the buttons above it
+  &.raised {
+    bottom: calc(126px + var(--safe-bottom, 0px));
+
+    @media (min-width: 851px) {
+      bottom: calc(166px + var(--safe-bottom, 0px));
+    }
+  }
 }
 
 .hint {
   margin: 0;
-  font-size: 12px;
-  color: #fafafab3;
-  text-shadow: 0 1px 4px #000;
+  font-size: 13px;
+  color: #b9c0d8;
+  text-shadow: 0 2px 0 pixel.$ink;
 }
 
 .buttons {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   pointer-events: auto;
 }
 
 button {
-  border: 2px solid #fafafa80;
-  color: #fafafa;
-  background: #ffffff1f;
-  font: 700 15px Roboto, sans-serif;
+  @include pixel.panel;
+
+  font-family: 'Pixelify Sans', 'Roboto', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
   cursor: pointer;
   touch-action: none;
   user-select: none;
@@ -158,31 +178,31 @@ button {
 }
 
 .fast {
-  width: 48px;
-  height: 48px;
-  border-radius: 24px;
+  width: 46px;
+  height: 46px;
   display: grid;
   place-items: center;
+  padding: 0;
 
   &.on {
-    background: #fafafa;
-    color: #111;
-    border-color: #fafafa;
+    border-color: pixel.$text-gold;
+    background: pixel.$gold;
+    color: pixel.$ink;
   }
 }
 
 .skip {
   position: relative;
   width: 142px;
-  height: 48px;
-  border-radius: 24px;
+  height: 46px;
   overflow: hidden;
   padding: 0;
 
+  /* (held: it fills with gold from the left) */
   .fill {
     position: absolute;
     inset: 0;
-    background: #c58af0;
+    background: pixel.$gold;
     transform-origin: left;
   }
 
@@ -192,24 +212,32 @@ button {
     align-items: center;
     justify-content: center;
     gap: 8px;
+    mix-blend-mode: difference;
   }
 }
 
 .speed {
+  @include pixel.panel;
+
   z-index: 950;
   top: calc(14px + var(--safe-top, 0px));
   right: calc(16px + var(--safe-right, 0px));
   margin: 0;
-  padding: 4px 10px;
-  border-radius: 12px;
-  background: #ffffff26;
+  padding: 2px 10px 4px;
   display: flex;
   align-items: center;
   gap: 4px;
-  font-weight: 700;
+  font-size: 15px;
 
   svg {
     width: 14px;
     height: 14px;
+    color: pixel.$gold;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    animation-duration: 1ms;
   }
 }
