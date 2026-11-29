@@ -4,23 +4,32 @@ Le jeu et le moteur sont séparés. En jouant, on ne voit que des écrans de jou
 
 ## L'écran de jeu
 
+L'écran de jeu est en ardoise et or, comme l'interface de combat.
+
 - **L'horloge**, en haut à gauche : la date, le moment, l'heure, la température. Elle se lit, elle ne se touche pas : en jeu, on ne change ni la météo ni l'heure. La météo vient de la carte, du donjon, du calendrier et des événements.
 - **Menu** (ou Échap) : le menu du jeu.
-- **Créer** (ou B) : la porte du moteur, l'éditeur de cartes.
+- **Créer** (ou B) : la porte du moteur, l'éditeur de cartes. Le bouton est petit et hors du thème du jeu.
 
 ## Le menu du jeu
 
-Sept entrées, rien d'autre :
+Le menu prend **tout l'écran**, comme dans un RPG.
 
-| Entrée | Ce qu'elle ouvre |
+- **En haut, les sept rubriques** en icônes : Équipe, Sac, Liens, Agenda, Carte, Sauver, Paramètres. Celle qui est ouverte a un cadre doré ; son nom est écrit dessous sur une étiquette dorée, avec l'argent et la date à droite.
+- **Dessous, la page de la rubrique.** On change de rubrique d'un toucher, sans revenir au jeu ; les flèches gauche et droite passent d'une page à l'autre.
+- **En bas** : une ligne d'aide et **Retour** (Échap). En paysage et sur ordinateur, tout tient sur la barre du haut.
+- **Les transitions** : le menu s'ouvre comme un volet, les pages glissent du côté d'où elles viennent, les cartes arrivent l'une après l'autre. Avec le réglage « réduire les animations » de l'appareil, tout est immédiat.
+
+| Rubrique | Ce qu'elle montre |
 |---|---|
-| **Équipe** | la fiche de chaque membre et son équipement ([24](24-menu-equipe.md)) |
+| **Équipe** | une carte par membre : portrait, niveau, PV, PM, son état, ce qu'il porte ; les places libres. Toucher un membre ouvre sa fiche ([24](24-menu-equipe.md)) |
 | **Sac** | les objets portés ([23](23-sac.md)) |
 | **Liens** | les liens noués et ce qu'ils apportent |
 | **Agenda** | le calendrier et les jours à venir |
 | **Carte** | le plan du lieu ([25](25-carte.md)) |
 | **Sauver** | les parties sauvegardées |
 | **Paramètres** | les réglages du joueur, ci-dessous |
+
+Le menu s'ouvre sur Équipe. Pour l'instant, **Équipe** et **Paramètres** sont des pages du menu ; les cinq autres rubriques ouvrent encore leur fenêtre d'avant, et la fermer ramène au menu. Elles deviendront des pages une à une.
 
 Tant que le menu ou une de ses fenêtres est ouvert, le jeu attend.
 
@@ -39,7 +48,7 @@ En mode Créer, le bouton **Debug** de la barre (l'insecte ; sur téléphone, da
 
 | Outil | À quoi il sert |
 |---|---|
-| **Paramètres du jeu** | la même fenêtre que Menu → Paramètres |
+| **Paramètres du jeu** | le menu du jeu, ouvert sur sa page Paramètres |
 | **L'équipe me suit** | les autres membres marchent derrière le héros, ou non ([18](18-equipe.md)) |
 | **Console de diagnostic** | images par seconde et détails du rendu, sous la barre |
 | **Projet de jeu** | exporter, importer, tout remettre à zéro ([05](05-sauvegarde-export.md)) |
@@ -52,10 +61,12 @@ En mode Créer, le bouton **Debug** de la barre (l'insecte ; sur téléphone, da
 
 ## Dans le code
 
-- `game/game-menu/` : le menu du jeu (7 entrées). `game/game-settings/` : Paramètres. `game/debug-panel/` : le Debug.
-- `game/shared/_menu-sheet.scss` : la feuille commune aux trois ; `game/shared/menu-keys.ts` : le clavier pris par une feuille ouverte.
+- `game/game-menu/` : le menu plein écran (les rubriques, le titre, l'argent, les transitions) ; `menu-team/` sa page Équipe. `game/game-settings/` : sa page Paramètres. `PAGES` dit quelles rubriques sont des pages ; les autres ouvrent leur fenêtre (`GameComponent.openEntry`, `closeWindow` ramène au menu).
+- `core/_pixel.scss` : le thème ardoise et or (police, panneau), commun au combat et au jeu. Chiffres jamais en gras.
+- `assets/game/ui/` : les icônes des rubriques, dessinées avec PixelLab.
+- `game/debug-panel/` : le Debug, avec `game/shared/_menu-sheet.scss` ; `game/shared/menu-keys.ts` : le clavier pris par un menu ouvert.
 - `weather-panel` avec `gameMode` : l'horloge seule, sans outils ni raccourcis.
 
 ## À venir
 
-Les écrans du jeu passeront en pixel art, comme l'interface de combat : l'écran de jeu et le menu d'abord, puis chaque fenêtre.
+Les rubriques Sac, Liens, Agenda, Carte et Sauver deviendront des pages du menu, puis la boutique, les dialogues et les messages passeront en pixel art. Les boutons Courir, Action et le stick aussi.
