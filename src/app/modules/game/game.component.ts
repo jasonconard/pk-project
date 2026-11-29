@@ -61,7 +61,6 @@ import { GameMenuComponent, MenuAction } from "./game-menu/game-menu.component";
 import { GameSavesComponent } from "./game-saves/game-saves.component";
 import { AgendaComponent } from "./agenda/agenda.component";
 import { LinksComponent } from "./links/links.component";
-import { BagComponent } from "./bag/bag.component";
 import { TeamComponent } from "./team/team.component";
 import { MapPlanComponent } from "./map-plan/map-plan.component";
 import { LinkToastComponent } from "./link-toast/link-toast.component";
@@ -100,7 +99,6 @@ import { ActionZone } from "./shared/model/action-zone";
     MessageComponent,
     AgendaComponent,
     LinksComponent,
-    BagComponent,
     TeamComponent,
     MapPlanComponent,
     LinkToastComponent,
@@ -207,7 +205,6 @@ export class GameComponent {
   protected readonly savesOpen = signal(false);
   protected readonly agendaOpen = signal(false);
   protected readonly linksOpen = signal(false);
-  protected readonly bagOpen = signal(false);
   protected readonly teamOpen = signal(false);
   protected readonly planOpen = signal(false);
   /** The Offrir action of an event: the NPC to give a gift to (null: none asked). */
@@ -278,7 +275,6 @@ export class GameComponent {
           this.savesOpen() ||
           this.agendaOpen() ||
           this.linksOpen() ||
-          this.bagOpen() ||
           this.teamOpen() ||
           this.planOpen()
       )
@@ -332,7 +328,6 @@ export class GameComponent {
         !this.savesOpen() &&
         !this.agendaOpen() &&
         !this.linksOpen() &&
-        !this.bagOpen() &&
         !this.teamOpen() &&
         !this.planOpen() &&
         !this.variablesTestOpen() &&
@@ -486,7 +481,6 @@ export class GameComponent {
   protected openEntry(action: MenuAction): void {
     const open: Partial<Record<MenuAction, WritableSignal<boolean>>> = {
       team: this.teamOpen,
-      bag: this.bagOpen,
       links: this.linksOpen,
       agenda: this.agendaOpen,
       plan: this.planOpen,

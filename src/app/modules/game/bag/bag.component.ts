@@ -1,35 +1,14 @@
-import {
-  LucideArrowLeft,
-  LucideBackpack,
-  LucideCoins,
-  LucideFlaskConical,
-  LucideGift,
-  LucideHandHeart,
-  LucideKeyRound,
-  LucideMinus,
-  LucidePackage,
-  LucidePlus,
-  LucideShield,
-  LucideTrash,
-  LucideX,
-} from "@lucide/angular";
+import { LucideMinus, LucidePackage, LucidePlus } from "@lucide/angular";
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  inject,
-  output,
   signal,
 } from "@angular/core";
-import { EscapeService } from "../../../core/shared/service/escape.service";
 import { DbItem, ItemKind } from "../../database-editor/shared/database";
 import { loadDatabase } from "../../database-editor/shared/database-storage";
+import { memberProgress } from "../../database-editor/shared/party";
 import {
-  currentParty,
-  memberProgress,
-} from "../../database-editor/shared/party";
-import {
-  bagCount,
   bagLines,
   canDrop,
   dropItem,
@@ -58,38 +37,22 @@ function useHint(item: DbItem): string {
 }
 
 /**
- * Menu → Sac (design/main-view.pen, Sac): the items carried, in four tabs by kind. Touching an item opens it: Utiliser
- * (a consumable that heals or makes one grow, outside a fight: the member is chosen, its bars show what it would
- * gain) and Jeter (how many; never a key item). Closed by the ✕, the backdrop or Escape.
+ * The menu's Sac page (design/main-view.pen, Menu RPG · Sac): the items carried, in four tabs by kind, and under the
+ * list (beside it in landscape) the item touched — what it is, the team with what it would give each member (a
+ * consumable that heals or makes one grow, outside a fight), Utiliser and Jeter (how many; never a key item).
  */
 @Component({
   selector: "game-bag",
-  imports: [
-    LucideArrowLeft,
-    LucideBackpack,
-    LucideCoins,
-    LucideFlaskConical,
-    LucideGift,
-    LucideHandHeart,
-    LucideKeyRound,
-    LucideMinus,
-    LucidePackage,
-    LucidePlus,
-    LucideShield,
-    LucideTrash,
-    LucideX,
-  ],
+  imports: [LucideMinus, LucidePackage, LucidePlus],
   templateUrl: "./bag.component.html",
   styleUrl: "./bag.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BagComponent {
-  readonly closed = output<void>();
-
   private readonly db = loadDatabase();
   protected readonly tabs: { id: ItemKind; label: string }[] = [
     { id: "consumable", label: "Objets" },
-    { id: "equipment", label: "Équip." },
+    { id: "equipment", label: "Équipement" },
     { id: "key", label: "Clés" },
     { id: "gift", label: "Cadeaux" },
   ];
@@ -99,22 +62,12 @@ export class BagComponent {
   /** Throwing the touched item away: how many. */
   protected readonly dropping = signal(false);
   protected readonly count = signal(1);
-  /** Using this item: the member choice is shown instead of the list. */
-  protected readonly using = signal<DbItem | null>(null);
-  /** The member chosen for it (its id). */
+  /** The member chosen for the item touched (its id). */
   protected readonly target = signal<string | null>(null);
   /** Changes after each use or throw (the bag and the team are read again). */
   private readonly version = signal(0);
   protected readonly notice = signal("");
 
-  protected readonly money = computed(() => {
-    this.version();
-    return currentParty().money;
-  });
-  protected readonly total = computed(() => {
-    this.version();
-    return bagCount();
-  });
   protected readonly lines = computed(() => {
     this.version();
     return bagLines(this.db, this.tab()).map(({ item, count }) => ({
@@ -125,12 +78,16 @@ export class BagComponent {
       hint: fieldUsable(item) ? "" : useHint(item),
     }));
   });
-  /** How many of the item being used are left. */
-  protected readonly left = computed(() => {
-    this.version();
-    return currentParty().items[this.using()?.id ?? ""] ?? 0;
+  /** The item touched, as its line of the list. */
+  protected readonly line = computed(
+    () => this.lines().find((l) => l.item.id === this.selected()) ?? null
+  );
+  /** The item touched when it can be used from the bag. */
+  private readonly using = computed(() => {
+    const line = this.line();
+    return line?.usable ? line.item : null;
   });
-  /** The team for the item being used: each member's bars before and after, and whether it needs it. */
+  /** The team for the item touched: each member's bars before and after, and whether it needs it. */
   protected readonly members = computed(() => {
     this.version();
     const item = this.using();
@@ -154,11 +111,6 @@ export class BagComponent {
     )
   );
 
-  constructor() {
-    inject(EscapeService).whileAlive(() => this.closed.emit());
-    // (Escape while choosing a member closes the bag too: the ← button goes back to the list)
-  }
-
   protected setTab(tab: ItemKind): void {
     this.tab.set(tab);
     this.selected.set(null);
@@ -171,6 +123,12 @@ export class BagComponent {
     this.dropping.set(false);
     this.count.set(1);
     this.notice.set("");
+    this.aimFirst();
+  }
+
+  /** The first member who needs the item touched is chosen. */
+  private aimFirst(): void {
+    this.target.set(this.members().find((m) => m.preview.useful)?.c.id ?? null);
   }
 
   protected step(delta: number, max: number): void {
@@ -190,17 +148,6 @@ export class BagComponent {
     }
   }
 
-  /** Opens the member choice for an item, the first member who needs it chosen. */
-  protected startUse(item: DbItem): void {
-    this.using.set(item);
-    this.notice.set("");
-    this.target.set(this.members().find((m) => m.preview.useful)?.c.id ?? null);
-  }
-
-  protected leaveUse(): void {
-    this.using.set(null);
-  }
-
   protected use(): void {
     const item = this.using();
     const targets = this.aimed().map((m) => m.c);
@@ -212,15 +159,13 @@ export class BagComponent {
     playSound("heal");
     this.notice.set(told);
     this.version.update((v) => v + 1);
-    if (this.left() < 1) {
-      this.using.set(null);
+    if (!this.line()) {
+      // (the last one was used)
       this.selected.set(null);
       return;
     }
     if (this.aimed().length === 0) {
-      this.target.set(
-        this.members().find((m) => m.preview.useful)?.c.id ?? null
-      );
+      this.aimFirst();
     }
   }
 

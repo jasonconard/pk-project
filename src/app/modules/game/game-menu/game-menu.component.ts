@@ -10,6 +10,7 @@ import {
   signal,
 } from "@angular/core";
 import { currentParty } from "../../database-editor/shared/party";
+import { BagComponent } from "../bag/bag.component";
 import { GameSettingsComponent } from "../game-settings/game-settings.component";
 import { captureMenuKeys } from "../shared/menu-keys";
 import { MenuTeamComponent } from "./menu-team/menu-team.component";
@@ -34,7 +35,12 @@ const RUBRICS: Rubric[] = [
     icon: "team",
     hint: "Toucher un membre : sa fiche",
   },
-  { action: "bag", label: "Sac", icon: "bag", hint: "" },
+  {
+    action: "bag",
+    label: "Sac",
+    icon: "bag",
+    hint: "Toucher un objet pour l'utiliser",
+  },
   { action: "links", label: "Liens", icon: "links", hint: "" },
   { action: "agenda", label: "Agenda", icon: "agenda", hint: "" },
   { action: "plan", label: "Carte", icon: "map", hint: "" },
@@ -48,7 +54,7 @@ const RUBRICS: Rubric[] = [
 ];
 
 /** The rubrics that are a page of the menu; the others still open their own window (until they are redrawn). */
-const PAGES = new Set<MenuAction>(["team", "settings"]);
+const PAGES = new Set<MenuAction>(["team", "bag", "settings"]);
 
 /**
  * The game's menu (the Menu button, or Escape), like an RPG's (design/main-view.pen, Menu RPG): the whole screen, in
@@ -58,7 +64,7 @@ const PAGES = new Set<MenuAction>(["team", "settings"]);
  */
 @Component({
   selector: "game-menu",
-  imports: [GameSettingsComponent, MenuTeamComponent],
+  imports: [BagComponent, GameSettingsComponent, MenuTeamComponent],
   templateUrl: "./game-menu.component.html",
   styleUrl: "./game-menu.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,

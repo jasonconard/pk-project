@@ -1,121 +1,265 @@
-@use '../shared/item-sheet';
+@use '../../../core/pixel';
 
-// The bag (design/main-view.pen, Sac): the shared sheet of items, in light blue; throwing away is red
+/* The menu's Sac page: the tabs, the list, the item touched under it (beside it in landscape). */
+
 :host {
-  --accent: #8fd0ff;
-  --on-accent: #06202f;
-  --red: #ff6b6b;
-  --hp: #5fd68a;
-  --mp: #5aa8ff;
+  --inset: #141a2c;
+  --line: #2f3a5c;
+  --soft: #b9c0d8;
+  --good: #5fd68a;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.badge {
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+/* --- The tabs --- */
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+
+  button {
+    padding: 6px 2px 8px;
+    overflow: hidden;
+    background: var(--inset);
+    color: var(--soft);
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &.on {
+      background: pixel.$gold;
+      color: pixel.$ink;
+      font-weight: 700;
+    }
+  }
+}
+
+.columns {
+  display: grid;
+  gap: 10px;
+  align-items: start;
+}
+
+/* --- The list --- */
+
+.list {
+  @include pixel.panel;
+
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  animation: list-in 180ms steps(4) both;
+
+  li {
+    animation: line-in 160ms steps(3) both;
+    animation-delay: calc(min(var(--i, 0), 8) * 30ms);
+  }
+}
+
+@keyframes list-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes line-in {
+  from {
+    translate: -8px 0;
+    opacity: 0;
+  }
+}
+
+.line {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  background: transparent;
+  text-align: left;
+  font-size: 16px;
+
+  &:hover {
+    background: #2a355466;
+  }
+
+  &.on {
+    background: #2a3554;
+    box-shadow: inset 3px 0 0 pixel.$gold;
+
+    .name {
+      color: pixel.$text-gold;
+    }
+  }
+
+  .name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* (numbers are never bold: the pixel font's bold 2 and 3 read as 8) */
+  .have {
+    font-size: 15px;
+  }
+}
+
+.icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  background: rgba(143, 208, 255, 0.15);
-  color: var(--accent);
+  font-size: 18px;
+  color: var(--soft);
 
-  svg {
-    width: 22px;
-    height: 22px;
+  img {
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+
+  &.big {
+    width: 40px;
+    height: 40px;
   }
 }
 
-.tabs button {
-  gap: 5px;
-  font-size: 13px;
+.empty {
+  padding: 18px 8px;
+  text-align: center;
+  font-size: 14px;
+  color: #6a7396;
 }
 
-.have {
-  color: var(--accent);
-  font-size: 15px;
-}
+/* --- The item touched --- */
 
-.line.danger {
-  box-shadow: inset 0 0 0 1.5px var(--red);
-}
+.detail {
+  @include pixel.panel;
 
-.buy + .buy {
-  margin-top: -4px;
-}
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  animation: detail-in 180ms steps(4) both;
 
-.go {
-  &.red {
-    background: var(--red);
-    color: #2b0707;
+  &.danger {
+    border-color: #e0554a;
   }
 
-  &.red-soft {
-    background: rgba(255, 107, 107, 0.15);
-    color: #ff9a9a;
+  header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
 
-  &.soft {
-    background: rgba(255, 255, 255, 0.08);
-    color: inherit;
+  .texts {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    strong {
+      font-size: 18px;
+    }
+
+    small {
+      font-size: 13px;
+      color: var(--soft);
+    }
   }
 }
 
-.hint {
-  padding: 0 12px 12px;
-  font-size: 11px;
-  color: var(--dim);
+@keyframes detail-in {
+  from {
+    translate: 0 8px;
+    opacity: 0;
+  }
 }
 
-// Using an item: the team, each member's bars before and after
+.members {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  background: var(--inset);
+}
+
 .member {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px;
-  border-radius: 16px;
-  background: var(--chip);
-  box-shadow: inset 0 0 0 1.5px transparent;
+  gap: 8px;
+  padding: 5px 6px;
+  background: transparent;
   text-align: left;
 
-  &.selected {
-    box-shadow: inset 0 0 0 1.5px var(--accent);
+  &.on {
+    background: #2a3554;
+    box-shadow: inset 3px 0 0 pixel.$gold;
+
+    b {
+      color: pixel.$text-gold;
+    }
   }
 
   &.off {
     opacity: 0.5;
+    cursor: default;
   }
 
   &:disabled {
     cursor: default;
   }
-}
 
-.who {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-
-  small {
-    font-size: 11px;
-    color: var(--dim);
+  .portrait {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border: 2px solid pixel.$gold-dark;
+    object-fit: cover;
+    image-rendering: pixelated;
   }
 
-  .gains {
-    color: var(--accent);
-    font-weight: 600;
+  .who {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
   }
-}
 
-.name {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
+  .who-name {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
 
-  b {
-    font-size: 15px;
+    b {
+      font-weight: 400;
+    }
+
+    small {
+      font-size: 12px;
+      color: var(--soft);
+    }
+
+    .gains {
+      color: var(--good);
+    }
   }
 }
 
@@ -123,54 +267,143 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: 12px;
 
-  > b {
-    width: 20px;
+  .bar-name {
+    color: var(--soft);
   }
 
   .track {
     position: relative;
     flex: 1;
-    height: 6px;
-    overflow: hidden;
-    border-radius: 3px;
-    background: rgba(0, 0, 0, 0.35);
+    height: 8px;
+    background: pixel.$ink;
 
     i {
       position: absolute;
       inset: 0 auto 0 0;
-      border-radius: 3px;
     }
+  }
 
-    .gain {
-      background: #fff;
-    }
+  &.hp i {
+    background: #5fd68a;
+  }
+
+  &.mp i {
+    background: #5aa8ff;
+  }
+
+  /* What the item gives back: the lighter part, blinking slowly */
+  i.gain {
+    background: #d6ffe3;
+    animation: gain-blink 900ms steps(2, jump-none) infinite;
+  }
+
+  &.mp i.gain {
+    background: #d6ebff;
   }
 
   .value {
-    min-width: 62px;
+    min-width: 58px;
     text-align: right;
-    color: var(--dim);
 
     &.up {
-      color: #fff;
-      font-weight: 700;
+      color: var(--good);
     }
   }
+}
 
-  &.hp {
-    > b { color: var(--hp); }
-    .track i:not(.gain) { background: var(--hp); }
-  }
-
-  &.mp {
-    > b { color: var(--mp); }
-    .track i:not(.gain) { background: var(--mp); }
+@keyframes gain-blink {
+  50% {
+    opacity: 0.55;
   }
 }
 
 .acts {
   display: flex;
-  padding: 0 16px;
+  align-items: center;
+  gap: 8px;
+
+  button {
+    padding: 8px 12px 10px;
+    font-size: 15px;
+  }
+
+  .go {
+    flex: 1;
+    background: pixel.$gold;
+    color: pixel.$ink;
+    font-weight: 700;
+
+    &:disabled {
+      background: var(--line);
+      color: var(--soft);
+      font-weight: 400;
+      cursor: default;
+    }
+
+    &.red {
+      background: #b0413e;
+      color: pixel.$text;
+      /* (it holds a number: never bold) */
+      font-weight: 500;
+    }
+  }
+
+  .soft {
+    background: var(--line);
+  }
+
+  .step {
+    width: 36px;
+    padding: 8px 0 10px;
+    display: flex;
+    justify-content: center;
+    background: var(--line);
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+
+  .count {
+    min-width: 24px;
+    text-align: center;
+    font-size: 16px;
+  }
+}
+
+.hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.notice {
+  margin: 0;
+  padding: 6px 10px 8px;
+  background: var(--inset);
+  box-shadow: inset 3px 0 0 var(--good);
+  font-size: 14px;
+  animation: detail-in 180ms steps(4) both;
+}
+
+/* Landscape and computers: the list on the left, the item touched on the right */
+@media (min-width: 700px), (orientation: landscape) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .tabs {
+    max-width: 520px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list, .list li, .detail, .notice, .bar i.gain {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+    animation-iteration-count: 1;
+  }
 }

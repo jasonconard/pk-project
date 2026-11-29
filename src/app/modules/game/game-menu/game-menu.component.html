@@ -40,6 +40,13 @@
 
   <main class="body" [class.from-left]="back()">
     @switch (rubric()) {
+      @case ("bag") {
+        <game-bag
+          class="page"
+          animate.enter="page-in"
+          animate.leave="page-out"
+        />
+      }
       @case ("settings") {
         <game-settings
           class="page"

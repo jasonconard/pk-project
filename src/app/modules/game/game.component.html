@@ -247,10 +247,6 @@
   <game-links (closed)="closeWindow(linksOpen)" />
 }
 
-@if (bagOpen()) {
-  <game-bag (closed)="closeWindow(bagOpen)" />
-}
-
 @if (teamOpen()) {
   <game-team [start]="teamMember()" (closed)="closeWindow(teamOpen)" />
 }
