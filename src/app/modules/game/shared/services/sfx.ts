@@ -1,4 +1,5 @@
 import { isGameAsleep } from "../../../../core/shared/app-visibility";
+import { FIGHT_SOUNDS, noise, SoundMaker } from "./sfx-fight";
 
 /**
  * Short sound effects made on the fly (no file), in the lo-fi spirit of the music: what an event's « Jouer un son »
@@ -123,7 +124,8 @@ interface Note {
   gain?: number;
 }
 
-const SOUNDS: Record<SoundId, Note[]> = {
+/** The simple sounds: a few notes each (the fights' ones are built apart, see sfx-fight.ts). */
+const SOUNDS: Partial<Record<SoundId, Note[]>> = {
   bip: [{ at: 0, len: 0.08, freq: 880, wave: "square", gain: 0.5 }],
   coin: [
     { at: 0, len: 0.07, freq: 988, wave: "square", gain: 0.5 },
@@ -157,15 +159,7 @@ const SOUNDS: Record<SoundId, Note[]> = {
     { at: 0, len: 1.2, freq: 1568, wave: "sine", gain: 0.6 },
     { at: 0, len: 0.8, freq: 3136, wave: "sine", gain: 0.2 },
   ],
-  magic: [
-    { at: 0, len: 0.6, freq: 600, to: 2400, wave: "triangle", gain: 0.5 },
-    { at: 0.1, len: 0.5, freq: 900, to: 3000, wave: "sine", gain: 0.3 },
-  ],
   jump: [{ at: 0, len: 0.18, freq: 300, to: 700, wave: "square", gain: 0.4 }],
-  hit: [
-    { at: 0, len: 0.12, freq: 1000, wave: "noise", gain: 0.8 },
-    { at: 0, len: 0.12, freq: 160, to: 60, wave: "square", gain: 0.4 },
-  ],
   // A deep thump, a roar of noise falling away, a crackle on top
   explosion: [
     { at: 0, len: 0.45, freq: 120, to: 32, wave: "square", gain: 0.7 },
@@ -177,83 +171,6 @@ const SOUNDS: Record<SoundId, Note[]> = {
   step: [{ at: 0, len: 0.06, freq: 400, wave: "noise", gain: 0.5 }],
 
   // --- Fights ---
-  // A blade through the air, then the bite
-  slash: [
-    { at: 0, len: 0.1, freq: 2600, wave: "noise", gain: 0.6 },
-    { at: 0.05, len: 0.1, freq: 900, to: 300, wave: "sawtooth", gain: 0.3 },
-    { at: 0.07, len: 0.09, freq: 1200, wave: "noise", gain: 0.7 },
-  ],
-  heavy: [
-    { at: 0, len: 0.16, freq: 1800, wave: "noise", gain: 0.6 },
-    { at: 0.1, len: 0.22, freq: 150, to: 45, wave: "square", gain: 0.6 },
-    { at: 0.1, len: 0.2, freq: 500, wave: "noise", gain: 0.9 },
-  ],
-  arrow: [
-    { at: 0, len: 0.14, freq: 3000, wave: "noise", gain: 0.4 },
-    { at: 0, len: 0.14, freq: 1400, to: 700, wave: "sine", gain: 0.25 },
-    { at: 0.14, len: 0.06, freq: 300, wave: "noise", gain: 0.7 },
-  ],
-  guard: [
-    { at: 0, len: 0.05, freq: 2400, wave: "noise", gain: 0.6 },
-    { at: 0, len: 0.25, freq: 1100, wave: "triangle", gain: 0.4 },
-    { at: 0, len: 0.2, freq: 1650, wave: "sine", gain: 0.25 },
-  ],
-  miss: [{ at: 0, len: 0.16, freq: 500, to: 260, wave: "sine", gain: 0.35 }],
-  heal: [
-    { at: 0, len: 0.18, freq: 784, wave: "sine", gain: 0.45 },
-    { at: 0.1, len: 0.18, freq: 988, wave: "sine", gain: 0.45 },
-    { at: 0.2, len: 0.4, freq: 1319, wave: "sine", gain: 0.45 },
-    { at: 0.2, len: 0.4, freq: 2637, wave: "sine", gain: 0.12 },
-  ],
-  boost: [
-    { at: 0, len: 0.3, freq: 330, to: 660, wave: "triangle", gain: 0.45 },
-    { at: 0.15, len: 0.3, freq: 495, to: 990, wave: "triangle", gain: 0.35 },
-  ],
-  fire: [
-    { at: 0, len: 0.5, freq: 500, wave: "noise", gain: 0.8 },
-    { at: 0, len: 0.4, freq: 1500, wave: "noise", gain: 0.5 },
-    { at: 0.02, len: 0.4, freq: 180, to: 70, wave: "sawtooth", gain: 0.35 },
-  ],
-  ice: [
-    { at: 0, len: 0.07, freq: 3200, wave: "noise", gain: 0.5 },
-    { at: 0.02, len: 0.3, freq: 2093, wave: "sine", gain: 0.35 },
-    { at: 0.08, len: 0.3, freq: 2637, wave: "sine", gain: 0.3 },
-    { at: 0.14, len: 0.35, freq: 3136, wave: "sine", gain: 0.25 },
-  ],
-  thunder: [
-    { at: 0, len: 0.06, freq: 3000, wave: "noise", gain: 0.9 },
-    { at: 0.03, len: 0.5, freq: 110, to: 40, wave: "sawtooth", gain: 0.6 },
-    { at: 0.03, len: 0.55, freq: 250, wave: "noise", gain: 0.8 },
-  ],
-  wind: [
-    { at: 0, len: 0.5, freq: 900, wave: "noise", gain: 0.5 },
-    { at: 0, len: 0.5, freq: 600, to: 1500, wave: "sine", gain: 0.2 },
-    { at: 0.2, len: 0.35, freq: 2200, wave: "noise", gain: 0.35 },
-  ],
-  earth: [
-    { at: 0, len: 0.35, freq: 90, to: 45, wave: "square", gain: 0.6 },
-    { at: 0, len: 0.3, freq: 220, wave: "noise", gain: 0.9 },
-    { at: 0.12, len: 0.25, freq: 900, wave: "noise", gain: 0.4 },
-  ],
-  light: [
-    { at: 0, len: 0.5, freq: 1047, to: 2093, wave: "sine", gain: 0.4 },
-    { at: 0.05, len: 0.5, freq: 1568, to: 3136, wave: "sine", gain: 0.25 },
-    { at: 0.3, len: 0.3, freq: 3000, wave: "noise", gain: 0.15 },
-  ],
-  dark: [
-    { at: 0, len: 0.6, freq: 220, to: 73, wave: "sawtooth", gain: 0.45 },
-    { at: 0, len: 0.6, freq: 233, to: 78, wave: "sawtooth", gain: 0.35 },
-    { at: 0.1, len: 0.45, freq: 300, wave: "noise", gain: 0.3 },
-  ],
-  poison: [
-    { at: 0, len: 0.12, freq: 300, to: 480, wave: "sine", gain: 0.4 },
-    { at: 0.12, len: 0.12, freq: 260, to: 420, wave: "sine", gain: 0.4 },
-    { at: 0.24, len: 0.18, freq: 220, to: 380, wave: "sine", gain: 0.4 },
-  ],
-  defeat: [
-    { at: 0, len: 0.35, freq: 520, to: 90, wave: "square", gain: 0.4 },
-    { at: 0.05, len: 0.3, freq: 800, wave: "noise", gain: 0.4 },
-  ],
   // A long fall: the ground shakes, something huge cracks and gives way
   "boss-fall": [
     { at: 0, len: 1.6, freq: 70, to: 28, wave: "square", gain: 0.7 },
@@ -355,33 +272,10 @@ export function setSfxVolume(v: number, m: boolean): void {
 }
 
 export function isSoundId(id: string): id is SoundId {
-  return id in SOUNDS;
+  return id in SOUNDS || id in CRAFTED;
 }
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
-
-/** 3 s of noise, made once: white (a clap), or brown (a deep rumble: each sample a small step from the last). */
-const noises: { white?: AudioBuffer; brown?: AudioBuffer } = {};
-
-function noise(ctx: AudioContext, kind: "white" | "brown"): AudioBuffer {
-  let buffer = noises[kind];
-  if (!buffer || buffer.sampleRate !== ctx.sampleRate) {
-    buffer = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    let last = 0;
-    for (let i = 0; i < data.length; i++) {
-      const white = Math.random() * 2 - 1;
-      if (kind === "white") {
-        data[i] = white;
-      } else {
-        last = (last + 0.02 * white) / 1.02;
-        data[i] = last * 3.5;
-      }
-    }
-    noises[kind] = buffer;
-  }
-  return buffer;
-}
 
 /**
  * A lightning strike close by, like the weather's thunder (weather/audio/thunder.ts) but short, for a fight: a
@@ -389,7 +283,7 @@ function noise(ctx: AudioContext, kind: "white" | "brown"): AudioBuffer {
  * same. Returns its length (s).
  */
 function thunderStrike(
-  ctx: AudioContext,
+  ctx: BaseAudioContext,
   out: AudioNode,
   pitch: number
 ): number {
@@ -441,6 +335,12 @@ function thunderStrike(
   return length;
 }
 
+/** The sounds built apart, not from notes: the fights' ones and the lightning. */
+const CRAFTED: Record<string, SoundMaker> = {
+  ...FIGHT_SOUNDS,
+  thunder: thunderStrike,
+};
+
 /** How a sound is played: higher or lower (1: as it is), louder or softer (1: as it is). */
 export interface SoundTone {
   pitch?: number;
@@ -472,10 +372,11 @@ export function playSound(
   const pitch = Math.min(4, Math.max(0.25, tone.pitch ?? 1));
   master.gain.value =
     0.25 * volume * (LOUDER[id] ?? 1) * Math.max(0, tone.gain ?? 1);
-  if (id === "thunder") {
-    // (made apart: a real clap and its rumble, not a few notes)
+  const crafted = CRAFTED[id];
+  if (crafted) {
+    // (built apart, and not through the lo-fi filter: ice and steel need their highs)
     master.connect(ctx.destination);
-    const length = thunderStrike(ctx, master, pitch);
+    const length = crafted(ctx, master, pitch);
     setTimeout(() => master.disconnect(), (length + 0.3) * 1000);
     return;
   }
@@ -486,7 +387,7 @@ export function playSound(
   master.connect(filter).connect(ctx.destination);
   const now = ctx.currentTime + 0.01;
   let end = 0;
-  SOUNDS[id].forEach((note) => {
+  (SOUNDS[id] ?? []).forEach((note) => {
     const start = now + note.at;
     const stop = start + note.len;
     end = Math.max(end, note.at + note.len);
