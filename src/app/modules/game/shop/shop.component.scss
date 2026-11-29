@@ -1,7 +1,396 @@
-@use '../shared/item-sheet';
+@use '../../../core/pixel';
 
-// A shop (design/main-view.pen, Boutiques): the shared sheet of items, in the money's yellow
+/* A shop, the whole screen in the game's slate and gold, like the menu: the shopkeeper and the money at the top,
+   Acheter / Vendre, the items; the one touched shows how many and the button under it. */
+
 :host {
-  --accent: #ffd34d;
-  --on-accent: #2a2205;
+  --bg: #12172a;
+  --inset: #141a2c;
+  --line: #2f3a5c;
+  --soft: #b9c0d8;
+  --good: #5fd68a;
+  --heart: #ff7a90;
+
+  @include pixel.font;
+
+  position: absolute;
+  inset: 0;
+  z-index: 2000;
+  color: pixel.$text;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  background: var(--bg);
+  animation: screen-in 240ms steps(5) both;
+}
+
+@keyframes screen-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0.6;
+  }
+
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+}
+
+/* --- The top: who sells, the money, Quitter --- */
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: pixel.$ink;
+}
+
+.portrait {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 2px solid pixel.$gold-dark;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.titles {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  h2 {
+    margin: 0;
+    overflow: hidden;
+    font-size: 18px;
+    font-weight: 700;
+    color: pixel.$text-gold;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  small {
+    font-size: 13px;
+    color: var(--soft);
+  }
+}
+
+/* A coin: a small gold disc */
+.coin {
+  flex: none;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: pixel.$gold;
+  box-shadow: inset -2px -2px 0 pixel.$gold-dark;
+
+  &.dark {
+    background: pixel.$ink;
+    box-shadow: none;
+  }
+}
+
+/* (numbers are never bold: the pixel font's bold 2 and 3 read as 8) */
+.money {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 17px;
+  color: pixel.$text-gold;
+}
+
+.back {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 8px;
+  border: 2px solid pixel.$gold;
+  background: pixel.$slate;
+  font-size: 15px;
+  font-weight: 700;
+
+  kbd {
+    font: inherit;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--soft);
+  }
+
+  &:hover {
+    background: #2a3554;
+  }
+}
+
+/* --- The shop --- */
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px max(12px, calc((100% - 720px) / 2));
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+
+  button {
+    padding: 7px 4px 9px;
+    background: var(--inset);
+    color: var(--soft);
+    font-size: 15px;
+
+    &.on {
+      background: pixel.$gold;
+      color: pixel.$ink;
+      font-weight: 700;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--soft);
+
+  &.link {
+    color: var(--heart);
+
+    svg {
+      fill: var(--heart);
+    }
+  }
+}
+
+.list {
+  @include pixel.panel;
+
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  animation: list-in 200ms steps(4) both;
+}
+
+@keyframes list-in {
+  from {
+    translate: 0 10px;
+    opacity: 0;
+  }
+}
+
+.line {
+  &.selected {
+    background: #2a3554;
+    box-shadow: inset 3px 0 0 pixel.$gold;
+  }
+
+  &.off {
+    opacity: 0.5;
+  }
+}
+
+.pick {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  background: transparent;
+  text-align: left;
+
+  &:hover {
+    background: #2a355466;
+  }
+}
+
+.icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--soft);
+
+  img {
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+}
+
+.texts {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+
+  b {
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  small {
+    font-size: 12px;
+    color: var(--soft);
+
+    &.warn {
+      color: #ffb37a;
+    }
+  }
+}
+
+.selected .texts b {
+  color: pixel.$text-gold;
+}
+
+.price {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 15px;
+
+  s {
+    font-size: 12px;
+    color: #6a7396;
+  }
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: pixel.$text-gold;
+  }
+}
+
+/* How many, and the button */
+.buy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px 8px 50px;
+  animation: buy-in 140ms steps(3) both;
+}
+
+@keyframes buy-in {
+  from {
+    translate: 0 -6px;
+    opacity: 0;
+  }
+}
+
+.step {
+  width: 36px;
+  padding: 8px 0 10px;
+  display: flex;
+  justify-content: center;
+  background: var(--line);
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+.count {
+  min-width: 24px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* (it holds a price: never bold) */
+.go {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px 10px;
+  background: pixel.$gold;
+  color: pixel.$ink;
+  font-size: 15px;
+  font-weight: 500;
+
+  &:disabled {
+    background: var(--line);
+    color: var(--soft);
+    cursor: default;
+  }
+}
+
+.empty {
+  margin: 0;
+  padding: 20px 8px;
+  text-align: center;
+  font-size: 14px;
+  color: #6a7396;
+}
+
+.foot {
+  margin: 0;
+  font-size: 13px;
+  color: var(--soft);
+
+  /* What was just bought or sold */
+  &.told {
+    padding: 6px 10px 8px;
+    background: var(--inset);
+    box-shadow: inset 3px 0 0 var(--good);
+    color: pixel.$text;
+
+    b {
+      font-weight: 400;
+    }
+  }
+}
+
+@media (max-width: 420px) {
+  .back kbd {
+    display: none;
+  }
+
+  .buy {
+    padding-left: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen, .list, .buy {
+    animation-duration: 1ms;
+  }
 }

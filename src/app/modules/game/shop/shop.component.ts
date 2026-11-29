@@ -1,12 +1,8 @@
 import {
-  LucideCoins,
-  LucideHandCoins,
   LucideHeart,
   LucideMinus,
   LucidePackage,
   LucidePlus,
-  LucideShoppingBag,
-  LucideX,
 } from "@lucide/angular";
 import {
   ChangeDetectionStrategy,
@@ -65,22 +61,14 @@ interface Line {
 }
 
 /**
- * A shop of the database opened by an event (design/main-view.pen, Boutiques): the shopkeeper, the money, Acheter /
- * Vendre. Touching an item shows how many and the button; the prices take the link with the shopkeeper into account,
- * the stock of the day comes back each morning. Closed by the ✕, the backdrop or Escape (the event goes on).
+ * A shop of the database opened by an event (design/main-view.pen, Boutiques, in the game's slate and gold): the whole
+ * screen, like the menu — the shopkeeper, the money, Acheter / Vendre. Touching an item shows how many and the button;
+ * the prices take the link with the shopkeeper into account, the stock of the day comes back each morning. Closed by
+ * Quitter or Escape (the event goes on).
  */
 @Component({
   selector: "game-shop",
-  imports: [
-    LucideCoins,
-    LucideHandCoins,
-    LucideHeart,
-    LucideMinus,
-    LucidePackage,
-    LucidePlus,
-    LucideShoppingBag,
-    LucideX,
-  ],
+  imports: [LucideHeart, LucideMinus, LucidePackage, LucidePlus],
   templateUrl: "./shop.component.html",
   styleUrl: "./shop.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,

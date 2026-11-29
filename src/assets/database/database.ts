@@ -3562,7 +3562,44 @@ export const CODE_DATABASE: GameDatabase = {
       ]
     }
   ],
-  "shops": [],
+  "shops": [
+    {
+      "id": "sh-bakery",
+      "name": "Boulangerie de Bernard",
+      "note": "Du pain, et un peu de tout pour la route.",
+      "keeper": "npc-bernard",
+      "buyback": 50,
+      "discount": 5,
+      "items": [
+        {
+          "item": "it-potion"
+        },
+        {
+          "item": "it-remedy",
+          "stock": 3
+        },
+        {
+          "item": "it-seed-lunelle"
+        },
+        {
+          "item": "it-seed-braisepomme",
+          "price": 25
+        },
+        {
+          "item": "it-wood-shield"
+        },
+        {
+          "item": "it-fire-crystal",
+          "stock": 1,
+          "linkLevel": 3
+        },
+        {
+          "item": "it-music-box",
+          "linkLevel": 6
+        }
+      ]
+    }
+  ],
   "crops": [
     {
       "id": "cr-lunelle",
