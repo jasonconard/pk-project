@@ -14,6 +14,15 @@ export interface ReleaseNote {
  */
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '0.0.53',
+    date: '2026-11-29',
+    notes: [
+      'Donjons : une mini-carte s\'affiche en haut à droite. Elle montre les chemins où l\'on peut marcher et se dessine à mesure que l\'on explore.',
+      'Les sorties aperçues y sont signalées : escalier, porte de salle, cristal de sauvegarde. Les coffres fermés aussi.',
+      'Toucher la mini-carte ouvre la carte explorée en grand, avec la liste des sorties trouvées.',
+    ],
+  },
+  {
     version: '0.0.52',
     date: '2026-11-28',
     notes: [
