@@ -31,9 +31,7 @@ export const PC_PALLET_TOWN: SceneChunk = {
           instructions: [
             {
               type: InstructionType.TELEPORT,
-              teleport: {
-                map: 'dungeon:dg-crystal-cave'
-              }
+              teleport: { map: 'dungeon:dg-crystal-cave' }
             }
           ]
         }
@@ -45,7 +43,170 @@ export const PC_PALLET_TOWN: SceneChunk = {
       pos: { x: -120, y: 0, z: -62 },
       passable: false,
       canHide: false,
-      events: []
+      events: [
+        {
+          edited: true,
+          conditions: {
+            pressedKeys: [KeyCode.confirm],
+            bounds: {
+              min: { x: 20, y: 4, z: 20 },
+              max: { x: 20, y: 0, z: 20 }
+            }
+          },
+          instructions: [
+            {
+              type: InstructionType.MESSAGE,
+              message: {
+                text: 'Un colis vous attend. Que prenez-vous ?',
+                choices: [
+                  { key: 'c0', text: 'Des soins' },
+                  { key: 'c1', text: 'De l\'équipement' },
+                  { key: 'c2', text: 'De quoi cultiver' },
+                  { key: 'c3', text: 'Des cadeaux et de l\'argent' }
+                ]
+              },
+              subInstructions: [
+                {
+                  condition: 'c0',
+                  instructions: [
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-potion', amount: 5 }
+                    },
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-remedy', amount: 2 }
+                    },
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-strength-seed', amount: 1 }
+                    },
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-fire-crystal', amount: 1 }
+                    },
+                    {
+                      type: InstructionType.SOUND,
+                      sound: { id: 'item' }
+                    },
+                    {
+                      type: InstructionType.MESSAGE,
+                      message: { text: 'Reçu : 5 potions, 2 remèdes, 1 graine de force, 1 cristal de feu.' }
+                    }
+                  ]
+                },
+                {
+                  condition: 'c1',
+                  instructions: [
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-short-bow', amount: 1 }
+                    },
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-wood-shield', amount: 1 }
+                    },
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-ice-amulet', amount: 1 }
+                    },
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-miner-helmet', amount: 1 }
+                    },
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-prism-core', amount: 1 }
+                    },
+                    {
+                      type: InstructionType.SOUND,
+                      sound: { id: 'item' }
+                    },
+                    {
+                      type: InstructionType.MESSAGE,
+                      message: { text: 'Reçu : un arc court, un bouclier de bois, une amulette de glace, un casque de mineur, un cœur de prisme.' }
+                    }
+                  ]
+                },
+                {
+                  condition: 'c2',
+                  instructions: [
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-hoe', amount: 1 }
+                    },
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-watering-can', amount: 1 }
+                    },
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-seed-lunelle', amount: 5 }
+                    },
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-seed-braisepomme', amount: 5 }
+                    },
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-seed-givrelys', amount: 5 }
+                    },
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-seed-bullefeuille', amount: 5 }
+                    },
+                    {
+                      type: InstructionType.SOUND,
+                      sound: { id: 'item' }
+                    },
+                    {
+                      type: InstructionType.MESSAGE,
+                      message: { text: 'Reçu : la houe, l\'arrosoir et 5 graines de chaque culture.' }
+                    }
+                  ]
+                },
+                {
+                  condition: 'c3',
+                  instructions: [
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-music-box', amount: 1 }
+                    },
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-braisepomme', amount: 2 }
+                    },
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-lunelle', amount: 1 }
+                    },
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-raw-ore', amount: 2 }
+                    },
+                    {
+                      type: InstructionType.ITEM,
+                      item: { id: 'it-rusty-key', amount: 1 }
+                    },
+                    {
+                      type: InstructionType.MONEY,
+                      money: { amount: 500 }
+                    },
+                    {
+                      type: InstructionType.SOUND,
+                      sound: { id: 'item' }
+                    },
+                    {
+                      type: InstructionType.MESSAGE,
+                      message: { text: 'Reçu : une boîte à musique, 2 braisepommes, un bulbe de lune, 2 minerais bruts, une clé rouillée et 500 pièces.' }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       id: 'letter-box-2',
@@ -53,7 +214,254 @@ export const PC_PALLET_TOWN: SceneChunk = {
       pos: { x: 24, y: 0, z: -62 },
       passable: false,
       canHide: false,
-      events: []
+      events: [
+        {
+          edited: true,
+          conditions: {
+            pressedKeys: [KeyCode.confirm],
+            bounds: {
+              min: { x: 20, y: 4, z: 20 },
+              max: { x: 20, y: 0, z: 20 }
+            }
+          },
+          instructions: [
+            {
+              type: InstructionType.MESSAGE,
+              message: {
+                text: 'Une boîte à sons. Lesquels écouter ?',
+                choices: [
+                  { key: 'c0', text: 'Les coups' },
+                  { key: 'c1', text: 'Les éléments' },
+                  { key: 'c2', text: 'Les éléments (suite)' },
+                  { key: 'c3', text: 'La magie' }
+                ]
+              },
+              subInstructions: [
+                {
+                  condition: 'c0',
+                  instructions: [
+                    {
+                      type: InstructionType.MESSAGE,
+                      message: {
+                        text: '',
+                        choices: [
+                          { key: 'c0', text: 'Coup d\'épée' },
+                          { key: 'c1', text: 'Coup lourd' },
+                          { key: 'c2', text: 'Flèche' },
+                          { key: 'c3', text: 'Coup paré' }
+                        ]
+                      },
+                      subInstructions: [
+                        {
+                          condition: 'c0',
+                          instructions: [
+                            {
+                              type: InstructionType.SOUND,
+                              sound: { id: 'slash' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c1',
+                          instructions: [
+                            {
+                              type: InstructionType.SOUND,
+                              sound: { id: 'heavy' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c2',
+                          instructions: [
+                            {
+                              type: InstructionType.SOUND,
+                              sound: { id: 'arrow' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c3',
+                          instructions: [
+                            {
+                              type: InstructionType.SOUND,
+                              sound: { id: 'guard' }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  condition: 'c1',
+                  instructions: [
+                    {
+                      type: InstructionType.MESSAGE,
+                      message: {
+                        text: '',
+                        choices: [
+                          { key: 'c0', text: 'Feu' },
+                          { key: 'c1', text: 'Glace' },
+                          { key: 'c2', text: 'Foudre' },
+                          { key: 'c3', text: 'Vent' }
+                        ]
+                      },
+                      subInstructions: [
+                        {
+                          condition: 'c0',
+                          instructions: [
+                            {
+                              type: InstructionType.SOUND,
+                              sound: { id: 'fire' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c1',
+                          instructions: [
+                            {
+                              type: InstructionType.SOUND,
+                              sound: { id: 'ice' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c2',
+                          instructions: [
+                            {
+                              type: InstructionType.SOUND,
+                              sound: { id: 'thunder' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c3',
+                          instructions: [
+                            {
+                              type: InstructionType.SOUND,
+                              sound: { id: 'wind' }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  condition: 'c2',
+                  instructions: [
+                    {
+                      type: InstructionType.MESSAGE,
+                      message: {
+                        text: '',
+                        choices: [
+                          { key: 'c0', text: 'Terre' },
+                          { key: 'c1', text: 'Lumière' },
+                          { key: 'c2', text: 'Ténèbres' },
+                          { key: 'c3', text: 'Poison' }
+                        ]
+                      },
+                      subInstructions: [
+                        {
+                          condition: 'c0',
+                          instructions: [
+                            {
+                              type: InstructionType.SOUND,
+                              sound: { id: 'earth' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c1',
+                          instructions: [
+                            {
+                              type: InstructionType.SOUND,
+                              sound: { id: 'light' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c2',
+                          instructions: [
+                            {
+                              type: InstructionType.SOUND,
+                              sound: { id: 'dark' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c3',
+                          instructions: [
+                            {
+                              type: InstructionType.SOUND,
+                              sound: { id: 'poison' }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  condition: 'c3',
+                  instructions: [
+                    {
+                      type: InstructionType.MESSAGE,
+                      message: {
+                        text: '',
+                        choices: [
+                          { key: 'c0', text: 'Soin' },
+                          { key: 'c1', text: 'Renfort' },
+                          { key: 'c2', text: 'Magie' },
+                          { key: 'c3', text: 'Ennemi vaincu' }
+                        ]
+                      },
+                      subInstructions: [
+                        {
+                          condition: 'c0',
+                          instructions: [
+                            {
+                              type: InstructionType.SOUND,
+                              sound: { id: 'heal' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c1',
+                          instructions: [
+                            {
+                              type: InstructionType.SOUND,
+                              sound: { id: 'boost' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c2',
+                          instructions: [
+                            {
+                              type: InstructionType.SOUND,
+                              sound: { id: 'magic' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c3',
+                          instructions: [
+                            {
+                              type: InstructionType.SOUND,
+                              sound: { id: 'defeat' }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       id: 'labo',
@@ -317,7 +725,291 @@ export const PC_PALLET_TOWN: SceneChunk = {
       pos: { x: -105, y: 0, z: 52 },
       passable: false,
       canHide: false,
-      events: []
+      events: [
+        {
+          edited: true,
+          conditions: {
+            pressedKeys: [KeyCode.confirm],
+            bounds: {
+              min: { x: 20, y: 4, z: 20 },
+              max: { x: 20, y: 0, z: 20 }
+            }
+          },
+          instructions: [
+            {
+              type: InstructionType.MESSAGE,
+              message: {
+                text: 'TERRAIN D\'ENTRAÎNEMENT. Contre qui se battre ?',
+                choices: [
+                  { key: 'c0', text: 'Gluants de la forêt' },
+                  { key: 'c1', text: 'Nuée de chauves-souris' },
+                  { key: 'c2', text: 'Gluants des neiges' },
+                  { key: 'c3', text: 'Plus fort…' }
+                ]
+              },
+              subInstructions: [
+                {
+                  condition: 'c0',
+                  instructions: [
+                    {
+                      type: InstructionType.FIGHT,
+                      fight: { group: 'gr-forest-slimes' },
+                      subInstructions: [
+                        {
+                          condition: 'win',
+                          instructions: [
+                            {
+                              type: InstructionType.MESSAGE,
+                              message: { text: 'Entraînement réussi.' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'lose',
+                          instructions: [
+                            { type: InstructionType.HEAL },
+                            {
+                              type: InstructionType.MESSAGE,
+                              message: { text: 'Vous reprenez vos esprits près du panneau, soigné.' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'flee',
+                          instructions: [
+                            {
+                              type: InstructionType.MESSAGE,
+                              message: { text: 'Vous avez pris la fuite.' }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  condition: 'c1',
+                  instructions: [
+                    {
+                      type: InstructionType.FIGHT,
+                      fight: { group: 'gr-bat-swarm' },
+                      subInstructions: [
+                        {
+                          condition: 'win',
+                          instructions: [
+                            {
+                              type: InstructionType.MESSAGE,
+                              message: { text: 'Entraînement réussi.' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'lose',
+                          instructions: [
+                            { type: InstructionType.HEAL },
+                            {
+                              type: InstructionType.MESSAGE,
+                              message: { text: 'Vous reprenez vos esprits près du panneau, soigné.' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'flee',
+                          instructions: [
+                            {
+                              type: InstructionType.MESSAGE,
+                              message: { text: 'Vous avez pris la fuite.' }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  condition: 'c2',
+                  instructions: [
+                    {
+                      type: InstructionType.FIGHT,
+                      fight: { group: 'gr-snow-slimes' },
+                      subInstructions: [
+                        {
+                          condition: 'win',
+                          instructions: [
+                            {
+                              type: InstructionType.MESSAGE,
+                              message: { text: 'Entraînement réussi.' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'lose',
+                          instructions: [
+                            { type: InstructionType.HEAL },
+                            {
+                              type: InstructionType.MESSAGE,
+                              message: { text: 'Vous reprenez vos esprits près du panneau, soigné.' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'flee',
+                          instructions: [
+                            {
+                              type: InstructionType.MESSAGE,
+                              message: { text: 'Vous avez pris la fuite.' }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  condition: 'c3',
+                  instructions: [
+                    {
+                      type: InstructionType.MESSAGE,
+                      message: {
+                        text: '',
+                        choices: [
+                          { key: 'c0', text: 'Gluants cristallins' },
+                          { key: 'c1', text: 'Golem et sa cour' },
+                          { key: 'c2', text: 'Gardien de cristal (boss)' },
+                          { key: 'c3', text: 'Annuler' }
+                        ]
+                      },
+                      subInstructions: [
+                        {
+                          condition: 'c0',
+                          instructions: [
+                            {
+                              type: InstructionType.FIGHT,
+                              fight: { group: 'gr-cave-slimes' },
+                              subInstructions: [
+                                {
+                                  condition: 'win',
+                                  instructions: [
+                                    {
+                                      type: InstructionType.MESSAGE,
+                                      message: { text: 'Entraînement réussi.' }
+                                    }
+                                  ]
+                                },
+                                {
+                                  condition: 'lose',
+                                  instructions: [
+                                    { type: InstructionType.HEAL },
+                                    {
+                                      type: InstructionType.MESSAGE,
+                                      message: { text: 'Vous reprenez vos esprits près du panneau, soigné.' }
+                                    }
+                                  ]
+                                },
+                                {
+                                  condition: 'flee',
+                                  instructions: [
+                                    {
+                                      type: InstructionType.MESSAGE,
+                                      message: { text: 'Vous avez pris la fuite.' }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c1',
+                          instructions: [
+                            {
+                              type: InstructionType.FIGHT,
+                              fight: { group: 'gr-cave-golem' },
+                              subInstructions: [
+                                {
+                                  condition: 'win',
+                                  instructions: [
+                                    {
+                                      type: InstructionType.MESSAGE,
+                                      message: { text: 'Entraînement réussi.' }
+                                    }
+                                  ]
+                                },
+                                {
+                                  condition: 'lose',
+                                  instructions: [
+                                    { type: InstructionType.HEAL },
+                                    {
+                                      type: InstructionType.MESSAGE,
+                                      message: { text: 'Vous reprenez vos esprits près du panneau, soigné.' }
+                                    }
+                                  ]
+                                },
+                                {
+                                  condition: 'flee',
+                                  instructions: [
+                                    {
+                                      type: InstructionType.MESSAGE,
+                                      message: { text: 'Vous avez pris la fuite.' }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c2',
+                          instructions: [
+                            {
+                              type: InstructionType.FIGHT,
+                              fight: { group: 'gr-cave-boss' },
+                              subInstructions: [
+                                {
+                                  condition: 'win',
+                                  instructions: [
+                                    {
+                                      type: InstructionType.MESSAGE,
+                                      message: { text: 'Entraînement réussi.' }
+                                    }
+                                  ]
+                                },
+                                {
+                                  condition: 'lose',
+                                  instructions: [
+                                    { type: InstructionType.HEAL },
+                                    {
+                                      type: InstructionType.MESSAGE,
+                                      message: { text: 'Vous reprenez vos esprits près du panneau, soigné.' }
+                                    }
+                                  ]
+                                },
+                                {
+                                  condition: 'flee',
+                                  instructions: [
+                                    {
+                                      type: InstructionType.MESSAGE,
+                                      message: { text: 'Vous avez pris la fuite.' }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c3',
+                          instructions: []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       id: 'pannel',
@@ -327,107 +1019,38 @@ export const PC_PALLET_TOWN: SceneChunk = {
       canHide: false,
       events: [
         {
+          edited: true,
           conditions: {
-            direction: PlayerDirection.DOWN,
             pressedKeys: [KeyCode.confirm],
             bounds: {
-              min: { x: 0, y: 0, z: 16 },
-              max: { x: 0, y: 0, z: 0 }
+              min: { x: 20, y: 4, z: 20 },
+              max: { x: 20, y: 0, z: 20 }
             }
           },
           instructions: [
             {
               type: InstructionType.MESSAGE,
-              message: { name: 'Jason', text: 'Impossible de lire une pancarte par derrière' }
+              message: { text: 'BAC À SABLE. Tout ce que le jeu sait faire se teste sur cette place.' }
             },
             {
-              type: InstructionType.WAIT,
-              wait: { time: 400 }
-            }
-          ]
-        },
-        {
-          conditions: {
-            direction: PlayerDirection.UP,
-            pressedKeys: [KeyCode.confirm, KeyCode.up],
-            bounds: {
-              min: { x: 0, y: 0, z: 0 },
-              max: { x: 0, y: 0, z: 24 }
-            }
-          },
-          instructions: [
+              type: InstructionType.MESSAGE,
+              message: { text: 'Boîte aux lettres de gauche : un colis (soins, équipement, ferme, cadeaux, argent). Celle de droite : les sons des combats.' }
+            },
             {
               type: InstructionType.MESSAGE,
-              message: {
-                name: 'Hugo',
-                pic: 'assets/img/faces/face-hugo.png',
-                text: 'J\'adore manger des frites mais le problème c\'est que ça fait trop grossir alors je me contente d\'en manger de temps en temps mais pas tous les jours parce que sinon je ne ressemblerai jamais à Terry Crews.',
-                choices: [
-                  { key: 'confirm', text: 'N\'oublie jamais le cheat meal !' },
-                  { key: 'cancel', text: 'Tu devrais éviter la malbouffe.' },
-                  { key: 'cancel', text: '...' }
-                ]
-              },
-              subInstructions: [
-                {
-                  condition: 'confirm',
-                  instructions: [
-                    {
-                      type: InstructionType.WAIT,
-                      wait: { time: 200 }
-                    },
-                    {
-                      type: InstructionType.MESSAGE,
-                      message: { name: 'Hugo', text: 'Un bon grec de temps en temps ça fait pas de mal !', pic: 'assets/img/faces/face-hugo.png' }
-                    },
-                    {
-                      type: InstructionType.WAIT,
-                      wait: { time: 200 }
-                    },
-                    {
-                      type: InstructionType.MESSAGE,
-                      message: { name: 'Jason', text: 'Grave !!!!', pic: 'assets/img/faces/face-jason.png' }
-                    },
-                    {
-                      type: InstructionType.WAIT,
-                      wait: { time: 400 }
-                    }
-                  ]
-                },
-                {
-                  condition: 'cancel',
-                  instructions: [
-                    {
-                      type: InstructionType.WAIT,
-                      wait: { time: 200 }
-                    },
-                    {
-                      type: InstructionType.MESSAGE,
-                      message: { name: 'Hugo', text: 'Fais pas genre, t\'as grave envie d\'un bon gros keugré des familles', pic: 'assets/img/faces/face-hugo.png' }
-                    },
-                    {
-                      type: InstructionType.WAIT,
-                      wait: { time: 200 }
-                    },
-                    {
-                      type: InstructionType.MESSAGE,
-                      message: { name: 'Jason', text: 'J\'avoue, supplément oeuf et 3 fromages !', pic: 'assets/img/faces/face-jason.png' }
-                    },
-                    {
-                      type: InstructionType.WAIT,
-                      wait: { time: 200 }
-                    },
-                    {
-                      type: InstructionType.MESSAGE,
-                      message: { name: 'Hugo', text: 'Et le petit piment !', pic: 'assets/img/faces/face-hugo.png' }
-                    },
-                    {
-                      type: InstructionType.WAIT,
-                      wait: { time: 400 }
-                    }
-                  ]
-                }
-              ]
+              message: { text: 'Bernard, devant la maison de droite : sa boulangerie, un cadeau à lui offrir, une discussion qui fait monter le lien.' }
+            },
+            {
+              type: InstructionType.MESSAGE,
+              message: { text: 'Panneau de bois : des combats d\'entraînement. Feu de camp : se soigner, dormir, attendre le soir ou la nuit.' }
+            },
+            {
+              type: InstructionType.MESSAGE,
+              message: { text: 'Moulin : changer la météo. Panneau du bas : Jason rejoint ou quitte l\'équipe. Lampadaire du haut : allumer, éteindre.' }
+            },
+            {
+              type: InstructionType.MESSAGE,
+              message: { text: 'En bas à droite : un carré de terre à cultiver. En bas à gauche : la Grotte de cristal, le premier donjon.' }
             }
           ]
         }
@@ -441,20 +1064,110 @@ export const PC_PALLET_TOWN: SceneChunk = {
       canHide: false,
       events: [
         {
+          edited: true,
           conditions: {
-            direction: PlayerDirection.UP,
             pressedKeys: [KeyCode.confirm],
             bounds: {
-              min: { x: 0, y: 0, z: 0 },
-              max: { x: 0, y: 0, z: 24 }
+              min: { x: 20, y: 4, z: 20 },
+              max: { x: 20, y: 0, z: 20 }
             }
           },
           instructions: [
             {
-              type: InstructionType.TELEPORT,
-              teleport: {
-                pos: { x: 0, y: 0, z: 0 }
-              }
+              type: InstructionType.BRANCH,
+              branch: {
+                members: [
+                  'ch-jason'
+                ]
+              },
+              subInstructions: [
+                {
+                  condition: 'then',
+                  instructions: [
+                    {
+                      type: InstructionType.MESSAGE,
+                      message: {
+                        name: 'Jason',
+                        text: 'On fait équipe. Tu veux quelque chose ?',
+                        pic: 'character:ch-jason',
+                        choices: [
+                          { key: 'c0', text: 'S\'entraîner ensemble (lien)' },
+                          { key: 'c1', text: 'Jason quitte l\'équipe' },
+                          { key: 'c2', text: 'Rien' }
+                        ]
+                      },
+                      subInstructions: [
+                        {
+                          condition: 'c0',
+                          instructions: [
+                            {
+                              type: InstructionType.LINK,
+                              link: { id: 'ch-jason', points: 5 }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c1',
+                          instructions: [
+                            {
+                              type: InstructionType.PARTY,
+                              party: { id: 'ch-jason', join: false }
+                            },
+                            {
+                              type: InstructionType.MESSAGE,
+                              message: { text: 'Jason quitte l\'équipe.' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c2',
+                          instructions: []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  condition: 'else',
+                  instructions: [
+                    {
+                      type: InstructionType.MESSAGE,
+                      message: {
+                        name: 'Jason',
+                        text: 'Besoin d\'un archer ?',
+                        pic: 'character:ch-jason',
+                        choices: [
+                          { key: 'c0', text: 'Jason rejoint l\'équipe' },
+                          { key: 'c1', text: 'Pas maintenant' }
+                        ]
+                      },
+                      subInstructions: [
+                        {
+                          condition: 'c0',
+                          instructions: [
+                            {
+                              type: InstructionType.PARTY,
+                              party: { id: 'ch-jason', join: true }
+                            },
+                            {
+                              type: InstructionType.SOUND,
+                              sound: { id: 'success' }
+                            },
+                            {
+                              type: InstructionType.MESSAGE,
+                              message: { text: 'Jason rejoint l\'équipe.' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c1',
+                          instructions: []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -610,7 +1323,50 @@ export const PC_PALLET_TOWN: SceneChunk = {
       pos: { x: -24, y: 0, z: -36 },
       passable: false,
       canHide: false,
-      events: []
+      events: [
+        {
+          edited: true,
+          conditions: {
+            pressedKeys: [KeyCode.confirm],
+            bounds: {
+              min: { x: 20, y: 4, z: 20 },
+              max: { x: 20, y: 0, z: 20 }
+            }
+          },
+          instructions: [
+            {
+              type: InstructionType.MESSAGE,
+              message: {
+                text: '',
+                choices: [
+                  { key: 'c0', text: 'Allumer le lampadaire' },
+                  { key: 'c1', text: 'Éteindre le lampadaire' }
+                ]
+              },
+              subInstructions: [
+                {
+                  condition: 'c0',
+                  instructions: [
+                    {
+                      type: InstructionType.LIGHT,
+                      light: { on: true }
+                    }
+                  ]
+                },
+                {
+                  condition: 'c1',
+                  instructions: [
+                    {
+                      type: InstructionType.LIGHT,
+                      light: { on: false }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       id: 'lamp-2',
@@ -634,7 +1390,80 @@ export const PC_PALLET_TOWN: SceneChunk = {
       pos: { x: -72, y: 0, z: 64 },
       passable: false,
       canHide: false,
-      events: []
+      events: [
+        {
+          edited: true,
+          conditions: {
+            pressedKeys: [KeyCode.confirm],
+            bounds: {
+              min: { x: 20, y: 4, z: 20 },
+              max: { x: 20, y: 0, z: 20 }
+            }
+          },
+          instructions: [
+            {
+              type: InstructionType.MESSAGE,
+              message: {
+                text: 'Le feu crépite doucement.',
+                choices: [
+                  { key: 'c0', text: 'Se reposer (soigne l\'équipe)' },
+                  { key: 'c1', text: 'Dormir jusqu\'au matin' },
+                  { key: 'c2', text: 'Attendre le soir' },
+                  { key: 'c3', text: 'Attendre la nuit' }
+                ]
+              },
+              subInstructions: [
+                {
+                  condition: 'c0',
+                  instructions: [
+                    { type: InstructionType.HEAL },
+                    {
+                      type: InstructionType.SOUND,
+                      sound: { id: 'heal' }
+                    },
+                    {
+                      type: InstructionType.MESSAGE,
+                      message: { text: 'L\'équipe est soignée.' }
+                    }
+                  ]
+                },
+                {
+                  condition: 'c1',
+                  instructions: [
+                    {
+                      type: InstructionType.TIME,
+                      time: { mode: 'nextDay' }
+                    },
+                    { type: InstructionType.HEAL },
+                    {
+                      type: InstructionType.MESSAGE,
+                      message: { text: 'Un nouveau jour commence.' }
+                    }
+                  ]
+                },
+                {
+                  condition: 'c2',
+                  instructions: [
+                    {
+                      type: InstructionType.TIME,
+                      time: { mode: 'until', moment: 'evening' }
+                    }
+                  ]
+                },
+                {
+                  condition: 'c3',
+                  instructions: [
+                    {
+                      type: InstructionType.TIME,
+                      time: { mode: 'until', moment: 'night' }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       id: 'flowers-1',
@@ -706,7 +1535,223 @@ export const PC_PALLET_TOWN: SceneChunk = {
       pos: { x: 40, y: 0, z: 135 },
       passable: false,
       canHide: true,
-      events: []
+      events: [
+        {
+          edited: true,
+          conditions: {
+            pressedKeys: [KeyCode.confirm],
+            bounds: {
+              min: { x: 20, y: 4, z: 20 },
+              max: { x: 20, y: 0, z: 20 }
+            }
+          },
+          instructions: [
+            {
+              type: InstructionType.MESSAGE,
+              message: {
+                text: 'Les ailes du moulin tournent. Quel temps appeler ?',
+                choices: [
+                  { key: 'c0', text: 'La pluie' },
+                  { key: 'c1', text: 'L\'orage' },
+                  { key: 'c2', text: 'La neige' },
+                  { key: 'c3', text: 'Autre chose…' }
+                ]
+              },
+              subInstructions: [
+                {
+                  condition: 'c0',
+                  instructions: [
+                    {
+                      type: InstructionType.WEATHER,
+                      weather: { type: 'rainy' }
+                    }
+                  ]
+                },
+                {
+                  condition: 'c1',
+                  instructions: [
+                    {
+                      type: InstructionType.WEATHER,
+                      weather: { type: 'storm' }
+                    }
+                  ]
+                },
+                {
+                  condition: 'c2',
+                  instructions: [
+                    {
+                      type: InstructionType.WEATHER,
+                      weather: { type: 'snow' }
+                    }
+                  ]
+                },
+                {
+                  condition: 'c3',
+                  instructions: [
+                    {
+                      type: InstructionType.MESSAGE,
+                      message: {
+                        text: '',
+                        choices: [
+                          { key: 'c0', text: 'La brume' },
+                          { key: 'c1', text: 'La canicule' },
+                          { key: 'c2', text: 'Les lucioles' },
+                          { key: 'c3', text: 'Le beau temps' }
+                        ]
+                      },
+                      subInstructions: [
+                        {
+                          condition: 'c0',
+                          instructions: [
+                            {
+                              type: InstructionType.WEATHER,
+                              weather: { type: 'fog' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c1',
+                          instructions: [
+                            {
+                              type: InstructionType.WEATHER,
+                              weather: { type: 'heatwave' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c2',
+                          instructions: [
+                            {
+                              type: InstructionType.WEATHER,
+                              weather: { type: 'fireflies' }
+                            }
+                          ]
+                        },
+                        {
+                          condition: 'c3',
+                          instructions: [
+                            {
+                              type: InstructionType.WEATHER,
+                              weather: { type: 'neutral' }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'npc-bernard-1',
+      modelId: 'npc:npc-bernard',
+      pos: { x: 40, y: 0, z: -24 },
+      passable: false,
+      canHide: false,
+      label: 'devant sa boulangerie',
+      events: [
+        {
+          edited: true,
+          face: true,
+          conditions: {
+            pressedKeys: [KeyCode.confirm],
+            bounds: {
+              min: { x: 20, y: 4, z: 20 },
+              max: { x: 20, y: 0, z: 20 }
+            }
+          },
+          instructions: [
+            {
+              type: InstructionType.MESSAGE,
+              message: {
+                name: 'Bernard',
+                text: 'Bonjour ! Le four est chaud. Qu\'est-ce qui te ferait plaisir ?',
+                pic: 'npc:npc-bernard',
+                choices: [
+                  { key: 'c0', text: 'Voir la boutique' },
+                  { key: 'c1', text: 'Offrir un cadeau' },
+                  { key: 'c2', text: 'Discuter un moment' },
+                  { key: 'c3', text: 'Au revoir' }
+                ]
+              },
+              subInstructions: [
+                {
+                  condition: 'c0',
+                  instructions: [
+                    {
+                      type: InstructionType.SHOP,
+                      shop: { id: 'sh-bakery' }
+                    },
+                    {
+                      type: InstructionType.MESSAGE,
+                      message: { name: 'Bernard', text: 'Reviens quand tu veux !', pic: 'npc:npc-bernard' }
+                    }
+                  ]
+                },
+                {
+                  condition: 'c1',
+                  instructions: [
+                    {
+                      type: InstructionType.GIFT,
+                      gift: { npc: 'npc-bernard' }
+                    }
+                  ]
+                },
+                {
+                  condition: 'c2',
+                  instructions: [
+                    {
+                      type: InstructionType.MESSAGE,
+                      message: { name: 'Bernard', text: 'Tu sais, je pétris ici depuis trente ans. Le secret, c\'est la patience.', pic: 'npc:npc-bernard' }
+                    },
+                    {
+                      type: InstructionType.LINK,
+                      link: { id: 'npc-bernard', points: 4 }
+                    }
+                  ]
+                },
+                {
+                  condition: 'c3',
+                  instructions: []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'farm-sign',
+      modelId: 'wood-pannel',
+      pos: { x: 96, y: 0, z: 112 },
+      passable: false,
+      canHide: false,
+      events: [
+        {
+          edited: true,
+          conditions: {
+            pressedKeys: [KeyCode.confirm],
+            bounds: {
+              min: { x: 20, y: 4, z: 20 },
+              max: { x: 20, y: 0, z: 20 }
+            }
+          },
+          instructions: [
+            {
+              type: InstructionType.MESSAGE,
+              message: { text: 'POTAGER. Avec la houe, labourez la terre ; plantez une graine ; arrosez chaque jour, sauf quand il pleut.' }
+            },
+            {
+              type: InstructionType.MESSAGE,
+              message: { text: 'La houe, l\'arrosoir et les graines sont dans le colis de la boîte aux lettres. Dormir au feu de camp fait passer les jours.' }
+            }
+          ]
+        }
+      ]
     }
   ],
   grounds: [
@@ -722,7 +1767,21 @@ export const PC_PALLET_TOWN: SceneChunk = {
       passable: true,
       canHide: true
     }
-  ]
+  ],
+  tiles: {
+    '23,23': 'farmland',
+    '24,23': 'farmland',
+    '25,23': 'farmland',
+    '26,23': 'farmland',
+    '23,24': 'farmland',
+    '24,24': 'farmland',
+    '25,24': 'farmland',
+    '26,24': 'farmland',
+    '23,25': 'farmland',
+    '24,25': 'farmland',
+    '25,25': 'farmland',
+    '26,25': 'farmland'
+  }
 };
 
 export const PC_PALLET_TOWN_E: SceneChunk = {
