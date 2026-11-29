@@ -15,6 +15,7 @@ import { BagComponent } from "../bag/bag.component";
 import { MapPlanComponent } from "../map-plan/map-plan.component";
 import { MapHelper } from "../shared/model/MapHelper";
 import { LinksComponent } from "../links/links.component";
+import { GameSavesComponent } from "../game-saves/game-saves.component";
 import { GameSettingsComponent } from "../game-settings/game-settings.component";
 import { captureMenuKeys } from "../shared/menu-keys";
 import { MenuTeamComponent } from "./menu-team/menu-team.component";
@@ -63,7 +64,12 @@ const RUBRICS: Rubric[] = [
     icon: "map",
     hint: "Glisser le plan pour le déplacer",
   },
-  { action: "saves", label: "Sauver", icon: "save", hint: "" },
+  {
+    action: "saves",
+    label: "Sauver",
+    icon: "save",
+    hint: "Gardées sur cet appareil",
+  },
   {
     action: "settings",
     label: "Paramètres",
@@ -71,16 +77,6 @@ const RUBRICS: Rubric[] = [
     hint: "Réglages propres à cet appareil",
   },
 ];
-
-/** The rubrics that are a page of the menu; the others still open their own window (until they are redrawn). */
-const PAGES = new Set<MenuAction>([
-  "team",
-  "bag",
-  "links",
-  "agenda",
-  "plan",
-  "settings",
-]);
 
 /**
  * The game's menu (the Menu button, or Escape), like an RPG's (design/main-view.pen, Menu RPG): the whole screen, in
@@ -93,6 +89,7 @@ const PAGES = new Set<MenuAction>([
   imports: [
     AgendaComponent,
     BagComponent,
+    GameSavesComponent,
     GameSettingsComponent,
     LinksComponent,
     MapPlanComponent,
@@ -114,8 +111,8 @@ export class GameMenuComponent {
   readonly version = input.required<string>();
 
   readonly closed = output<void>();
-  /** A rubric that has its own window was chosen. */
-  readonly opened = output<MenuAction>();
+  /** A saved game was loaded: back to it. */
+  readonly loaded = output<void>();
   /** A member of the team was chosen: its sheet. */
   readonly member = output<string>();
   readonly releaseNotes = output<void>();
@@ -137,9 +134,8 @@ export class GameMenuComponent {
       if (!step || ev.target instanceof HTMLInputElement) {
         return;
       }
-      const pages = RUBRICS.filter((r) => PAGES.has(r.action));
-      const at = pages.findIndex((r) => r.action === this.rubric());
-      const next = pages[at + step];
+      const at = RUBRICS.findIndex((r) => r.action === this.rubric());
+      const next = RUBRICS[at + step];
       if (next) {
         this.pick(next.action);
       }
@@ -150,12 +146,8 @@ export class GameMenuComponent {
     );
   }
 
-  /** A rubric of the bar: its page slides in, or its own window opens. */
+  /** A rubric of the bar: its page slides in. */
   protected pick(action: MenuAction): void {
-    if (!PAGES.has(action)) {
-      this.opened.emit(action);
-      return;
-    }
     const order = (a: MenuAction) => RUBRICS.findIndex((r) => r.action === a);
     this.back.set(order(action) < order(this.rubric()));
     this.rubric.set(action);

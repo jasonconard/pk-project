@@ -1,82 +1,152 @@
-@use '../shared/dialog';
+@use '../../../core/pixel';
 
-.list {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  touch-action: pan-y;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 0 16px;
+/* The menu's Sauver page: one card per slot. */
+
+:host {
+  --inset: #141a2c;
+  --line: #2f3a5c;
+  --soft: #b9c0d8;
+  --bad: #e0554a;
+
+  display: grid;
+  gap: 10px;
+  align-content: start;
 }
 
-article {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+}
 
+.slots {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+li {
+  @include pixel.panel;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px;
+  animation: slot-in 200ms steps(4) both;
+  animation-delay: calc(var(--i, 0) * 50ms);
+
+  /* A free slot: no gold yet */
   &.empty {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+    border-color: var(--line);
+    box-shadow: none;
+    background: var(--inset);
+  }
+}
+
+@keyframes slot-in {
+  from {
+    translate: 0 10px;
+    opacity: 0;
   }
 }
 
 .slot-text {
+  flex: 1 1 200px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  min-width: 0;
+  gap: 3px;
+
+  /* (it holds a number: never bold) */
+  b {
+    font-size: 16px;
+    font-weight: 500;
+    color: pixel.$text-gold;
+  }
 
   span {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   small {
-    font-size: 11px;
-    opacity: 0.65;
+    font-size: 12px;
+    color: var(--soft);
   }
+}
+
+.empty .slot-text b {
+  color: var(--soft);
 }
 
 .actions {
   display: flex;
-  flex-wrap: wrap;
   gap: 6px;
 
   button {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 6px;
-    height: 34px;
-    padding: 0 12px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.1);
-    font-size: 13px;
+    padding: 7px 10px 9px;
+    background: var(--line);
+    font-size: 14px;
+    white-space: nowrap;
+
+    &:hover {
+      background: #3d4a70;
+    }
 
     &.primary {
-      background: #5aa8ff;
-      color: #0b1a2c;
+      background: pixel.$gold;
+      color: pixel.$ink;
       font-weight: 700;
+
+      &:hover {
+        background: pixel.$text-gold;
+      }
     }
 
-    &.icon {
-      margin-left: auto;
-      padding: 0 10px;
-    }
-
+    /* Pressed once: it asks again, in red */
     &.armed {
-      background: #b0413e;
-      color: white;
+      background: var(--bad);
+      color: pixel.$text;
+      animation: armed-blink 600ms steps(2, jump-none) infinite;
     }
+  }
+
+  svg {
+    font-size: 15px;
+  }
+}
+
+@keyframes armed-blink {
+  50% {
+    background: #b0413e;
   }
 }
 
 .hint {
   margin: 0;
-  padding: 10px 16px 14px;
-  font-size: 12px;
-  opacity: 0.75;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+/* Landscape and computers: two slots side by side */
+@media (min-width: 700px), (orientation: landscape) {
+  .slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  li, .actions button.armed {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+    animation-iteration-count: 1;
+  }
 }

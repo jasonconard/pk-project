@@ -64,6 +64,15 @@
           />
         }
       }
+      @case ("saves") {
+        <game-saves
+          class="page"
+          animate.enter="page-in"
+          animate.leave="page-out"
+          [version]="version()"
+          (loaded)="loaded.emit()"
+        />
+      }
       @case ("links") {
         <game-links
           class="page"

@@ -16,7 +16,6 @@ import {
   signal,
   untracked,
   viewChild,
-  WritableSignal,
 } from "@angular/core";
 import {
   isGameCovered,
@@ -58,7 +57,6 @@ import {
 } from "./shared/weather/Weather";
 import { DebugPanelComponent } from "./debug-panel/debug-panel.component";
 import { GameMenuComponent, MenuAction } from "./game-menu/game-menu.component";
-import { GameSavesComponent } from "./game-saves/game-saves.component";
 import { TeamComponent } from "./team/team.component";
 import { LinkToastComponent } from "./link-toast/link-toast.component";
 import { GiftPickerComponent } from "./gift-picker/gift-picker.component";
@@ -110,7 +108,6 @@ import { ActionZone } from "./shared/model/action-zone";
     ReleaseNotesComponent,
     DebugPanelComponent,
     GameMenuComponent,
-    GameSavesComponent,
     VariablesTestComponent,
     BattleSimComponent,
     MapControlsComponent,
@@ -187,16 +184,12 @@ export class GameComponent {
   protected readonly menuStart = signal<MenuAction>("team");
   /** The member whose sheet the team window opens on (chosen in the menu). */
   protected readonly teamMember = signal<string | null>(null);
-  /** A window opened from the menu: closing it comes back to the menu. */
-  private backToMenu = false;
   /** The engine's debug panel, opened from the editor's bar. */
   protected readonly debugOpen = signal(false);
   /** Version of the game (package.json): tells if the installed app (PWA) is up to date. */
   protected readonly appVersion = version;
   /** "What's new" dialog, opened from the version number, and by itself the first time a new version starts. */
   protected readonly releaseNotes = signal(false);
-  /** The saved games dialog (menu → Sauver). */
-  protected readonly savesOpen = signal(false);
   protected readonly teamOpen = signal(false);
   /** The Offrir action of an event: the NPC to give a gift to (null: none asked). */
   protected readonly giftFor = signal<string | null>(null);
@@ -250,9 +243,10 @@ export class GameComponent {
     );
     inject(DestroyRef).onDestroy(() => shops.unsubscribe());
     // A dungeon's save point: the saved games
-    const saves = inject(DungeonService).saveAsked$.subscribe(() =>
-      this.savesOpen.set(true)
-    );
+    const saves = inject(DungeonService).saveAsked$.subscribe(() => {
+      this.menuStart.set("saves");
+      this.menuOpen.set(true);
+    });
     inject(DestroyRef).onDestroy(() => saves.unsubscribe());
     afterNextRender(() =>
       this.gameService.init(this.canvasRef().nativeElement)
@@ -260,11 +254,7 @@ export class GameComponent {
     // An editor over the game: the game sleeps (no frames, moves, time, sounds, music, keys) until it is closed
     effect(() => setGameCovered(!!this.editorPanel()));
     // The game menu or one of its windows open: the game waits (no enemy comes while reading the plan)
-    effect(() =>
-      this.gameService.setHeld(
-        this.menuOpen() || this.savesOpen() || this.teamOpen()
-      )
-    );
+    effect(() => this.gameService.setHeld(this.menuOpen() || this.teamOpen()));
     // The map editor closed (B) or another map: the cutscene editor closes too (not while one of its cutscenes plays)
     effect(() => {
       const host = this.cutsceneHost();
@@ -311,7 +301,6 @@ export class GameComponent {
         !this.menuOpen() &&
         !this.debugOpen() &&
         !this.releaseNotes() &&
-        !this.savesOpen() &&
         !this.teamOpen() &&
         !this.variablesTestOpen() &&
         !this.battleSimOpen() &&
@@ -468,35 +457,19 @@ export class GameComponent {
     this.battleSimOpen.set(true);
   }
 
-  /** A rubric of the menu that has its own window: the window opens, and closing it comes back to the menu. */
-  protected openEntry(action: MenuAction): void {
-    const open: Partial<Record<MenuAction, WritableSignal<boolean>>> = {
-      team: this.teamOpen,
-      saves: this.savesOpen,
-    };
-    const window = open[action];
-    if (window) {
-      this.menuOpen.set(false);
-      this.backToMenu = true;
-      window.set(true);
-    }
-  }
-
-  /** A member chosen in the menu: the team window, on its sheet. */
+  /** A member chosen in the menu: its sheet, in the team window. */
   protected openMember(id: string): void {
     this.teamMember.set(id);
-    this.openEntry("team");
+    this.menuOpen.set(false);
+    this.teamOpen.set(true);
   }
 
-  /** A window of the menu closed: back to the menu if it came from there. */
-  protected closeWindow(window: WritableSignal<boolean>): void {
-    window.set(false);
+  /** The member's sheet closed: back to the menu, on its Équipe page. */
+  protected closeTeam(): void {
+    this.teamOpen.set(false);
     this.teamMember.set(null);
-    if (this.backToMenu) {
-      this.backToMenu = false;
-      this.menuStart.set("team");
-      this.menuOpen.set(true);
-    }
+    this.menuStart.set("team");
+    this.menuOpen.set(true);
   }
 
   /** The game's settings from the debug panel: the menu, on its Paramètres page. */

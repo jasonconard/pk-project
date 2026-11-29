@@ -200,7 +200,7 @@
     [version]="appVersion"
     [mapHelper]="hud()?.mapHelper"
     (closed)="menuOpen.set(false)"
-    (opened)="openEntry($event)"
+    (loaded)="menuOpen.set(false)"
     (member)="openMember($event)"
     (releaseNotes)="openReleaseNotes()"
   />
@@ -245,7 +245,7 @@
 <game-test-banner />
 
 @if (teamOpen()) {
-  <game-team [start]="teamMember()" (closed)="closeWindow(teamOpen)" />
+  <game-team [start]="teamMember()" (closed)="closeTeam()" />
 }
 
 @if (farm.plantAsk()) {
@@ -269,14 +269,6 @@
 }
 
 <game-link-toast />
-
-@if (savesOpen()) {
-  <game-saves
-    [version]="appVersion"
-    (closed)="closeWindow(savesOpen)"
-    (loaded)="savesOpen.set(false)"
-  />
-}
 
 @if (battleSimOpen() && hud()?.mapHelper; as mapHelper) {
   <battle-sim [mapHelper]="mapHelper" (closed)="battleSimOpen.set(false)" />

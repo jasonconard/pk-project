@@ -7,13 +7,7 @@ import {
   output,
   signal,
 } from "@angular/core";
-import {
-  LucideDownload,
-  LucideSave,
-  LucideTrash,
-  LucideX,
-} from "@lucide/angular";
-import { EscapeService } from "../../../core/shared/service/escape.service";
+import { LucideDownload, LucideSave, LucideTrash } from "@lucide/angular";
 import { GameService } from "../shared/services/game.service";
 import { TestModeService } from "../shared/services/test-mode.service";
 import {
@@ -29,20 +23,19 @@ type SlotAction = "load" | "overwrite" | "delete";
 
 import { dateLabel, dateOf, gameCalendar } from "../shared/model/game-calendar";
 /**
- * Saved games (menu → Sauver): a few slots, each with where the player was, the time, the weather and when it was
- * saved. Sauver ici / Écraser keeps the game now; Charger goes back to it (the current progress is lost: pressed
- * twice, like Écraser and Supprimer). Closed by the ✕, the backdrop or Escape.
+ * The menu's Sauver page (in the menu's slate and gold): a few slots, each with where the player was, the time, the
+ * weather and when it was saved. Sauver ici / Écraser keeps the game now; Charger goes back to it (the current
+ * progress is lost: pressed twice, like Écraser and Supprimer).
  */
 @Component({
   selector: "game-saves",
-  imports: [LucideDownload, LucideSave, LucideTrash, LucideX],
+  imports: [LucideDownload, LucideSave, LucideTrash],
   templateUrl: "./game-saves.component.html",
   styleUrl: "./game-saves.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GameSavesComponent {
   readonly version = input.required<string>();
-  readonly closed = output<void>();
   /** A game was loaded: back to it (every menu closes). */
   readonly loaded = output<void>();
 
@@ -58,7 +51,6 @@ export class GameSavesComponent {
   private armTimer?: ReturnType<typeof setTimeout>;
 
   constructor() {
-    inject(EscapeService).whileAlive(() => this.closed.emit());
     inject(DestroyRef).onDestroy(() => clearTimeout(this.armTimer));
   }
 
