@@ -16,6 +16,7 @@ import { Vec3 } from "../model/SceneUtils";
 import { TILE_SIZE } from "../model/Terrain";
 import { GameAction, gameAction } from "../model/GameAction";
 import { findModel } from "../model/Zone";
+import { DungeonMapService } from "./dungeon-map.service";
 import { loadMap } from "./map-storage";
 import { playSound } from "./sfx";
 import {
@@ -437,6 +438,7 @@ function roomDoors(map: SceneMap) {
 @Service()
 export class DungeonService {
   private readonly sequenceService = inject(SequenceService);
+  private readonly miniMap = inject(DungeonMapService);
 
   private readonly chipState = signal<DungeonChip | null>(null);
   /** The floor chip (null: not in a dungeon). */
@@ -488,7 +490,9 @@ export class DungeonService {
     this.moveFoes(mapHelper, sprite);
     this.touchFoes(mapHelper, sprite);
     this.stepOn(mapHelper, sprite);
+    this.miniMap.update(sprite);
     if (this.step % STEPS_PER_SECOND === 0) {
+      this.miniMap.takeMarks();
       this.checkClosing(game);
       this.refreshChip(game);
     }
@@ -1157,7 +1161,12 @@ export class DungeonService {
         ...this.leave(),
       ];
     }
-    const next: DungeonRun = { ...run, floor: run.floor + 1, done: [] };
+    const next: DungeonRun = {
+      ...run,
+      floor: run.floor + 1,
+      done: [],
+      explored: {},
+    };
     const arrival = this.prepareFloor(next, dungeon);
     if (!arrival) {
       return [message("L'étage suivant n'existe pas."), ...this.leave()];
@@ -1490,6 +1499,7 @@ export class DungeonService {
       }
       this.chipState.set(null);
       this.blocks = [];
+      this.miniMap.start(null);
       return;
     }
     const first = floorAt(dungeon, run.floor)?.floor.map;
@@ -1556,6 +1566,7 @@ export class DungeonService {
       }
     }
     this.takeBlocks(mapHelper);
+    this.miniMap.start(mapHelper, this.blocks);
     if (this.game) {
       this.refreshChip(this.game);
     }
@@ -1585,6 +1596,9 @@ export class DungeonService {
     }
     if (changed) {
       this.takeBlocks(mapHelper);
+      if (this.miniMap.view()) {
+        this.miniMap.start(mapHelper, this.blocks);
+      }
     }
   }
 

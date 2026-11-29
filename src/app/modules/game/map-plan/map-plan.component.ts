@@ -21,9 +21,15 @@ import {
 } from "@angular/core";
 import { EscapeService } from "../../../core/shared/service/escape.service";
 import { loadDatabase } from "../../database-editor/shared/database-storage";
+import {
+  exploredPlan,
+  MiniTone,
+  TONE_COLORS,
+} from "../shared/model/dungeon-map";
 import { drawMapPlan, MapPlan } from "../shared/model/map-plan";
 import { MapHelper } from "../shared/model/MapHelper";
 import { MapKind } from "../shared/model/SceneMap";
+import { DungeonMapService } from "../shared/services/dungeon-map.service";
 import { listMaps } from "../shared/services/map-storage";
 
 const KIND_LABELS: Record<MapKind, string> = {
@@ -37,6 +43,15 @@ const KIND_LABELS: Record<MapKind, string> = {
 /** Screen pixels per plan pixel: whole numbers keep the pixels sharp; the smallest shows the whole map. */
 const ZOOM_MAX = 6;
 const ZOOM_START = 2;
+/** A dungeon's exits on its explored map: their name and what they do. */
+const EXITS: Partial<Record<MiniTone, { name: string; kind: string }>> = {
+  stairs: { name: "Escalier", kind: "Vers l'étage suivant" },
+  door: { name: "Porte de salle", kind: "Vers une autre salle" },
+  save: {
+    name: "Cristal de sauvegarde",
+    kind: "Sauvegarder · sortir du donjon",
+  },
+};
 /** A teleport to a dungeon: `dungeon:<id>`. */
 const DUNGEON = "dungeon:";
 
@@ -45,6 +60,9 @@ const DUNGEON = "dungeon:";
  * the window opens. Over it: the player (an orange dot), a number on each passage to another map, listed under the
  * plan. The plan is dragged, zoomed with + / − (or the wheel), the target button comes back to the player. Closed by
  * the ✕, the backdrop or Escape.
+ *
+ * In a dungeon (design/main-view.pen, Mini-carte), the plan is the mini-map in large: only what the team has seen,
+ * the exits seen in place of the passages.
  */
 @Component({
   selector: "game-map-plan",
@@ -66,7 +84,10 @@ export class MapPlanComponent {
 
   private readonly view =
     viewChild.required<ElementRef<HTMLCanvasElement>>("view");
+  private readonly dungeonMap = inject(DungeonMapService);
   private plan: MapPlan | null = null;
+  /** In a dungeon: the explored map is shown, not the whole plan. */
+  protected readonly explored = signal(false);
   protected readonly ready = signal(false);
   /** The view's size on the screen (css px). */
   private readonly size = signal({ w: 0, h: 0 });
@@ -78,14 +99,23 @@ export class MapPlanComponent {
   private drag: { id: number; x: number; y: number } | null = null;
 
   protected readonly title = computed(() => this.mapHelper().sceneMap.name);
-  protected readonly kind = computed(
-    () => KIND_LABELS[this.mapHelper().sceneMap.kind]
+  protected readonly kind = computed(() =>
+    this.explored()
+      ? "Donjon · carte explorée"
+      : KIND_LABELS[this.mapHelper().sceneMap.kind]
   );
   /** The player on the plan (plan px). */
   private readonly player = signal({ x: 0, y: 0 });
   /** The passages to other maps: their number, where they lead, where they are (plan px). */
   protected readonly passages = signal<
-    { n: number; name: string; kind: string; x: number; y: number }[]
+    {
+      n: number;
+      name: string;
+      kind: string;
+      color: string | null;
+      x: number;
+      y: number;
+    }[]
   >([]);
   /** Where the player and the passages are in the view (css px), and whether they show. */
   protected readonly marks = computed(() => {
@@ -97,7 +127,11 @@ export class MapPlanComponent {
     };
     return {
       player: at(this.player()),
-      passages: this.passages().map((p) => ({ n: p.n, ...at(p) })),
+      passages: this.passages().map((p) => ({
+        n: p.n,
+        color: p.color,
+        ...at(p),
+      })),
     };
   });
   protected readonly canZoomIn = computed(() => this.zoom() < ZOOM_MAX);
@@ -118,7 +152,12 @@ export class MapPlanComponent {
   /** Draws the map's plan, places the player and the passages, and shows the player's surroundings. */
   private async load(): Promise<void> {
     const helper = this.mapHelper();
-    const plan = await drawMapPlan(helper.sceneMap);
+    const mini = this.dungeonMap.view();
+    const explored = !!mini && mini.seen.size > 0;
+    const plan = explored
+      ? exploredPlan(mini)
+      : await drawMapPlan(helper.sceneMap);
+    this.explored.set(explored);
     this.plan = plan;
     const onPlan = (x: number, z: number) => ({
       x: (x - plan.origin.x) * plan.scale,
@@ -135,10 +174,12 @@ export class MapPlanComponent {
           : undefined;
         const map = maps.find((m) => m.id === p.map);
         const mapKind = map ? KIND_LABELS[map.kind] : "";
+        const exit = p.tone ? EXITS[p.tone] : undefined;
         return {
           n: i + 1,
-          name: dungeon?.name ?? map?.name ?? "Lieu inconnu",
-          kind: dungeon ? "Donjon" : mapKind,
+          name: exit?.name ?? dungeon?.name ?? map?.name ?? "Lieu inconnu",
+          kind: exit?.kind ?? (dungeon ? "Donjon" : mapKind),
+          color: p.tone ? TONE_COLORS[p.tone] : null,
           ...onPlan(p.x, p.z),
         };
       })

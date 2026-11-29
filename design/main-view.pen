@@ -69017,6 +69017,809 @@
           ]
         }
       ]
+    },
+    {
+      "type": "note",
+      "id": "KAkzM",
+      "x": 0,
+      "y": 22250,
+      "name": "Note mini-carte",
+      "width": 1740,
+      "height": 230,
+      "content": "MINI-CARTE DE DONJON — une carte simplifiée, à la manière d'Octopath Traveler : seulement la forme des chemins où l'on peut marcher, trouvée toute seule par le jeu (le sol au même niveau, les escaliers, ce que les objets bloquent). Elle est vide en entrant et se dessine à mesure que l'on avance : on voit ce qui est à quelques pas autour de soi, sans voir à travers les parois. Un bord en pointillé = le chemin continue, pas encore vu. Les sorties aperçues sont signalées : escalier vers l'étage suivant (doré), porte de salle, cristal de sauvegarde (bleu, c'est aussi la sortie du donjon), et les coffres. Le joueur est la flèche orange, la carte reste centrée sur lui. En jeu : un petit carré en haut à droite, sous les boutons ; le toucher ouvre Menu → Carte, qui montre dans un donjon cette carte en grand (ce qui a été exploré) à la place du plan complet. Les formes de carte sont de vraies sorties calculées sur la Grotte de cristal (design/images/map/mini-carte-*.png)."
+    },
+    {
+      "type": "frame",
+      "id": "E8CJVK",
+      "x": 0,
+      "y": 22530,
+      "name": "Mini-carte · Jeu · Donjon (portrait)",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": "#0c0e1a",
+      "layout": "none",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "o4NsGT",
+          "x": 0,
+          "y": 0,
+          "name": "Capture du jeu",
+          "fill": {
+            "type": "image",
+            "enabled": true,
+            "url": "images/map/donjon-jeu-portrait.png",
+            "mode": "cover"
+          },
+          "width": 390,
+          "height": 844
+        },
+        {
+          "type": "frame",
+          "id": "PoDtf",
+          "x": 270,
+          "y": 74,
+          "name": "Mini-carte",
+          "clip": true,
+          "width": 110,
+          "height": 110,
+          "fill": "#0e1220d9",
+          "cornerRadius": 10,
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "CWq7M",
+              "x": 4,
+              "y": 4,
+              "name": "Carte explorée",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/map/mini-carte-coin.png",
+                "mode": "contain"
+              },
+              "width": 102,
+              "height": 102
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "P8K0j",
+      "x": 450,
+      "y": 22530,
+      "name": "Mini-carte · Jeu · Donjon (paysage)",
+      "clip": true,
+      "width": 844,
+      "height": 390,
+      "fill": "#0c0e1a",
+      "layout": "none",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "DfGDz",
+          "x": 0,
+          "y": 0,
+          "name": "Capture du jeu",
+          "fill": {
+            "type": "image",
+            "enabled": true,
+            "url": "images/map/donjon-jeu-paysage.png",
+            "mode": "cover"
+          },
+          "width": 844,
+          "height": 390
+        },
+        {
+          "type": "frame",
+          "id": "JwsXx",
+          "x": 724,
+          "y": 74,
+          "name": "Mini-carte",
+          "clip": true,
+          "width": 110,
+          "height": 110,
+          "fill": "#0e1220d9",
+          "cornerRadius": 10,
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "LPEUj",
+              "x": 4,
+              "y": 4,
+              "name": "Carte explorée",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/map/mini-carte-coin.png",
+                "mode": "contain"
+              },
+              "width": 102,
+              "height": 102
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "E7Tc4",
+      "x": 1350,
+      "y": 22530,
+      "name": "Mini-carte · Jeu · Carte ouverte dans un donjon",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "cornerRadius": 28,
+      "layout": "none",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "pb19g",
+          "x": 0,
+          "y": 0,
+          "name": "Capture du jeu",
+          "fill": {
+            "type": "image",
+            "enabled": true,
+            "url": "images/map/donjon-jeu-portrait.png",
+            "mode": "cover"
+          },
+          "width": 390,
+          "height": 844
+        },
+        {
+          "type": "frame",
+          "id": "jEcGu",
+          "x": 28,
+          "y": 650,
+          "name": "Stick",
+          "width": 132,
+          "height": 132,
+          "fill": "#22232A80",
+          "cornerRadius": 66,
+          "stroke": "#FFFFFF40",
+          "strokeWidth": 1.5,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "V3QME",
+              "name": "Pouce",
+              "fill": "#FFFFFF59",
+              "width": 56,
+              "height": 56
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "p9Yxo",
+          "x": 240,
+          "y": 640,
+          "name": "Actions",
+          "layout": "vertical",
+          "gap": 12,
+          "alignItems": "end",
+          "children": [
+            {
+              "type": "frame",
+              "id": "UAL2a",
+              "name": "Bouton Courir",
+              "width": 56,
+              "height": 56,
+              "fill": "#22232ACC",
+              "cornerRadius": 28,
+              "stroke": "#FFFFFF40",
+              "strokeWidth": 1.5,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "LcJ8r",
+                  "name": "footprints",
+                  "width": 22,
+                  "height": 22,
+                  "icon": "footprints",
+                  "library": "lucide",
+                  "fill": "$text"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Y0SMs",
+              "name": "Bouton Action (contextuel)",
+              "height": 76,
+              "fill": "$play",
+              "cornerRadius": 38,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#0000004D",
+                "offset": {
+                  "x": 0,
+                  "y": 6
+                },
+                "blur": 18
+              },
+              "gap": 10,
+              "padding": [
+                0,
+                26,
+                0,
+                20
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "q6dkpk",
+                  "name": "message-circle",
+                  "width": 24,
+                  "height": 24,
+                  "icon": "door-open",
+                  "library": "lucide",
+                  "fill": "#0B1A33"
+                },
+                {
+                  "type": "text",
+                  "id": "oD0FY",
+                  "name": "Parler",
+                  "fill": "#0B1A33",
+                  "content": "Entrer",
+                  "fontFamily": "$font",
+                  "fontSize": 18,
+                  "fontWeight": "700"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 3,
+          "id": "oqhvK",
+          "x": 128,
+          "y": 828,
+          "name": "Barre d'accueil",
+          "fill": "#FFFFFFB3",
+          "width": 134,
+          "height": 5
+        },
+        {
+          "type": "rectangle",
+          "id": "dolAX",
+          "x": 0,
+          "y": 0,
+          "name": "Voile",
+          "fill": "#0000008C",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "type": "frame",
+          "id": "IUKIN",
+          "x": 0,
+          "y": 190,
+          "name": "Feuille Carte",
+          "width": 390,
+          "height": 654,
+          "fill": "$panel-solid",
+          "cornerRadius": [
+            24,
+            24,
+            0,
+            0
+          ],
+          "layout": "vertical",
+          "gap": 12,
+          "padding": [
+            10,
+            18,
+            30,
+            18
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "TwWKQ",
+              "name": "Poignée",
+              "width": "fill_container",
+              "justifyContent": "center",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 2,
+                  "id": "A5szG",
+                  "name": "Grip",
+                  "fill": "#ffffff4d",
+                  "width": 40,
+                  "height": 4
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "y2C2TD",
+              "name": "En-tête",
+              "width": "fill_container",
+              "gap": 12,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "oK9Ka",
+                  "name": "Icône",
+                  "width": 48,
+                  "height": 48,
+                  "fill": "#7fe0c026",
+                  "cornerRadius": 12,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "LuZas",
+                      "name": "map",
+                      "width": 22,
+                      "height": 22,
+                      "icon": "map",
+                      "library": "lucide",
+                      "fill": "#7fe0c0"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "iChJU",
+                  "name": "Titre",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "eyyD2",
+                      "name": "Carte du monde",
+                      "fill": "$text",
+                      "content": "Grotte de cristal",
+                      "fontFamily": "$font",
+                      "fontSize": 18,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Qg9tH",
+                      "name": "Extérieur",
+                      "fill": "$text-dim",
+                      "content": "Donjon · Étage 1 · carte explorée",
+                      "fontFamily": "$font",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "aIsQj",
+                  "name": "Fermer",
+                  "width": 36,
+                  "height": 36,
+                  "fill": "$chip",
+                  "cornerRadius": 18,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "G0SFK",
+                      "name": "x",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "x",
+                      "library": "lucide",
+                      "fill": "$text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "e0ux7A",
+              "name": "Plan",
+              "clip": true,
+              "width": 354,
+              "height": 300,
+              "fill": "#0e1220",
+              "cornerRadius": 16,
+              "stroke": "#ffffff26",
+              "strokeWidth": 1,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "m0F0V0",
+                  "x": 39,
+                  "y": 12,
+                  "name": "Carte explorée",
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "images/map/mini-carte-grande.png",
+                    "mode": "contain"
+                  },
+                  "width": 276,
+                  "height": 276
+                },
+                {
+                  "type": "frame",
+                  "id": "lizoV",
+                  "x": 306,
+                  "y": 168,
+                  "name": "Zoom",
+                  "width": 38,
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "nJkmS",
+                      "name": "plus",
+                      "width": 38,
+                      "height": 38,
+                      "fill": "#16171dd9",
+                      "cornerRadius": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "U79G7",
+                          "name": "plus",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "plus",
+                          "library": "lucide",
+                          "fill": "$text"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "IJ7Fc",
+                      "name": "minus",
+                      "width": 38,
+                      "height": 38,
+                      "fill": "#16171dd9",
+                      "cornerRadius": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "UXpO2",
+                          "name": "minus",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "minus",
+                          "library": "lucide",
+                          "fill": "$text"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "OY2Dz",
+                      "name": "locate-fixed",
+                      "width": 38,
+                      "height": 38,
+                      "fill": "#16171dd9",
+                      "cornerRadius": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "R1Wdx",
+                          "name": "locate-fixed",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "locate-fixed",
+                          "library": "lucide",
+                          "fill": "$text"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "I7Q5w",
+              "name": "Vous êtes ici",
+              "gap": 6,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "e9Wgln",
+                  "name": "Joueur",
+                  "fill": "#ff8c46",
+                  "width": 12,
+                  "height": 12,
+                  "stroke": "#ffffff",
+                  "strokeWidth": 2
+                },
+                {
+                  "type": "text",
+                  "id": "ECTRa",
+                  "name": "Vous êtes ici",
+                  "fill": "$text-dim",
+                  "content": "Vous  ",
+                  "fontFamily": "$font",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 2,
+                  "id": "ukKYl",
+                  "name": "Repère Escalier",
+                  "fill": "#f0c450",
+                  "width": 11,
+                  "height": 11
+                },
+                {
+                  "type": "text",
+                  "id": "Rvzv0",
+                  "name": "Escalier",
+                  "fill": "$text-dim",
+                  "content": "Escalier  ",
+                  "fontFamily": "$font",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 6,
+                  "id": "W2EJ2G",
+                  "name": "Repère Sauvegarde",
+                  "fill": "#60d0ff",
+                  "width": 11,
+                  "height": 11
+                },
+                {
+                  "type": "text",
+                  "id": "qzMMS",
+                  "name": "Sauvegarde",
+                  "fill": "$text-dim",
+                  "content": "Sauvegarde  ",
+                  "fontFamily": "$font",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 2,
+                  "id": "stahj",
+                  "name": "Repère Coffre",
+                  "fill": "#b07040",
+                  "width": 11,
+                  "height": 11
+                },
+                {
+                  "type": "text",
+                  "id": "RFbgn",
+                  "name": "Coffre",
+                  "fill": "$text-dim",
+                  "content": "Coffre  ",
+                  "fontFamily": "$font",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "Cq1Ri",
+              "name": "Passages",
+              "fill": "#7fe0c0",
+              "content": "Sorties trouvées",
+              "fontFamily": "$font",
+              "fontSize": 12,
+              "fontWeight": "700"
+            },
+            {
+              "type": "frame",
+              "id": "fUKil",
+              "name": "Passages",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "elGpi",
+                  "name": "Escalier",
+                  "width": "fill_container",
+                  "fill": "$chip",
+                  "cornerRadius": 12,
+                  "gap": 10,
+                  "padding": [
+                    8,
+                    10
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "FKiMO",
+                      "name": "Numéro",
+                      "width": 22,
+                      "height": 22,
+                      "fill": "#f0c450",
+                      "cornerRadius": 11,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "I2ljaO",
+                          "name": "1",
+                          "fill": "#04261c",
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XTpEL",
+                      "name": "Textes",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "yxaRA",
+                          "name": "Grotte de cristal",
+                          "fill": "$text",
+                          "content": "Escalier",
+                          "fontFamily": "$font",
+                          "fontSize": 14,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "HAr5Q",
+                          "name": "Donjon · à l'ouest de l'étang",
+                          "fill": "$text-dim",
+                          "content": "Vers l'étage 2",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "icon",
+                      "id": "emama",
+                      "name": "door-open",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "door-open",
+                      "library": "lucide",
+                      "fill": "$text-dim"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "T9BnjH",
+                  "name": "Cristal de sauvegarde",
+                  "width": "fill_container",
+                  "fill": "$chip",
+                  "cornerRadius": 12,
+                  "gap": 10,
+                  "padding": [
+                    8,
+                    10
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "j86Eau",
+                      "name": "Numéro",
+                      "width": 22,
+                      "height": 22,
+                      "fill": "#60d0ff",
+                      "cornerRadius": 11,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "HWRHD",
+                          "name": "1",
+                          "fill": "#04261c",
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "gZju1",
+                      "name": "Textes",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "e2fRL",
+                          "name": "Grotte de cristal",
+                          "fill": "$text",
+                          "content": "Cristal de sauvegarde",
+                          "fontFamily": "$font",
+                          "fontSize": 14,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "FEX4a",
+                          "name": "Donjon · à l'ouest de l'étang",
+                          "fill": "$text-dim",
+                          "content": "Sauvegarder · sortir du donjon",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "icon",
+                      "id": "qdn1O",
+                      "name": "door-open",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "door-open",
+                      "library": "lucide",
+                      "fill": "$text-dim"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "J09Jud",
+              "name": "Glisser pour déplacer le plan.",
+              "fill": "$text-dim",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "La carte se dessine à mesure que l'on explore. Un bord en pointillé : le chemin continue.",
+              "fontFamily": "$font",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            }
+          ]
+        }
+      ]
     }
   ],
   "variables": {

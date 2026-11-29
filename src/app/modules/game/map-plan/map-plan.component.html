@@ -36,9 +36,13 @@
       @let m = marks();
       @for (p of m.passages; track p.n) {
         @if (p.seen) {
-          <span class="mark" [style.left.px]="p.x" [style.top.px]="p.y">{{
-            p.n
-          }}</span>
+          <span
+            class="mark"
+            [style.left.px]="p.x"
+            [style.top.px]="p.y"
+            [style.background]="p.color"
+            >{{ p.n }}</span
+          >
         }
       }
       @if (m.player.seen) {
@@ -77,10 +81,10 @@
   <div class="list">
     <p class="here"><span class="me still"></span> Vous êtes ici</p>
     @if (passages().length) {
-      <h3>Passages</h3>
+      <h3>{{ explored() ? "Sorties trouvées" : "Passages" }}</h3>
       @for (p of passages(); track p.n) {
         <button type="button" class="passage" (click)="show(p)">
-          <span class="mark still">{{ p.n }}</span>
+          <span class="mark still" [style.background]="p.color">{{ p.n }}</span>
           <span class="texts">
             <b>{{ p.name }}</b>
             @if (p.kind) {
@@ -94,9 +98,14 @@
   </div>
 
   <p class="foot">
-    Glisser pour déplacer le plan.
-    @if (passages().length) {
-      Toucher un passage de la liste le montre.
+    @if (explored()) {
+      La carte se dessine à mesure que l'on explore. Un bord en pointillé : le
+      chemin continue.
+    } @else {
+      Glisser pour déplacer le plan.
+      @if (passages().length) {
+        Toucher un passage de la liste le montre.
+      }
     }
   </p>
 </section>

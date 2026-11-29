@@ -30,6 +30,8 @@ export interface PlanPassage {
   z: number;
   /** The map it leads to (`dungeon:<id>` for a dungeon). */
   map: string;
+  /** In a dungeon's explored map: what kind of exit it is. */
+  tone?: "stairs" | "door" | "save" | "exit";
 }
 
 /** Plan pixels per world unit: a ground cell (16 units) is 8 px. */

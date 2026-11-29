@@ -45,11 +45,15 @@ export interface DungeonRun {
   placed?: SceneBuilding[];
   /** Keys of the chests opened and the enemies beaten on this floor (this visit). */
   done: string[];
+  /** A generated floor's mini-map: `room<n>` → the cells seen (`col,row` joined by `;`). Gone with the floor. */
+  explored?: Record<string, string>;
 }
 
 export interface DungeonState {
   /** `<map>/<object>` of the chests opened and doors unlocked on maps made by hand. */
   opened: string[];
+  /** The mini-map of the maps made by hand: map id → the cells seen (`col,row` joined by `;`). Kept for good. */
+  explored?: Record<string, string>;
   run?: DungeonRun;
 }
 
@@ -161,4 +165,27 @@ export function dungeonLook(
     default:
       return {};
   }
+}
+
+/** The cells seen on the map being played (the mini-map): a generated room's are kept in the run, a hand-made map's for good. */
+export function exploredCells(mapId: string): string[] {
+  const state = currentDungeonState();
+  const run = state.run;
+  const kept =
+    run?.rooms && run.room !== undefined
+      ? run.explored?.[`room${run.room}`]
+      : state.explored?.[mapId];
+  return kept ? kept.split(";") : [];
+}
+
+export function saveExploredCells(mapId: string, cells: Iterable<string>) {
+  const state = structuredClone(currentDungeonState());
+  const run = state.run;
+  const kept = [...cells].join(";");
+  if (run?.rooms && run.room !== undefined) {
+    run.explored = { ...run.explored, [`room${run.room}`]: kept };
+  } else {
+    state.explored = { ...state.explored, [mapId]: kept };
+  }
+  writeDungeonState(state);
 }

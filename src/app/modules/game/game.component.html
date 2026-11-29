@@ -343,6 +343,7 @@
 <core-message />
 <game-time-banner [playing]="playing()" />
 <game-dungeon-chip [playing]="playing()" />
+<game-dungeon-map [playing]="playing()" (opened)="openPlan()" />
 @if (timeFade()) {
   <div
     class="time-fade"

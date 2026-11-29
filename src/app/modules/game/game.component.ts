@@ -3,6 +3,7 @@ import { CutsceneHost } from "./cutscene-editor/cutscene-host";
 import { CutsceneOverlayComponent } from "./cutscene-overlay/cutscene-overlay.component";
 import { CutsceneService } from "./shared/services/cutscene.service";
 import { DungeonChipComponent } from "./dungeon-chip/dungeon-chip.component";
+import { DungeonMapComponent } from "./dungeon-map/dungeon-map.component";
 import { DungeonService } from "./shared/services/dungeon.service";
 import {
   afterNextRender,
@@ -107,6 +108,7 @@ import { ActionZone } from "./shared/model/action-zone";
     FarmToastComponent,
     TimeBannerComponent,
     DungeonChipComponent,
+    DungeonMapComponent,
     TeleportComponent,
     BattleHudComponent,
     WeatherPanelComponent,
