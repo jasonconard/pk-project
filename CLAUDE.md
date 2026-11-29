@@ -170,7 +170,10 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
   list, sheet, cards, then the menu). The game
   screen is in the same look (clock, Menu, `map-controls`, `core/stick` an octagon, dungeon chip and mini-map); the clock is
   read only in the game (`weather-panel` `gameMode`). The engine's tools live in the editor: `game/debug-panel/` (the
-  bar's Debug; `game/shared/_menu-sheet.scss`, `menu-keys.ts`). Never add an engine tool to the game's menu.
+  bar's Debug; `game/shared/_menu-sheet.scss`, `menu-keys.ts`). The small windows asked
+  by the game (gift, seed) share `game/shared/_pixel-picker.scss`; the toasts and the time banner carry the same look in
+  their inline styles (plain hex colours of `core/_pixel.scss`). `shared/_dialog.scss` is the engine's windows' look
+  only (event editor, variables test, test settings). Never add an engine tool to the game's menu.
 - Map plan (`docs/editeur/25-carte.md`): Menu → Carte, `game/map-plan/` the menu's page, `model/map-plan.ts` (`drawMapPlan`: a
   map drawn from above from its data alone — ground, reliefs, the objects' pictures standing on their footprint — and
   its passages). `Game.held` (`GameService.setHeld`, set by `game.component` while the menu or one of its windows is

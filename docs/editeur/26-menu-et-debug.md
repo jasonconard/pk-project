@@ -26,6 +26,15 @@ Un message du jeu (action d'événement « Message », voir [09](09-evenements.m
 
 Une boutique ouverte par un événement prend tout l'écran, dans le même style que le menu ([16](16-boutiques.md)).
 
+## Les petites fenêtres et les annonces
+
+Elles sont toutes en ardoise et or.
+
+- **Offrir un cadeau** et **Planter quoi ?** : une petite fenêtre en bas de l'écran sur téléphone, au milieu ailleurs, avec son titre sur une étiquette dorée. Échap ou la croix ferme sans rien faire.
+- **Le lien monte** : une carte avec le portrait, le niveau (le nouveau clignote), la barre des points et ce que le niveau apporte.
+- **La récolte** : une plaque en haut, avec l'image de ce qui va dans le sac.
+- **« Le soir tombe »** : un bandeau en travers de l'écran, entre deux lignes dorées, qui s'ouvre et se referme depuis sa ligne du milieu.
+
 ## Le menu du jeu
 
 Le menu prend **tout l'écran**, comme dans un RPG.
@@ -88,4 +97,4 @@ Un outil qui essaie le jeu (combat simulé, donjon, variables, test) quitte l'é
 
 ## À venir
 
-Hors du menu, il reste à passer en pixel art : le choix d'un cadeau et des graines, les toasts (lien, récolte) et le bandeau « Le soir tombe ».
+Ce qui n'est pas encore dans ce style : les bulles et le titre des cinématiques, et les écrans « Chargement » et « Pause ». Le bandeau d'un test en cours reste au look du moteur, puisque c'est un outil du moteur.
