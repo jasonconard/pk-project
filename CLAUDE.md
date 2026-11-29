@@ -34,7 +34,7 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
 - `modules/game/`: `game.component` (main view, game mode / edit mode, editor panels opened over the game via
   `editorPanel` + `@defer`). UI pieces: `editor-bar` (edit UI; `layout` signal, `editor-bar.wide.scss` for
   landscape/desktop, `editor-bar.selection.scss` the selected object's sheet), `game-menu`, `map-controls`, `map-manager` (the maps in sections by kind or made by hand, `SceneMap.section`; a map's settings; `map-manager.settings.scss`), `weather-panel`, `weather-catalog`,
-  `release-notes`, `game-saves` (saved games dialog), `agenda` (Menu → Agenda), `time-banner` (« Le soir tombe »), `links` (Menu → Liens), `link-toast` (« Le lien monte »), `gift-picker` (the Offrir action), `variables-test` (change the variables' values while playing),
+  `release-notes`, `game-saves` (the menu's Sauver page), `agenda` (Menu → Agenda), `time-banner` (« Le soir tombe »), `links` (Menu → Liens), `link-toast` (« Le lien monte »), `gift-picker` (the Offrir action), `variables-test` (change the variables' values while playing),
   `teleport`, `event-editor` (an object's event window: trigger, conditions, the tree of actions and branches;
   `event-conditions/` and `event-action/` (one action's fields) components, `event-editor-data.ts` (`EventEditorData`,
   provided by the window: variables and database read once; field helpers), `_fields.scss` the shared fields (global,
@@ -164,9 +164,9 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
   gold (`core/_pixel.scss`: `font`, `panel`; numbers never bold). `game/game-menu/` is an RPG menu over the whole screen
   (design/main-view.pen « Menu RPG »): seven rubrics as PixelLab pictures (`assets/game/ui/`), the open one's page sliding
   in (`animate.enter` / `animate.leave` `page-in` / `page-out`, every animation in `steps()` and off with reduced
-  motion). `PAGES` lists the rubrics that are pages (`menu-team/`, `bag/`, `links/`, `agenda/`, `map-plan/`, `game-settings/`; a page's host gets the class `page` and the
-  menu's height: lay its blocks out from the top, `align-content: start`); the others still open their old
-  window (`GameComponent.openEntry`, `closeWindow` comes back to the menu) until each is redrawn as a page. The clock is
+  motion). Each rubric is a page (`menu-team/`, `bag/`, `links/`, `agenda/`, `map-plan/`,
+  `game-saves/`, `game-settings/`; a page's host gets the class `page` and the menu's height: lay its blocks out from the
+  top, `align-content: start`); only a member's sheet is still the old window (`game/team/`, `GameComponent.openMember`). The clock is
   read only in the game (`weather-panel` `gameMode`). The engine's tools live in the editor: `game/debug-panel/` (the
   bar's Debug; `game/shared/_menu-sheet.scss`, `menu-keys.ts`). Never add an engine tool to the game's menu.
 - Map plan (`docs/editeur/25-carte.md`): Menu → Carte, `game/map-plan/` the menu's page, `model/map-plan.ts` (`drawMapPlan`: a
