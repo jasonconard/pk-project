@@ -38,7 +38,7 @@ L'argent, le sac et le stock acheté du jour sont gardés avec la partie (sauveg
 
 ## La boutique fournie
 
-La base de données du jeu a une boutique d'exemple, la **Boulangerie de Bernard** : des potions, des remèdes (3 par jour), des graines, un bouclier, un cristal de feu à partir du lien 3 (1 par jour) et une boîte à musique à partir du lien 6. Bernard rachète à moitié prix et baisse ses prix de 5 % par niveau de lien. Elle n'est reliée à aucun événement : il reste à l'ouvrir depuis un objet de la carte.
+La base de données du jeu a une boutique d'exemple, la **Boulangerie de Bernard** : des potions, des remèdes (3 par jour), des graines, un bouclier, un cristal de feu à partir du lien 3 (1 par jour) et une boîte à musique à partir du lien 6. Bernard rachète à moitié prix et baisse ses prix de 5 % par niveau de lien. On l'ouvre en parlant à Bernard sur la carte du monde ([le bac à sable](27-bac-a-sable.md)).
 
 ## Dans le code
 

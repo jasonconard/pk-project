@@ -95,6 +95,11 @@ Un outil qui essaie le jeu (combat simulé, donjon, variables, test) quitte l'é
 - `core/message/` : les dialogues et messages (le texte lettre par lettre, les choix).
 - `weather-panel` avec `gameMode` : l'horloge seule, sans outils ni raccourcis.
 
-## À venir
+## Les cinématiques, le chargement, la pause
 
-Ce qui n'est pas encore dans ce style : les bulles et le titre des cinématiques, et les écrans « Chargement » et « Pause ». Le bandeau d'un test en cours reste au look du moteur, puisque c'est un outil du moteur.
+- **Une cinématique** ([13](13-cinematiques.md)) : les bulles au-dessus des personnages sont de petits carrés blancs au bord sombre ; le titre est en lettres dorées ; **Passer** (à maintenir : il se remplit d'or) et l'avance rapide sont des plaques ardoise et or, et remontent au-dessus d'un message.
+- **Chargement** et **Pause** : en lettres dorées, avec trois points qui arrivent l'un après l'autre pendant le chargement.
+
+## Ce qui garde le look du moteur
+
+Le bandeau d'un test en cours, et tout ce qui s'ouvre depuis le mode Créer (éditeurs, base de données, Debug).

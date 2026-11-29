@@ -173,12 +173,15 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
   bar's Debug; `game/shared/_menu-sheet.scss`, `menu-keys.ts`). The small windows asked
   by the game (gift, seed) share `game/shared/_pixel-picker.scss`; the toasts and the time banner carry the same look in
   their inline styles (plain hex colours of `core/_pixel.scss`). `shared/_dialog.scss` is the engine's windows' look
-  only (event editor, variables test, test settings). Never add an engine tool to the game's menu.
+  only (event editor, variables test, test settings). The cutscene overlay, the loading
+  and pause screens are in the same look. Never add an engine tool to the game's menu.
 - Map plan (`docs/editeur/25-carte.md`): Menu → Carte, `game/map-plan/` the menu's page, `model/map-plan.ts` (`drawMapPlan`: a
   map drawn from above from its data alone — ground, reliefs, the objects' pictures standing on their footprint — and
   its passages). `Game.held` (`GameService.setHeld`, set by `game.component` while the menu or one of its windows is
   open): the player, enemies, events and clock wait, the scene is still drawn — add a new menu window to that effect.
-- `src/assets/`: `map/maps.ts` + `map/world/world.ts` (exported maps), `models/md-*.ts` + `models.ts`, `weather/*.webp`
+- `src/assets/`: `map/maps.ts` + `map/world/world.ts` (exported maps; the world map is a sandbox, `docs/editeur/27-bac-a-sable.md`:
+  one object event per feature to try — parcel, sounds, Bernard and his shop, training fights, campfire, weather, Jason,
+  lamp, farmland, the cave; keep it complete when a feature is added), `models/md-*.ts` + `models.ts`, `weather/*.webp`
   (catalog images), `release-notes.ts` (player-facing notes, French).
 
 **Big files — never read whole, grep the symbol then read a range:** `day-presets.ts` (~900 lines), `night-presets.ts` (~750), `WeatherAudio.ts`

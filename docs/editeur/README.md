@@ -30,6 +30,7 @@ L'éditeur permet de modifier la carte directement dans le jeu : poser des bâti
 24. [Le menu Équipe](24-menu-equipe.md) : Menu → Équipe, la fiche de chaque membre (stats, éléments, compétences) et son équipement, changé avec les objets du sac.
 25. [La carte](25-carte.md) : Menu → Carte, le plan du lieu dessiné tout seul, le joueur et les passages vers les autres cartes ; le jeu attend sous le menu et ses fenêtres.
 26. [Le menu du jeu, les Paramètres et le Debug](26-menu-et-debug.md) : ce que voit le joueur (sept entrées, Paramètres) et ce qui reste au moteur (Debug, ambiance).
+27. [Le bac à sable](27-bac-a-sable.md) : la carte du monde fournie, avec un poste pour essayer chaque fonction du jeu (colis, sons, Bernard et sa boutique, combats, feu de camp, météo, Jason, lumière, potager, donjon).
 
 Le [plan des sols et reliefs](plan-sols-reliefs.md) retrace la construction étape par étape.
 
