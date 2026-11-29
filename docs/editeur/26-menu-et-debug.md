@@ -9,6 +9,9 @@ L'écran de jeu est en ardoise et or, comme l'interface de combat.
 - **L'horloge**, en haut à gauche : la date, le moment, l'heure, la température. Elle se lit, elle ne se touche pas : en jeu, on ne change ni la météo ni l'heure. La météo vient de la carte, du donjon, du calendrier et des événements.
 - **Menu** (ou Échap) : le menu du jeu.
 - **Créer** (ou B) : la porte du moteur, l'éditeur de cartes. Le bouton est petit et hors du thème du jeu.
+- **Sur écran tactile** : le **stick** sous le pouce est une plaque à huit pans (un rond dessiné en pixels) avec un pouce doré ; **Courir** (la botte, à maintenir) et le bouton d'**action** (« Parler · Bernard », « Frapper · Araignée de quartz ») sont en bas à droite. Un bouton appuyé s'enfonce et s'éclaire.
+- **Au clavier** : l'action possible s'affiche au-dessus du joueur, avec la touche **E** sur un carré doré.
+- **Dans un donjon** : le bandeau du donjon sous l'horloge et la mini-carte en haut à droite ont le même cadre.
 
 ## Le menu du jeu
 
@@ -71,4 +74,4 @@ Un outil qui essaie le jeu (combat simulé, donjon, variables, test) quitte l'é
 
 ## À venir
 
-Hors du menu, il reste à passer en pixel art : la boutique, les dialogues et les messages, les bandeaux et les toasts, le choix d'un cadeau et des graines, le bandeau et la mini-carte du donjon, et sur l'écran de jeu les boutons Courir, Action et le stick.
+Hors du menu, il reste à passer en pixel art : la boutique, les dialogues et les messages, les bandeaux et les toasts, le choix d'un cadeau et des graines, et le bandeau « Le soir tombe ».

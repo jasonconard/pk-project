@@ -167,7 +167,8 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
   motion). Each rubric is a page (`menu-team/`, `bag/`, `links/`, `agenda/`, `map-plan/`,
   `game-saves/`, `game-settings/`; a page's host gets the class `page` and the menu's height: lay its blocks out from the
   top, `align-content: start`); a member's sheet is `menu-member/`, shown in the Équipe page (Escape steps back: slot
-  list, sheet, cards, then the menu). The clock is
+  list, sheet, cards, then the menu). The game
+  screen is in the same look (clock, Menu, `map-controls`, `core/stick` an octagon, dungeon chip and mini-map); the clock is
   read only in the game (`weather-panel` `gameMode`). The engine's tools live in the editor: `game/debug-panel/` (the
   bar's Debug; `game/shared/_menu-sheet.scss`, `menu-keys.ts`). Never add an engine tool to the game's menu.
 - Map plan (`docs/editeur/25-carte.md`): Menu → Carte, `game/map-plan/` the menu's page, `model/map-plan.ts` (`drawMapPlan`: a
