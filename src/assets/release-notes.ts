@@ -14,6 +14,17 @@ export interface ReleaseNote {
  */
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '0.0.55',
+    date: '2026-11-29',
+    notes: [
+      'Le jeu a un nouveau look, en ardoise et or comme les combats : l\'écran de jeu, les dialogues, la boutique, les cinématiques.',
+      'Le menu prend tout l\'écran, comme dans un jeu de rôle : Équipe, Sac, Liens, Agenda, Carte, Sauver et Paramètres, avec des transitions animées.',
+      'Les dialogues s\'écrivent lettre par lettre. Un premier appui affiche tout le texte, le second passe à la suite.',
+      'En jouant, on ne change plus la météo ni l\'heure. Les outils de test sont rangés dans le mode Créer, sous le bouton Debug.',
+      'La carte du monde est un bac à sable : on y essaie les combats, la boutique de Bernard, le potager, la météo et le reste.',
+    ],
+  },
+  {
     version: '0.0.54',
     date: '2026-11-29',
     notes: [
