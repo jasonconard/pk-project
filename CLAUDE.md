@@ -151,9 +151,9 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
   a clock from its strike (`strike`, `playFlow`, `land(action, percent, states)` in `battle-engine.ts`); several
   hits share the sheet's power. Edited in `database-editor/flow-editor/` (timeline, block settings, undo), opened by
   `DatabaseStore.flowEdit`; its preview is a flat 2D scene drawn at a moment (`shared/flow-scene.ts`, pure).
-- Bag (`docs/editeur/23-sac.md`): Menu → Sac, `game/bag/` the window, `model/bag.ts` (items carried by kind, `previewUse` /
+- Bag (`docs/editeur/23-sac.md`): Menu → Sac, `game/bag/` the menu's page (the item touched shown under the list), `model/bag.ts` (items carried by kind, `previewUse` /
   `useItem` outside a fight: heal, cure, `MemberProgress.statUps` raised for good, element experience; `dropItem`);
-  `game/shared/_item-sheet.scss` the look shared with the shop and the team menu (`--accent`).
+  `game/shared/_item-sheet.scss` the look of the shop and the team window (`--accent`), until they are redrawn.
 - Team menu (`docs/editeur/24-menu-equipe.md`): Menu → Équipe, `game/team/` the window, `model/team.ts` (`memberCard`,
   `memberSheet`, `equipChoices`); the equipment worn in the game is `MemberProgress.equipment` (`party.ts`: `asWorn`
   gives the character wearing it — use it before `characterStats` / `wornItems` for a team member; `equip` swaps
@@ -162,7 +162,7 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
   gold (`core/_pixel.scss`: `font`, `panel`; numbers never bold). `game/game-menu/` is an RPG menu over the whole screen
   (design/main-view.pen « Menu RPG »): seven rubrics as PixelLab pictures (`assets/game/ui/`), the open one's page sliding
   in (`animate.enter` / `animate.leave` `page-in` / `page-out`, every animation in `steps()` and off with reduced
-  motion). `PAGES` lists the rubrics that are pages (`menu-team/`, `game-settings/`); the others still open their old
+  motion). `PAGES` lists the rubrics that are pages (`menu-team/`, `bag/`, `game-settings/`); the others still open their old
   window (`GameComponent.openEntry`, `closeWindow` comes back to the menu) until each is redrawn as a page. The clock is
   read only in the game (`weather-panel` `gameMode`). The engine's tools live in the editor: `game/debug-panel/` (the
   bar's Debug; `game/shared/_menu-sheet.scss`, `menu-keys.ts`). Never add an engine tool to the game's menu.

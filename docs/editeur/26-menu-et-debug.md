@@ -29,7 +29,7 @@ Le menu prend **tout l'écran**, comme dans un RPG.
 | **Sauver** | les parties sauvegardées |
 | **Paramètres** | les réglages du joueur, ci-dessous |
 
-Le menu s'ouvre sur Équipe. Pour l'instant, **Équipe** et **Paramètres** sont des pages du menu ; les cinq autres rubriques ouvrent encore leur fenêtre d'avant, et la fermer ramène au menu. Elles deviendront des pages une à une.
+Le menu s'ouvre sur Équipe. Pour l'instant, **Équipe**, **Sac** et **Paramètres** sont des pages du menu ; les quatre autres rubriques ouvrent encore leur fenêtre d'avant, et la fermer ramène au menu. Elles deviendront des pages une à une.
 
 Tant que le menu ou une de ses fenêtres est ouvert, le jeu attend.
 
@@ -61,7 +61,7 @@ En mode Créer, le bouton **Debug** de la barre (l'insecte ; sur téléphone, da
 
 ## Dans le code
 
-- `game/game-menu/` : le menu plein écran (les rubriques, le titre, l'argent, les transitions) ; `menu-team/` sa page Équipe. `game/game-settings/` : sa page Paramètres. `PAGES` dit quelles rubriques sont des pages ; les autres ouvrent leur fenêtre (`GameComponent.openEntry`, `closeWindow` ramène au menu).
+- `game/game-menu/` : le menu plein écran (les rubriques, le titre, l'argent, les transitions) ; `menu-team/` sa page Équipe. `game/game-settings/` : sa page Paramètres. `game/bag/` : sa page Sac. `PAGES` dit quelles rubriques sont des pages ; les autres ouvrent leur fenêtre (`GameComponent.openEntry`, `closeWindow` ramène au menu).
 - `core/_pixel.scss` : le thème ardoise et or (police, panneau), commun au combat et au jeu. Chiffres jamais en gras.
 - `assets/game/ui/` : les icônes des rubriques, dessinées avec PixelLab.
 - `game/debug-panel/` : le Debug, avec `game/shared/_menu-sheet.scss` ; `game/shared/menu-keys.ts` : le clavier pris par un menu ouvert.
@@ -69,4 +69,4 @@ En mode Créer, le bouton **Debug** de la barre (l'insecte ; sur téléphone, da
 
 ## À venir
 
-Les rubriques Sac, Liens, Agenda, Carte et Sauver deviendront des pages du menu, puis la boutique, les dialogues et les messages passeront en pixel art. Les boutons Courir, Action et le stick aussi.
+Les rubriques Liens, Agenda, Carte et Sauver deviendront des pages du menu, comme la fiche d'un membre, puis la boutique, les dialogues et les messages passeront en pixel art. Les boutons Courir, Action et le stick aussi.

@@ -1,26 +1,23 @@
 # Le sac
 
-Le sac montre les objets que l'équipe porte. On l'ouvre en jeu avec **Menu → Sac**. Maquette : `design/main-view.pen` (Sac). Couleur du sac : bleu clair.
+Le sac montre les objets que l'équipe porte. C'est la rubrique **Sac** du menu du jeu ([26](26-menu-et-debug.md)), en ardoise et or comme le reste du menu. Maquette : `design/main-view.pen` (Menu RPG · Sac).
 
-## La fenêtre
+## La page
 
-Une feuille en bas de l'écran sur téléphone, une fenêtre au centre sur ordinateur, comme la [boutique](16-boutiques.md).
-
-- En haut : le nombre d'objets portés et l'argent.
-- Quatre onglets, un par sorte d'objet : **Objets** (les consommables), **Équip.** (l'équipement), **Clés** (les objets clés) et **Cadeaux**.
-- Chaque ligne montre l'image de l'objet, son nom, sa description et combien on en a.
-- Toucher une ligne l'ouvre : les boutons **Utiliser** et **Jeter** apparaissent, selon l'objet.
-- La fenêtre se ferme avec ✕, en touchant à côté, ou avec Échap.
+- Quatre onglets, un par sorte d'objet : **Objets** (les consommables), **Équipement**, **Clés** (les objets clés) et **Cadeaux**.
+- La liste : l'image de chaque objet, son nom et combien on en a.
+- Toucher un objet le montre **sous la liste** (à côté, en paysage et sur ordinateur) : son image, son nom, sa description, puis ce qu'on peut en faire.
+- L'argent est en haut du menu, à côté de la date.
 
 ## Utiliser un objet
 
-Le bouton **Utiliser** est là pour un consommable réglé sur « Hors combat » ou « Les deux » dans sa fiche, qui vise l'équipe et qui soigne ou fait progresser.
+Un consommable réglé sur « Hors combat » ou « Les deux » dans sa fiche, qui vise l'équipe et qui soigne ou fait progresser, montre l'équipe dès qu'on le touche.
 
-- La fenêtre montre alors l'équipe. Chaque membre a ses barres de PV et de PM.
-- La partie claire d'une barre et « 60 → 115 » montrent ce que l'objet rendrait à ce membre.
+- Chaque membre a ses barres de PV et de PM.
+- La partie claire d'une barre, qui clignote doucement, et « 60 → 115 » montrent ce que l'objet rendrait à ce membre.
 - Un membre qui n'en a pas besoin est grisé, avec la raison : « PV au maximum », « Rien à guérir »…
-- On touche un membre, puis **Utiliser sur …**. Un objet réglé sur « Toute l'équipe » sert à tous ceux qui en ont besoin d'un coup.
-- La flèche en haut à gauche ramène à la liste. Quand il n'en reste plus, la liste revient toute seule.
+- Le premier membre qui en a besoin est choisi d'office. On en touche un autre si on veut, puis **Utiliser sur …**. Un objet réglé sur « Toute l'équipe » sert à tous ceux qui en ont besoin d'un coup.
+- Ce qui s'est passé s'écrit sous la page (« Hugo : +55 PV »). Quand il n'en reste plus, l'objet quitte la liste.
 
 Ce que font les effets hors combat :
 
@@ -37,11 +34,11 @@ Un objet sans bouton Utiliser dit pourquoi : il ne s'utilise qu'en combat, il s'
 
 ## Jeter un objet
 
-**Jeter** ouvre un compteur (− et +) et le bouton rouge **Jeter N**. **Annuler** referme sans rien jeter. Un objet jeté est perdu. Les objets clés ne se jettent jamais.
+**Jeter** ouvre un compteur (− et +) et le bouton rouge **Jeter N** ; le cadre de l'objet devient rouge. **Annuler** referme sans rien jeter. Un objet jeté est perdu. Les objets clés ne se jettent jamais.
 
 ## Dans le code
 
-- `game/bag/` : la fenêtre.
+- `game/bag/` : la page du menu.
 - `game/shared/model/bag.ts` : les objets portés par sorte, ce qu'un objet ferait à un membre (`previewUse`), l'utiliser (`useItem`), jeter (`dropItem`).
-- `game/shared/_item-sheet.scss` : l'apparence commune au sac et à la boutique (`--accent` donne la couleur).
+- `game/shared/_item-sheet.scss` : l'apparence de la boutique et du menu Équipe (le sac a son propre style, en pixel art).
 - Les stats montées pour toujours sont dans `MemberProgress.statUps` (`party.ts`), ajoutées par `characterStats`.
