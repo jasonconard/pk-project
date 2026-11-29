@@ -24,12 +24,12 @@ Le menu prend **tout l'écran**, comme dans un RPG.
 | **Équipe** | une carte par membre : portrait, niveau, PV, PM, son état, ce qu'il porte ; les places libres. Toucher un membre ouvre sa fiche ([24](24-menu-equipe.md)) |
 | **Sac** | les objets portés ([23](23-sac.md)) |
 | **Liens** | une carte par lien noué, le plus fort d'abord : portrait, nom, niveau, points vers le niveau suivant, ce que le lien apporte |
-| **Agenda** | le calendrier et les jours à venir |
+| **Agenda** | le mois (aujourd'hui en doré, un petit carré de couleur sous chaque jour spécial ; les flèches changent de mois), les moments de la journée avec celui en cours, et les prochains jours spéciaux |
 | **Carte** | le plan du lieu ([25](25-carte.md)) |
 | **Sauver** | les parties sauvegardées |
 | **Paramètres** | les réglages du joueur, ci-dessous |
 
-Le menu s'ouvre sur Équipe. Pour l'instant, **Équipe**, **Sac**, **Liens** et **Paramètres** sont des pages du menu ; les trois autres rubriques ouvrent encore leur fenêtre d'avant, et la fermer ramène au menu. Elles deviendront des pages une à une.
+Le menu s'ouvre sur Équipe. Pour l'instant, **Équipe**, **Sac**, **Liens**, **Agenda** et **Paramètres** sont des pages du menu ; les deux autres rubriques (Carte, Sauver) ouvrent encore leur fenêtre d'avant, et la fermer ramène au menu. Elles deviendront des pages une à une.
 
 Tant que le menu ou une de ses fenêtres est ouvert, le jeu attend.
 
@@ -61,7 +61,7 @@ En mode Créer, le bouton **Debug** de la barre (l'insecte ; sur téléphone, da
 
 ## Dans le code
 
-- `game/game-menu/` : le menu plein écran (les rubriques, le titre, l'argent, les transitions) ; `menu-team/` sa page Équipe. `game/game-settings/` : sa page Paramètres. `game/bag/` : sa page Sac. `game/links/` : sa page Liens. `PAGES` dit quelles rubriques sont des pages ; les autres ouvrent leur fenêtre (`GameComponent.openEntry`, `closeWindow` ramène au menu).
+- `game/game-menu/` : le menu plein écran (les rubriques, le titre, l'argent, les transitions) ; `menu-team/` sa page Équipe. `game/game-settings/` : sa page Paramètres. `game/bag/` : sa page Sac. `game/links/` : sa page Liens. `game/agenda/` : sa page Agenda. `PAGES` dit quelles rubriques sont des pages ; les autres ouvrent leur fenêtre (`GameComponent.openEntry`, `closeWindow` ramène au menu).
 - `core/_pixel.scss` : le thème ardoise et or (police, panneau), commun au combat et au jeu. Chiffres jamais en gras.
 - `assets/game/ui/` : les icônes des rubriques, dessinées avec PixelLab.
 - `game/debug-panel/` : le Debug, avec `game/shared/_menu-sheet.scss` ; `game/shared/menu-keys.ts` : le clavier pris par un menu ouvert.
@@ -69,4 +69,4 @@ En mode Créer, le bouton **Debug** de la barre (l'insecte ; sur téléphone, da
 
 ## À venir
 
-Les rubriques Agenda, Carte et Sauver deviendront des pages du menu, comme la fiche d'un membre, puis la boutique, les dialogues et les messages passeront en pixel art. Les boutons Courir, Action et le stick aussi.
+Les rubriques Carte et Sauver deviendront des pages du menu, comme la fiche d'un membre, puis la boutique, les dialogues et les messages passeront en pixel art. Les boutons Courir, Action et le stick aussi.
