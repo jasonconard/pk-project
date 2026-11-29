@@ -40,5 +40,4 @@ Un objet sans bouton Utiliser dit pourquoi : il ne s'utilise qu'en combat, il s'
 
 - `game/bag/` : la page du menu.
 - `game/shared/model/bag.ts` : les objets portés par sorte, ce qu'un objet ferait à un membre (`previewUse`), l'utiliser (`useItem`), jeter (`dropItem`).
-- `game/shared/_item-sheet.scss` : l'apparence de la boutique et du menu Équipe (le sac a son propre style, en pixel art).
 - Les stats montées pour toujours sont dans `MemberProgress.statUps` (`party.ts`), ajoutées par `characterStats`.

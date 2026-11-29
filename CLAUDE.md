@@ -155,7 +155,7 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
   `DatabaseStore.flowEdit`; its preview is a flat 2D scene drawn at a moment (`shared/flow-scene.ts`, pure).
 - Bag (`docs/editeur/23-sac.md`): Menu → Sac, `game/bag/` the menu's page (the item touched shown under the list), `model/bag.ts` (items carried by kind, `previewUse` /
   `useItem` outside a fight: heal, cure, `MemberProgress.statUps` raised for good, element experience; `dropItem`);
-  `game/shared/_item-sheet.scss` is now the shop's look only (`--accent`), until it is redrawn.
+  The shop is redrawn too (`game/shop/`, the whole screen); the database comes with one, `sh-bakery`.
 - Team menu (`docs/editeur/24-menu-equipe.md`): Menu → Équipe, `game/game-menu/menu-team/` and `menu-member/`, `model/team.ts` (`memberCard`,
   `memberSheet`, `equipChoices`); the equipment worn in the game is `MemberProgress.equipment` (`party.ts`: `asWorn`
   gives the character wearing it — use it before `characterStats` / `wornItems` for a team member; `equip` swaps

@@ -28,13 +28,17 @@ Dans la fenêtre d'un événement : **Action** → **Ouvrir la boutique**, puis 
 
 ## En jeu
 
-Une feuille en bas de l'écran (une fenêtre au centre sur ordinateur) : le vendeur, le nom de la boutique, l'argent, et deux onglets.
+La boutique prend tout l'écran, en ardoise et or comme le menu du jeu : en haut le vendeur, le nom de la boutique, l'argent et **Quitter** ; dessous, deux onglets.
 
 - **Acheter** : les objets en vente maintenant, avec leur prix (l'ancien barré quand le lien fait une réduction). « Plus que 2 aujourd'hui » quand le stock baisse, « Épuisé, revient demain matin » en gris. Toucher un objet montre − / + et le bouton **Acheter · prix**. Le bouton dit pourquoi on ne peut pas : pas assez d'argent, sac plein.
 - **Vendre** : les objets du sac que la boutique rachète, au prix de rachat. Les objets clés et ceux sans prix ne se vendent pas. Ce qu'on vend ne revient pas dans la boutique.
-- On ferme avec ✕, en touchant à côté, Échap ou le bouton retour.
+- On ferme avec **Quitter**, Échap ou le bouton retour.
 
 L'argent, le sac et le stock acheté du jour sont gardés avec la partie (sauvegardes, mode test).
+
+## La boutique fournie
+
+La base de données du jeu a une boutique d'exemple, la **Boulangerie de Bernard** : des potions, des remèdes (3 par jour), des graines, un bouclier, un cristal de feu à partir du lien 3 (1 par jour) et une boîte à musique à partir du lien 6. Bernard rachète à moitié prix et baisse ses prix de 5 % par niveau de lien. Elle n'est reliée à aucun événement : il reste à l'ouvrir depuis un objet de la carte.
 
 ## Dans le code
 
@@ -42,4 +46,4 @@ L'argent, le sac et le stock acheté du jour sont gardés avec la partie (sauveg
 - `database-editor/sheets/shop-sheet/` : la fiche et la fenêtre d'un objet (les conditions : `game-event-conditions`).
 - `database-editor/shared/party.ts` : `trade` (acheter, vendre), `boughtToday` ; `PartyState.shops` le stock acheté du jour.
 - `game/shared/model/shop.ts` : les objets en vente maintenant (`shopLines`), les prix et la réduction (`shopDiscount`, `discounted`), le rachat (`sellLines`, `sellPrice`).
-- `game/shop/` : la fenêtre du jeu ; l'instruction `SHOP` (`SequenceService.shop$`), l'action `shop` de `ObjectEvent`.
+- `game/shop/` : l'écran du jeu ; l'instruction `SHOP` (`SequenceService.shop$`), l'action `shop` de `ObjectEvent`.

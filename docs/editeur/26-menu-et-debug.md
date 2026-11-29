@@ -22,6 +22,10 @@ Un message du jeu (action d'événement « Message », voir [09](09-evenements.m
 - **Les choix** arrivent à droite, au-dessus de la boîte, une fois la question écrite. Le choix visé est doré, avec une flèche ; les flèches haut et bas changent de choix, la touche d'action valide, ou on le touche.
 - Avec le réglage « réduire les animations » de l'appareil, le texte s'affiche d'un coup.
 
+## La boutique
+
+Une boutique ouverte par un événement prend tout l'écran, dans le même style que le menu ([16](16-boutiques.md)).
+
 ## Le menu du jeu
 
 Le menu prend **tout l'écran**, comme dans un RPG.
@@ -84,4 +88,4 @@ Un outil qui essaie le jeu (combat simulé, donjon, variables, test) quitte l'é
 
 ## À venir
 
-Hors du menu, il reste à passer en pixel art : la boutique, le choix d'un cadeau et des graines, les toasts (lien, récolte) et le bandeau « Le soir tombe ».
+Hors du menu, il reste à passer en pixel art : le choix d'un cadeau et des graines, les toasts (lien, récolte) et le bandeau « Le soir tombe ».
