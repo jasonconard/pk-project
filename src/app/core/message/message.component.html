@@ -7,30 +7,24 @@
     @if (message(); as message) {
       <div
         class="message-box"
-        animate.enter="anim-fade-in"
+        [class.named]="!!message.name"
+        animate.enter="message-enter"
         animate.leave="anim-fade-out"
       >
-        @if (message.pic) {
-          <div class="box-portrait">
-            <img [src]="message.pic" alt="" />
-          </div>
+        @if (message.name) {
+          <div class="message-name">{{ message.name }}</div>
         }
-        <div class="box-pokeball">
-          <img src="assets/svg/poke-ball.svg" alt="" />
-        </div>
-        <div class="box-text" aria-live="polite">
+        @if (message.pic) {
+          <img class="box-portrait" [src]="message.pic" alt="" />
+        }
+        <!-- (the whole text is read at once by a screen reader; the letters come one by one for the eyes) -->
+        <p class="box-text" aria-live="polite" [attr.aria-label]="message.text">
           {{ text() }}
-        </div>
+        </p>
+        @if (done() && choices().length === 0) {
+          <span class="box-next" aria-hidden="true"></span>
+        }
       </div>
-      @if (message.name) {
-        <div
-          class="message-name"
-          animate.enter="anim-fade-in"
-          animate.leave="anim-fade-out"
-        >
-          {{ message.name }}
-        </div>
-      }
     }
     <div class="message-choices" role="listbox">
       @for (choice of choices(); track choice.key; let i = $index) {
@@ -39,7 +33,7 @@
           role="option"
           animate.enter="message-choice-enter"
           animate.leave="message-choice-leave"
-          [style.--enter-delay.ms]="(i + 2) * 100"
+          [style.--enter-delay.ms]="i * 60"
           [class.selected]="i === choiceId()"
           [attr.aria-selected]="i === choiceId()"
           (pointerdown)="selectChoice($event, i)"
