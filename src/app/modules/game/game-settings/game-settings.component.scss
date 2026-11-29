@@ -1,37 +1,235 @@
-/* The game's settings: the sheet shared with the menu and the debug panel. */
-@use '../shared/menu-sheet';
+@use '../../../core/pixel';
+
+/* The menu's Paramètres page: one panel, a row per setting. */
+
+:host {
+  --inset: #141a2c;
+  --line: #2f3a5c;
+  --soft: #b9c0d8;
+
+  display: block;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+.settings {
+  @include pixel.panel;
+
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  animation: settings-in 200ms steps(4) both;
+}
+
+@keyframes settings-in {
+  from {
+    translate: 0 10px;
+    opacity: 0;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: transparent;
+  text-align: left;
+
+  &:hover {
+    background: #2a355466;
+  }
+
+  .row-icon {
+    flex: none;
+    font-size: 18px;
+    color: pixel.$gold;
+  }
+
+  .row-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    b {
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    small {
+      font-size: 12px;
+      color: var(--soft);
+    }
+  }
+
+  .chevron {
+    flex: none;
+    color: pixel.$text-gold;
+  }
+}
+
+/* A switch: a square knob in a slot */
+.toggle {
+  flex: none;
+  position: relative;
+  width: 36px;
+  height: 18px;
+  background: var(--line);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    background: var(--soft);
+    transition: left 120ms steps(3);
+  }
+
+  &.on {
+    background: pixel.$gold;
+
+    &::after {
+      left: 20px;
+      background: pixel.$ink;
+    }
+  }
+}
 
 /* A volume: its name, the slider, the value */
 .volume {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px 14px 10px 46px;
-  border-top: 1px solid var(--line);
-  font-size: 13px;
+  gap: 10px;
+  padding: 8px 10px 8px 38px;
+  font-size: 14px;
+  color: var(--soft);
 
   span {
-    width: 78px;
+    width: 84px;
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    opacity: 0.8;
   }
 
   input {
     flex: 1;
     min-width: 0;
-    accent-color: var(--play);
+    height: 8px;
+    margin: 0;
+    appearance: none;
+    background: pixel.$ink;
+    cursor: pointer;
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: 10px;
+      height: 18px;
+      border: none;
+      border-radius: 0;
+      background: pixel.$text-gold;
+    }
+
+    &::-moz-range-thumb {
+      width: 10px;
+      height: 18px;
+      border: none;
+      border-radius: 0;
+      background: pixel.$text-gold;
+    }
   }
 
   output {
-    width: 42px;
+    width: 44px;
     text-align: right;
-    font-variant-numeric: tabular-nums;
-    opacity: 0.7;
+    color: pixel.$text;
+  }
+}
+
+.quality {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 10px 10px 38px;
+  font-size: 13px;
+
+  [role='radiogroup'] {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
   }
 
-  & + .row {
-    border-top: 1px solid var(--line);
+  [role='radio'] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 4px 8px;
+    background: var(--inset);
+    color: var(--soft);
+    text-align: center;
+
+    b {
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    small {
+      font-size: 10px;
+      opacity: 0.75;
+    }
+
+    &[aria-checked='true'] {
+      background: pixel.$gold;
+      color: pixel.$ink;
+
+      b {
+        font-weight: 700;
+      }
+    }
+  }
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--soft);
+  cursor: pointer;
+
+  input {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin: 1px 0 0;
+    appearance: none;
+    border: 2px solid var(--line);
+    background: var(--inset);
+
+    &:checked {
+      border-color: pixel.$gold;
+      background: pixel.$gold;
+      box-shadow: inset 0 0 0 2px pixel.$ink;
+    }
+  }
+}
+
+@media (max-width: 420px) {
+  .quality [role='radio'] small {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings {
+    animation-duration: 1ms;
   }
 }

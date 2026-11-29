@@ -1,35 +1,64 @@
-<div class="backdrop" (click)="closed.emit()"></div>
 <section
-  class="sheet"
+  class="screen"
   role="dialog"
   aria-modal="true"
   aria-labelledby="game-menu-title"
 >
-  <span class="grip" aria-hidden="true"></span>
-  <header>
-    <h2 id="game-menu-title">Menu</h2>
+  <header class="top">
+    <nav class="rubrics" aria-label="Rubriques">
+      @for (r of rubrics; track r.action) {
+        <button
+          type="button"
+          class="rubric"
+          [class.on]="r.action === rubric()"
+          [attr.aria-current]="r.action === rubric() ? 'page' : null"
+          [attr.aria-label]="r.label"
+          [title]="r.label"
+          (click)="pick(r.action)"
+        >
+          <img [src]="'assets/game/ui/' + r.icon + '.png'" alt="" />
+        </button>
+      }
+    </nav>
+    <!-- (keyed on the rubric: the label pops again at each change) -->
+    @for (r of [current()]; track r.action) {
+      <h2 id="game-menu-title" class="title">{{ r.label }}</h2>
+    }
+    <p class="info">
+      <span class="money"><i aria-hidden="true"></i>{{ money }}</span>
+      <span class="date">{{ dateText() }} · {{ momentText() }}</span>
+    </p>
     <button
       type="button"
-      class="close"
-      aria-label="Fermer"
-      title="Fermer (Échap)"
+      class="back"
+      title="Retour au jeu (Échap)"
       (click)="closed.emit()"
     >
-      <svg lucideX></svg>
+      Retour <kbd>Échap</kbd>
     </button>
   </header>
 
-  <div class="entries">
-    @for (entry of entries; track entry.action) {
-      <button
-        type="button"
-        class="entry"
-        [title]="entry.hint"
-        (click)="opened.emit(entry.action)"
-      >
-        <svg [lucideIcon]="entry.icon"></svg>
-        <span>{{ entry.label }}</span>
-      </button>
+  <main class="body" [class.from-left]="back()">
+    @switch (rubric()) {
+      @case ("settings") {
+        <game-settings
+          class="page"
+          animate.enter="page-in"
+          animate.leave="page-out"
+          [version]="version()"
+          (releaseNotes)="releaseNotes.emit()"
+        />
+      }
+      @default {
+        <game-menu-team
+          class="page"
+          animate.enter="page-in"
+          animate.leave="page-out"
+          (member)="member.emit($event)"
+        />
+      }
     }
-  </div>
+  </main>
+
+  <footer class="foot">{{ current().hint }}</footer>
 </section>

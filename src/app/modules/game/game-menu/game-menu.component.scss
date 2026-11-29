@@ -1,9 +1,326 @@
-/* The game's menu: the sheet shared with the settings and the debug panel. */
-@use '../shared/menu-sheet';
+@use '../../../core/pixel';
 
-/* (the menu holds only its entries: a short panel, not the whole height) */
-@media not ((max-width: 600px) and (orientation: portrait)) {
-  .sheet {
-    bottom: auto;
+/* The game's menu, the whole screen (design/main-view.pen, Menu RPG): slate and gold like the fight's interface. */
+
+:host {
+  --bg: #12172a;
+  --inset: #141a2c;
+  --line: #2f3a5c;
+  --soft: #b9c0d8;
+
+  @include pixel.font;
+
+  position: absolute;
+  inset: 0;
+  z-index: 1100;
+  color: pixel.$text;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  background: var(--bg);
+  animation: screen-in 240ms steps(5) both;
+}
+
+/* It opens like a shutter coming down, in a few steps */
+@keyframes screen-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0.6;
+  }
+
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+}
+
+/* --- The top: the rubrics, then the open one's name, the money and the date --- */
+
+.top {
+  display: grid;
+  grid-template: 'rubrics rubrics' auto 'title info' auto / 1fr auto;
+  align-items: center;
+  gap: 0 10px;
+}
+
+.rubrics {
+  grid-area: rubrics;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px;
+  background: pixel.$ink;
+}
+
+.rubric {
+  width: 48px;
+  height: 48px;
+  flex: 0 1 48px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 2px solid var(--line);
+  background: var(--inset);
+  transition: translate 120ms steps(2);
+
+  img {
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+    opacity: 0.75;
+  }
+
+  &:hover img {
+    opacity: 1;
+  }
+
+  &.on {
+    border: 3px solid pixel.$gold;
+    background: pixel.$slate;
+    translate: 0 2px;
+    animation: rubric-on 200ms steps(3);
+
+    img {
+      opacity: 1;
+    }
+  }
+}
+
+@keyframes rubric-on {
+  from {
+    translate: 0 -4px;
+  }
+}
+
+.title {
+  grid-area: title;
+  justify-self: start;
+  margin: 12px;
+  padding: 4px 12px 6px;
+  background: pixel.$gold;
+  box-shadow: inset 0 0 0 2px pixel.$text-gold, 0 3px 0 #0e122099;
+  color: pixel.$ink;
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+  animation: title-in 200ms steps(4) both;
+}
+
+@keyframes title-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.info {
+  grid-area: info;
+  margin: 0 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+/* (numbers are never bold: the pixel font's bold 2 and 3 read as 8) */
+.money {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  color: pixel.$text-gold;
+
+  i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: pixel.$gold;
+    box-shadow: inset -2px -2px 0 pixel.$gold-dark;
+  }
+}
+
+/* Retour: at the bottom right on a phone held upright, in the top bar otherwise */
+.back {
+  position: absolute;
+  right: calc(12px + var(--safe-right));
+  bottom: calc(10px + var(--safe-bottom));
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 8px;
+  border: 2px solid pixel.$gold;
+  background: pixel.$slate;
+  font-size: 15px;
+  font-weight: 700;
+
+  kbd {
+    font: inherit;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--soft);
+  }
+
+  &:hover {
+    background: #2a3554;
+  }
+}
+
+/* --- The page of the rubric: the one leaving and the one coming share the same cell --- */
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  overflow: hidden;
+}
+
+.page {
+  grid-area: 1 / 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 12px 12px;
+}
+
+.page-in {
+  animation: page-in 220ms steps(5) both;
+}
+
+.page-out {
+  animation: page-out 160ms steps(4) forwards;
+  pointer-events: none;
+}
+
+@keyframes page-in {
+  from {
+    translate: 36px 0;
+    opacity: 0;
+  }
+}
+
+@keyframes page-out {
+  to {
+    translate: -36px 0;
+    opacity: 0;
+  }
+}
+
+/* (a rubric before the one left: the pages go the other way) */
+.from-left {
+  .page-in {
+    animation-name: page-in-left;
+  }
+
+  .page-out {
+    animation-name: page-out-right;
+  }
+}
+
+@keyframes page-in-left {
+  from {
+    translate: -36px 0;
+    opacity: 0;
+  }
+}
+
+@keyframes page-out-right {
+  to {
+    translate: 36px 0;
+    opacity: 0;
+  }
+}
+
+.foot {
+  min-height: 52px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 0 120px 0 12px;
+  background: pixel.$ink;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+/* --- Landscape and computers: one bar at the top (rubrics, name, money, Retour), no footer --- */
+@media (min-width: 700px), (orientation: landscape) {
+  .top {
+    grid-template: 'rubrics title info back' auto / auto auto 1fr auto;
+    gap: 0;
+    background: pixel.$ink;
+  }
+
+  .rubrics {
+    padding: 6px;
+  }
+
+  .rubric {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+
+    img {
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  .title {
+    margin: 0 6px;
+    font-size: 18px;
+  }
+
+  .info {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .back {
+    position: static;
+    grid-area: back;
+    margin-right: 8px;
+  }
+
+  .page {
+    padding: 12px;
+  }
+
+  .foot {
+    display: none;
+  }
+}
+
+/* A big screen: the page keeps a readable width */
+@media (min-width: 1000px) {
+  .page {
+    padding-inline: max(12px, calc((100% - 960px) / 2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen, .title, .rubric.on, .page-in, .page-out {
+    animation-duration: 1ms;
   }
 }

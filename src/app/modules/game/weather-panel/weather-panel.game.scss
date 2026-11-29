@@ -1,21 +1,23 @@
+@use '../../../core/pixel';
+
 /* The clock (game mode, top left, read only) and the ambiance tools of the editor, folded: unfolded in a column top
    left (under the editor's bar), each popover to the right of its button. Last style file: it wins over the toolbar's
    former places (top right). */
 
+/* In the game's slate and gold (design/main-view.pen, Menu RPG · Écran de jeu) */
 .clock {
+  @include pixel.panel;
+
   // (read only: in the game the ambiance belongs to the engine, touches go through to the map)
   pointer-events: none;
   position: absolute;
   left: calc(10px + var(--safe-left));
   top: calc(10px + var(--safe-top));
-  max-width: calc(100vw - 140px - var(--safe-left) - var(--safe-right)); // the Créer / Menu buttons on the right
+  max-width: calc(100vw - 150px - var(--safe-left) - var(--safe-right)); // the Créer / Menu buttons on the right
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 14px 6px 6px;
-  border-radius: 26px;
-  background: var(--panel-bg);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  gap: 8px;
+  padding: 4px 12px 5px 5px;
   text-align: left;
 }
 
@@ -26,12 +28,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.08);
-  // Its edge stays visible over a dark picture (night, darkness…)
-  outline: 1px solid rgba(255, 255, 255, 0.3);
-  outline-offset: -1px;
+  border: 2px solid pixel.$gold-dark;
+  background: pixel.$ink;
   font-size: 20px;
 
   img {
@@ -57,9 +56,10 @@
   }
 }
 
+/* (numbers are never bold: the pixel font's bold 2 and 3 read as 8) */
 .clock-main {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
 
   svg {
     vertical-align: -2px;
@@ -68,10 +68,10 @@
 
 .clock-sub {
   font-size: 12px;
-  opacity: 0.75;
+  color: #b9c0d8;
 
   .temperature {
-    font-weight: 600;
+    font-weight: 400;
     transition: color 600ms ease-in-out;
   }
 }

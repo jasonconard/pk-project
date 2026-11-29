@@ -12,9 +12,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
+  input,
   output,
   signal,
+  untracked,
 } from "@angular/core";
 import { EscapeService } from "../../../core/shared/service/escape.service";
 import { EquipSlot } from "../../database-editor/shared/database";
@@ -52,6 +55,8 @@ import { playSound } from "../shared/services/sfx";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TeamComponent {
+  /** The member whose sheet it opens on (none: the team's cards). */
+  readonly start = input<string | null>(null);
   readonly closed = output<void>();
 
   private readonly db = loadDatabase();
@@ -90,6 +95,13 @@ export class TeamComponent {
 
   constructor() {
     inject(EscapeService).whileAlive(() => this.closed.emit());
+    // (opened on a member chosen in the menu: straight to its sheet)
+    effect(() => {
+      const id = this.start();
+      if (id) {
+        untracked(() => this.open(id));
+      }
+    });
   }
 
   protected open(id: string): void {

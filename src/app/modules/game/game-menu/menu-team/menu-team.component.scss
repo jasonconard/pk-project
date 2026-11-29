@@ -1,0 +1,185 @@
+@use '../../../../core/pixel';
+
+/* The menu's Équipe page: one card per member, the free places after them. */
+
+:host {
+  display: block;
+}
+
+.members {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+/* The cards come one after the other */
+li {
+  animation: card-in 200ms steps(4) both;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+
+@keyframes card-in {
+  from {
+    translate: 0 10px;
+    opacity: 0;
+  }
+}
+
+.member {
+  @include pixel.panel;
+
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5px 12px;
+  align-items: center;
+  padding: 10px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover, &:focus-visible {
+    outline: none;
+    border-color: pixel.$text-gold;
+    translate: 0 -2px;
+  }
+}
+
+/* A phone held upright: the portrait on the left over the card's height, the rest beside it */
+.head {
+  display: contents;
+}
+
+.portrait {
+  grid-row: 1 / span 4;
+  width: 80px;
+  height: 80px;
+  border: 2px solid pixel.$gold-dark;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.names {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 2px 8px;
+
+  strong {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  /* (numbers are never bold: the pixel font's bold 2 and 3 read as 8) */
+  .level {
+    font-size: 14px;
+    color: pixel.$text-gold;
+  }
+
+  .how {
+    grid-column: 1 / -1;
+    font-size: 13px;
+    color: #5fd68a;
+
+    &.bad {
+      color: #ff9a8a;
+    }
+  }
+}
+
+.gauge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+
+  .name {
+    color: #b9c0d8;
+  }
+
+  .track {
+    flex: 1;
+    height: 8px;
+    background: pixel.$ink;
+  }
+
+  .fill {
+    display: block;
+    height: 100%;
+
+    &.hp {
+      background: #5fd68a;
+    }
+
+    &.mp {
+      background: #5aa8ff;
+    }
+  }
+
+  .value {
+    min-width: 62px;
+    text-align: right;
+  }
+}
+
+.worn {
+  display: flex;
+  gap: 4px;
+
+  img {
+    width: 20px;
+    height: 20px;
+    image-rendering: pixelated;
+  }
+}
+
+.free {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #141a2c;
+  color: #6a7396;
+  font-size: 14px;
+}
+
+/* Landscape and computers: the members side by side, the portrait over the gauges */
+@media (min-width: 700px), (orientation: landscape) {
+  .members {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .member {
+    grid-template-columns: 1fr;
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .portrait {
+    width: 72px;
+    height: 72px;
+  }
+
+  .names {
+    flex: 1;
+    grid-template-columns: 1fr;
+  }
+
+  .free {
+    min-height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  li {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}

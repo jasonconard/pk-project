@@ -1,0 +1,53 @@
+<ul class="members">
+  @for (m of cards; track m.c.id; let i = $index) {
+    <li [style.--i]="i">
+      <button
+        type="button"
+        class="member"
+        [attr.aria-label]="'Fiche de ' + m.c.name"
+        (click)="member.emit(m.c.id)"
+      >
+        <span class="head">
+          @if (m.c.portrait ?? m.c.icon; as pic) {
+            <img class="portrait" [src]="pic" alt="" />
+          }
+          <span class="names">
+            <strong>{{ m.c.name }}</strong>
+            <span class="level">Niv. {{ m.level }}</span>
+            @if (m.down) {
+              <span class="how bad">— K.-O. —</span>
+            } @else if (m.states) {
+              <span class="how bad">— {{ m.states }} —</span>
+            } @else {
+              <span class="how">— En forme —</span>
+            }
+          </span>
+        </span>
+        <span class="gauge">
+          <span class="name">PV</span>
+          <span class="track"
+            ><span class="fill hp" [style.width.%]="m.hpPercent"></span
+          ></span>
+          <span class="value">{{ m.hp }} / {{ m.hpMax }}</span>
+        </span>
+        <span class="gauge">
+          <span class="name">PM</span>
+          <span class="track"
+            ><span class="fill mp" [style.width.%]="m.mpPercent"></span
+          ></span>
+          <span class="value">{{ m.mp }} / {{ m.mpMax }}</span>
+        </span>
+        @if (m.worn.length) {
+          <span class="worn">
+            @for (w of m.worn; track w.slot) {
+              <img [src]="w.item!.icon" [alt]="w.item!.name" />
+            }
+          </span>
+        }
+      </button>
+    </li>
+  }
+  @for (f of free; track f) {
+    <li class="free" [style.--i]="cards.length + f">Place libre</li>
+  }
+</ul>

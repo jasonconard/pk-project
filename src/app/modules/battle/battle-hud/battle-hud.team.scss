@@ -1,6 +1,6 @@
-@use '../pixel';
+@use '../../../core/pixel';
 
-/* The fight's interface: the team's cards, 4 places (slate panels with a gold trim, see battle/_pixel.scss). */
+/* The fight's interface: the team's cards, 4 places (slate panels with a gold trim, see core/_pixel.scss). */
 
 .team {
   position: absolute;

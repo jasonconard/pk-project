@@ -17,7 +17,6 @@ import {
   LucideSparkles,
   LucideVolume2,
   LucideVolumeX,
-  LucideX,
 } from "@lucide/angular";
 import {
   hapticsEnabled,
@@ -25,14 +24,12 @@ import {
   setHapticsEnabled,
 } from "../../../core/shared/haptics";
 import { CoreService } from "../../../core/shared/service/core.service";
-import { captureMenuKeys } from "../shared/menu-keys";
 import { QUALITY_CHOICES, QualityMode } from "../shared/model/Quality";
 import { GameService } from "../shared/services/game.service";
 
 /**
- * The game's settings (Menu → Paramètres): full screen, the sounds' and the music's volume, the graphics quality
- * (with the retro rendering, the camera's glide, the vibrations), what's new. A sheet from the bottom on phones in
- * portrait, a panel on the right otherwise.
+ * The menu's Paramètres page (design/main-view.pen, Menu RPG · Paramètres): full screen, the sounds' and the music's
+ * volume, the graphics quality (with the retro rendering, the camera's glide, the vibrations), what's new.
  */
 @Component({
   selector: "game-settings",
@@ -46,7 +43,6 @@ import { GameService } from "../shared/services/game.service";
     LucideSparkles,
     LucideVolume2,
     LucideVolumeX,
-    LucideX,
   ],
   templateUrl: "./game-settings.component.html",
   styleUrl: "./game-settings.component.scss",
@@ -58,8 +54,7 @@ export class GameSettingsComponent {
 
   /** Installed version (package.json). */
   readonly version = input.required<string>();
-  readonly closed = output<void>();
-  /** What's new: the settings close, the notes open. */
+  /** What's new: the notes open over the menu. */
   readonly releaseNotes = output<void>();
 
   protected readonly hud = this.gameService.hud;
@@ -85,10 +80,6 @@ export class GameSettingsComponent {
   protected readonly qualityOpen = signal(false);
   protected readonly hapticsSupported = hapticsSupported;
   protected readonly hapticsEnabled = hapticsEnabled;
-
-  constructor() {
-    captureMenuKeys(() => this.closed.emit());
-  }
 
   protected toggleFullScreen(): void {
     this.coreService.toggleFullScreen();

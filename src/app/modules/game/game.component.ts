@@ -58,7 +58,6 @@ import {
 } from "./shared/weather/Weather";
 import { DebugPanelComponent } from "./debug-panel/debug-panel.component";
 import { GameMenuComponent, MenuAction } from "./game-menu/game-menu.component";
-import { GameSettingsComponent } from "./game-settings/game-settings.component";
 import { GameSavesComponent } from "./game-saves/game-saves.component";
 import { AgendaComponent } from "./agenda/agenda.component";
 import { LinksComponent } from "./links/links.component";
@@ -80,7 +79,7 @@ import { MapControlsComponent } from "./map-controls/map-controls.component";
 import { EscapeService } from "../../core/shared/service/escape.service";
 import { CoreService } from "../../core/shared/service/core.service";
 import { SequenceService } from "./shared/services/sequence.service";
-import { LucideMenu, LucidePencilRuler } from "@lucide/angular";
+import { LucidePencilRuler } from "@lucide/angular";
 import { isTyping } from "../../core/shared/typing";
 
 import { TimeBannerComponent } from "./time-banner/time-banner.component";
@@ -119,7 +118,6 @@ import { ActionZone } from "./shared/model/action-zone";
     ReleaseNotesComponent,
     DebugPanelComponent,
     GameMenuComponent,
-    GameSettingsComponent,
     GameSavesComponent,
     VariablesTestComponent,
     BattleSimComponent,
@@ -137,7 +135,6 @@ import { ActionZone } from "./shared/model/action-zone";
     TestBannerComponent,
     GameCutsceneEditorComponent,
     DecimalPipe,
-    LucideMenu,
     LucidePencilRuler,
   ],
   templateUrl: "./game.component.html",
@@ -194,8 +191,12 @@ export class GameComponent {
   protected readonly editorPanel = signal<EditorPanel | null>(null);
   /** Game menu (button top right, or Escape; the editor's Réglages). */
   protected readonly menuOpen = signal(false);
-  /** Menu → Paramètres. */
-  protected readonly settingsOpen = signal(false);
+  /** The rubric the menu opens on (Paramètres from the debug panel). */
+  protected readonly menuStart = signal<MenuAction>("team");
+  /** The member whose sheet the team window opens on (chosen in the menu). */
+  protected readonly teamMember = signal<string | null>(null);
+  /** A window opened from the menu: closing it comes back to the menu. */
+  private backToMenu = false;
   /** The engine's debug panel, opened from the editor's bar. */
   protected readonly debugOpen = signal(false);
   /** Version of the game (package.json): tells if the installed app (PWA) is up to date. */
@@ -274,7 +275,6 @@ export class GameComponent {
     effect(() =>
       this.gameService.setHeld(
         this.menuOpen() ||
-          this.settingsOpen() ||
           this.savesOpen() ||
           this.agendaOpen() ||
           this.linksOpen() ||
@@ -327,7 +327,6 @@ export class GameComponent {
         !isGameCovered() &&
         this.playing() &&
         !this.menuOpen() &&
-        !this.settingsOpen() &&
         !this.debugOpen() &&
         !this.releaseNotes() &&
         !this.savesOpen() &&
@@ -343,6 +342,7 @@ export class GameComponent {
         !this.sequenceService.message() &&
         !isTyping(ev)
       ) {
+        this.menuStart.set("team");
         this.menuOpen.set(true);
       }
     };
@@ -482,29 +482,51 @@ export class GameComponent {
     this.battleSimOpen.set(true);
   }
 
-  /** An entry of the game's menu: the menu closes, its window opens. */
+  /** A rubric of the menu that has its own window: the window opens, and closing it comes back to the menu. */
   protected openEntry(action: MenuAction): void {
-    this.menuOpen.set(false);
-    const open: Record<MenuAction, WritableSignal<boolean>> = {
+    const open: Partial<Record<MenuAction, WritableSignal<boolean>>> = {
       team: this.teamOpen,
       bag: this.bagOpen,
       links: this.linksOpen,
       agenda: this.agendaOpen,
       plan: this.planOpen,
       saves: this.savesOpen,
-      settings: this.settingsOpen,
     };
-    open[action].set(true);
+    const window = open[action];
+    if (window) {
+      this.menuOpen.set(false);
+      this.backToMenu = true;
+      window.set(true);
+    }
   }
 
-  /** The game's settings, from its menu or from the debug panel. */
+  /** A member chosen in the menu: the team window, on its sheet. */
+  protected openMember(id: string): void {
+    this.teamMember.set(id);
+    this.openEntry("team");
+  }
+
+  /** A window of the menu closed: back to the menu if it came from there. */
+  protected closeWindow(window: WritableSignal<boolean>): void {
+    window.set(false);
+    this.teamMember.set(null);
+    if (this.backToMenu) {
+      this.backToMenu = false;
+      this.menuStart.set("team");
+      this.menuOpen.set(true);
+    }
+  }
+
+  /** The game's settings from the debug panel: the menu, on its Paramètres page. */
   protected openSettings(): void {
     this.debugOpen.set(false);
-    this.settingsOpen.set(true);
+    this.menuStart.set("settings");
+    this.menuOpen.set(true);
   }
 
+  /** The plan from the dungeon's mini-map. */
   protected openPlan(): void {
-    this.menuOpen.set(false);
+    this.backToMenu = false;
     this.planOpen.set(true);
   }
 
@@ -518,14 +540,8 @@ export class GameComponent {
     this.sequenceService.giftDone(gain);
   }
 
-  protected openSaves(): void {
-    this.menuOpen.set(false);
-    this.savesOpen.set(true);
-  }
-
   protected openReleaseNotes(event?: Event): void {
     (event?.currentTarget as HTMLElement | undefined)?.blur();
-    this.settingsOpen.set(false);
     this.releaseNotes.set(true);
   }
 
@@ -595,6 +611,7 @@ export class GameComponent {
   protected openMenu(event: Event): void {
     // The button must not keep the focus (Space / Enter would click it again instead of reaching the game)
     (event.currentTarget as HTMLElement).blur();
+    this.menuStart.set("team");
     this.menuOpen.set(true);
   }
 

@@ -1,3 +1,5 @@
+@use '../../core/pixel';
+
 :host {
   position: absolute;
   top: 0;
@@ -179,6 +181,44 @@
 
   .label, kbd {
     display: none;
+  }
+
+  // Menu: the game's own button, a slate and gold plaque (design/main-view.pen, Menu RPG · Écran de jeu)
+  &.menu {
+    @include pixel.panel;
+
+    height: 44px;
+    gap: 6px;
+    padding: 0 10px 2px 8px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: none;
+
+    img {
+      width: 20px;
+      height: 20px;
+      image-rendering: pixelated;
+    }
+
+    .label {
+      display: inline;
+    }
+
+    &:hover {
+      border-color: pixel.$text-gold;
+    }
+  }
+
+  // Créer: the engine's door, small and out of the game's theme
+  &.create {
+    align-self: center;
+    height: 34px;
+    min-width: 34px;
+    opacity: 0.85;
+
+    svg {
+      font-size: 16px;
+    }
   }
 
   kbd {

@@ -120,12 +120,13 @@
     </button>
     <button
       type="button"
-      class="hud-btn"
+      class="hud-btn menu"
       title="Menu (Échap)"
       [attr.aria-expanded]="menuOpen()"
       (click)="openMenu($event)"
     >
-      <svg lucideMenu></svg><span class="label">Menu</span><kbd>Échap</kbd>
+      <img src="assets/game/ui/bag.png" alt="" /><span class="label">Menu</span
+      ><kbd>Échap</kbd>
     </button>
   </div>
 }
@@ -189,15 +190,17 @@
   </div>
 }
 
-<!-- The game's menu and its settings: the player's own -->
+<!-- The game's menu, the whole screen: the player's own -->
 @if (menuOpen() && hud()) {
-  <game-menu (closed)="menuOpen.set(false)" (opened)="openEntry($event)" />
-}
-
-@if (settingsOpen()) {
-  <game-settings
+  <game-menu
+    animate.leave="anim-fade-out"
+    [start]="menuStart()"
+    [dateText]="dateText()"
+    [momentText]="momentText()"
     [version]="appVersion"
-    (closed)="settingsOpen.set(false)"
+    (closed)="menuOpen.set(false)"
+    (opened)="openEntry($event)"
+    (member)="openMember($event)"
     (releaseNotes)="openReleaseNotes()"
   />
 }
@@ -241,19 +244,19 @@
 <game-test-banner />
 
 @if (linksOpen()) {
-  <game-links (closed)="linksOpen.set(false)" />
+  <game-links (closed)="closeWindow(linksOpen)" />
 }
 
 @if (bagOpen()) {
-  <game-bag (closed)="bagOpen.set(false)" />
+  <game-bag (closed)="closeWindow(bagOpen)" />
 }
 
 @if (teamOpen()) {
-  <game-team (closed)="teamOpen.set(false)" />
+  <game-team [start]="teamMember()" (closed)="closeWindow(teamOpen)" />
 }
 
 @if (planOpen() && hud()?.mapHelper; as mapHelper) {
-  <game-map-plan [mapHelper]="mapHelper" (closed)="planOpen.set(false)" />
+  <game-map-plan [mapHelper]="mapHelper" (closed)="closeWindow(planOpen)" />
 }
 
 @if (farm.plantAsk()) {
@@ -279,13 +282,13 @@
 <game-link-toast />
 
 @if (agendaOpen()) {
-  <game-agenda (closed)="agendaOpen.set(false)" />
+  <game-agenda (closed)="closeWindow(agendaOpen)" />
 }
 
 @if (savesOpen()) {
   <game-saves
     [version]="appVersion"
-    (closed)="savesOpen.set(false)"
+    (closed)="closeWindow(savesOpen)"
     (loaded)="savesOpen.set(false)"
   />
 }

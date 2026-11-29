@@ -1,95 +1,122 @@
-import { ChangeDetectionStrategy, Component, output } from "@angular/core";
 import {
-  LucideBackpack,
-  LucideCalendarDays,
-  LucideDynamicIcon,
-  LucideHeartHandshake,
-  LucideIcon,
-  LucideMap,
-  LucideSave,
-  LucideSettings,
-  LucideUsers,
-  LucideX,
-} from "@lucide/angular";
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  input,
+  linkedSignal,
+  output,
+  signal,
+} from "@angular/core";
+import { currentParty } from "../../database-editor/shared/party";
+import { GameSettingsComponent } from "../game-settings/game-settings.component";
 import { captureMenuKeys } from "../shared/menu-keys";
+import { MenuTeamComponent } from "./menu-team/menu-team.component";
 
-/** What a menu entry opens. */
+/** A rubric of the menu. */
 export type MenuAction =
   "team" | "bag" | "links" | "agenda" | "plan" | "saves" | "settings";
 
-interface MenuEntry {
-  icon: LucideIcon;
-  label: string;
-  /** What it is, for the tooltip. */
-  hint: string;
+interface Rubric {
   action: MenuAction;
+  label: string;
+  /** Its picture (assets/game/ui/, drawn with PixelLab). */
+  icon: string;
+  /** The line of help at the bottom of its page. */
+  hint: string;
 }
 
-const ENTRIES: MenuEntry[] = [
+const RUBRICS: Rubric[] = [
   {
-    icon: LucideUsers,
-    label: "Équipe",
-    hint: "La fiche de chaque membre et son équipement",
     action: "team",
+    label: "Équipe",
+    icon: "team",
+    hint: "Toucher un membre : sa fiche",
   },
+  { action: "bag", label: "Sac", icon: "bag", hint: "" },
+  { action: "links", label: "Liens", icon: "links", hint: "" },
+  { action: "agenda", label: "Agenda", icon: "agenda", hint: "" },
+  { action: "plan", label: "Carte", icon: "map", hint: "" },
+  { action: "saves", label: "Sauver", icon: "save", hint: "" },
   {
-    icon: LucideBackpack,
-    label: "Sac",
-    hint: "Les objets portés",
-    action: "bag",
-  },
-  {
-    icon: LucideHeartHandshake,
-    label: "Liens",
-    hint: "Les liens noués et ce qu'ils apportent",
-    action: "links",
-  },
-  {
-    icon: LucideCalendarDays,
-    label: "Agenda",
-    hint: "Le calendrier et les jours à venir",
-    action: "agenda",
-  },
-  {
-    icon: LucideMap,
-    label: "Carte",
-    hint: "Le plan du lieu",
-    action: "plan",
-  },
-  {
-    icon: LucideSave,
-    label: "Sauver",
-    hint: "Les parties sauvegardées",
-    action: "saves",
-  },
-  {
-    icon: LucideSettings,
-    label: "Paramètres",
-    hint: "Plein écran, son, qualité graphique, nouveautés",
     action: "settings",
+    label: "Paramètres",
+    icon: "settings",
+    hint: "Réglages propres à cet appareil",
   },
 ];
 
+/** The rubrics that are a page of the menu; the others still open their own window (until they are redrawn). */
+const PAGES = new Set<MenuAction>(["team", "settings"]);
+
 /**
- * The game's menu (the Menu button, or Escape): the player's seven entries, nothing of the engine. Each one closes
- * the menu and opens its window (see game.component). A sheet from the bottom on phones in portrait, a panel on the
- * right otherwise.
+ * The game's menu (the Menu button, or Escape), like an RPG's (design/main-view.pen, Menu RPG): the whole screen, in
+ * the fight's slate and gold. At the top the seven rubrics as pictures, the open one framed in gold with its name on
+ * a gold label, the money and the date; the rubric's page under them, sliding in from the side it comes from; a line
+ * of help and Retour at the bottom. Left / right arrows change the rubric. Nothing of the engine is here.
  */
 @Component({
   selector: "game-menu",
-  imports: [LucideDynamicIcon, LucideX],
+  imports: [GameSettingsComponent, MenuTeamComponent],
   templateUrl: "./game-menu.component.html",
   styleUrl: "./game-menu.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GameMenuComponent {
-  readonly closed = output<void>();
-  /** An entry was chosen. */
-  readonly opened = output<MenuAction>();
+  /** The rubric it opens on. */
+  readonly start = input<MenuAction>("team");
+  /** « Lun. 1er printemps » and « Matin ». */
+  readonly dateText = input("");
+  readonly momentText = input("");
+  /** Installed version (package.json), for the settings. */
+  readonly version = input.required<string>();
 
-  protected readonly entries = ENTRIES;
+  readonly closed = output<void>();
+  /** A rubric that has its own window was chosen. */
+  readonly opened = output<MenuAction>();
+  /** A member of the team was chosen: its sheet. */
+  readonly member = output<string>();
+  readonly releaseNotes = output<void>();
+
+  protected readonly rubrics = RUBRICS;
+  protected readonly rubric = linkedSignal(() => this.start());
+  protected readonly current = computed(
+    () => RUBRICS.find((r) => r.action === this.rubric()) ?? RUBRICS[0]
+  );
+  /** The page comes from the right (a rubric further in the bar) or from the left. */
+  protected readonly back = signal(false);
+  protected readonly money = currentParty().money;
 
   constructor() {
     captureMenuKeys(() => this.closed.emit());
+    // Left / right: the rubric before / after (not while a slider has the keys)
+    const onKeyDown = (ev: KeyboardEvent) => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[ev.key];
+      if (!step || ev.target instanceof HTMLInputElement) {
+        return;
+      }
+      const pages = RUBRICS.filter((r) => PAGES.has(r.action));
+      const at = pages.findIndex((r) => r.action === this.rubric());
+      const next = pages[at + step];
+      if (next) {
+        this.pick(next.action);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown, true);
+    inject(DestroyRef).onDestroy(() =>
+      window.removeEventListener("keydown", onKeyDown, true)
+    );
+  }
+
+  /** A rubric of the bar: its page slides in, or its own window opens. */
+  protected pick(action: MenuAction): void {
+    if (!PAGES.has(action)) {
+      this.opened.emit(action);
+      return;
+    }
+    const order = (a: MenuAction) => RUBRICS.findIndex((r) => r.action === a);
+    this.back.set(order(action) < order(this.rubric()));
+    this.rubric.set(action);
   }
 }

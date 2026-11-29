@@ -1,5 +1,6 @@
 // The fight's pixel-art look (design/combat.pen, « interface pixel art »): slate panels with a gold trim, the pixel
-// font, pictures drawn with sharp pixels. Use: @use '../pixel'; then @include pixel.panel;
+// font, pictures drawn with sharp pixels. Shared by the fight and the game's own screens (menu, HUD). Use:
+// @use '<path>/core/pixel'; then @include pixel.panel;
 
 $slate: #1c2338;
 $gold: #d9b45a;

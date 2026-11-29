@@ -1,6 +1,6 @@
-@use '../pixel';
+@use '../../../core/pixel';
 
-/* The aimed fighter's window (slate panel with a gold trim, see battle/_pixel.scss). */
+/* The aimed fighter's window (slate panel with a gold trim, see core/_pixel.scss). */
 
 :host {
   @include pixel.panel;

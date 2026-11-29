@@ -1,157 +1,135 @@
-<div class="backdrop" (click)="closed.emit()"></div>
-<section
-  class="sheet"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="game-settings-title"
->
-  <span class="grip" aria-hidden="true"></span>
-  <header>
-    <h2 id="game-settings-title">Paramètres</h2>
-    <button
-      type="button"
-      class="close"
-      aria-label="Fermer"
-      title="Fermer (Échap)"
-      (click)="closed.emit()"
-    >
-      <svg lucideX></svg>
-    </button>
-  </header>
-
-  <div class="settings">
-    @if (fullScreenSupported) {
-      <button
-        type="button"
-        class="row"
-        role="switch"
-        [attr.aria-checked]="fullScreened()"
-        (click)="toggleFullScreen()"
-      >
-        @if (fullScreened()) {
-          <svg lucideMinimize class="row-icon"></svg>
-        } @else {
-          <svg lucideMaximize class="row-icon"></svg>
-        }
-        <span class="row-text"><b>Plein écran</b></span>
-        <span
-          class="toggle"
-          [class.on]="fullScreened()"
-          aria-hidden="true"
-        ></span>
-      </button>
-    }
+<div class="settings">
+  @if (fullScreenSupported) {
     <button
       type="button"
       class="row"
       role="switch"
-      [attr.aria-checked]="!soundMuted()"
-      (click)="toggleMute()"
+      [attr.aria-checked]="fullScreened()"
+      (click)="toggleFullScreen()"
     >
-      @if (soundMuted()) {
-        <svg lucideVolumeX class="row-icon"></svg>
+      @if (fullScreened()) {
+        <svg lucideMinimize class="row-icon"></svg>
       } @else {
-        <svg lucideVolume2 class="row-icon"></svg>
+        <svg lucideMaximize class="row-icon"></svg>
       }
-      <span class="row-text">
-        <b>Son</b>
-        <small>{{ soundMuted() ? "Coupé" : soundPercent() + " %" }}</small>
-      </span>
-      <span class="toggle" [class.on]="!soundMuted()" aria-hidden="true"></span>
+      <span class="row-text"><b>Plein écran</b></span>
+      <span
+        class="toggle"
+        [class.on]="fullScreened()"
+        aria-hidden="true"
+      ></span>
     </button>
-    <label class="volume">
-      <span>Bruitages</span>
-      <input
-        type="range"
-        min="0"
-        max="100"
-        step="5"
-        aria-label="Volume des bruitages"
-        [value]="soundPercent()"
-        (input)="setSoundVolume($event)"
-      />
-      <output>{{ soundPercent() }} %</output>
-    </label>
-    <label class="volume">
-      <span><svg lucideMusic></svg> Musique</span>
-      <input
-        type="range"
-        min="0"
-        max="100"
-        step="5"
-        aria-label="Volume de la musique"
-        [value]="musicPercent()"
-        (input)="setMusicVolume($event)"
-      />
-      <output>{{ musicPercent() }} %</output>
-    </label>
-    <button
-      type="button"
-      class="row"
-      [attr.aria-expanded]="qualityOpen()"
-      (click)="qualityOpen.set(!qualityOpen())"
-    >
-      <svg lucideGauge class="row-icon"></svg>
-      <span class="row-text">
-        <b>Qualité graphique</b>
-        <small>{{ qualityLabel() }}</small>
-      </span>
-      @if (qualityOpen()) {
-        <svg lucideChevronDown class="chevron"></svg>
-      } @else {
-        <svg lucideChevronRight class="chevron"></svg>
-      }
-    </button>
+  }
+  <button
+    type="button"
+    class="row"
+    role="switch"
+    [attr.aria-checked]="!soundMuted()"
+    (click)="toggleMute()"
+  >
+    @if (soundMuted()) {
+      <svg lucideVolumeX class="row-icon"></svg>
+    } @else {
+      <svg lucideVolume2 class="row-icon"></svg>
+    }
+    <span class="row-text">
+      <b>Son</b>
+      <small>{{ soundMuted() ? "Coupé" : soundPercent() + " %" }}</small>
+    </span>
+    <span class="toggle" [class.on]="!soundMuted()" aria-hidden="true"></span>
+  </button>
+  <label class="volume">
+    <span>Bruitages</span>
+    <input
+      type="range"
+      min="0"
+      max="100"
+      step="5"
+      aria-label="Volume des bruitages"
+      [value]="soundPercent()"
+      (input)="setSoundVolume($event)"
+    />
+    <output>{{ soundPercent() }} %</output>
+  </label>
+  <label class="volume">
+    <span><svg lucideMusic></svg> Musique</span>
+    <input
+      type="range"
+      min="0"
+      max="100"
+      step="5"
+      aria-label="Volume de la musique"
+      [value]="musicPercent()"
+      (input)="setMusicVolume($event)"
+    />
+    <output>{{ musicPercent() }} %</output>
+  </label>
+  <button
+    type="button"
+    class="row"
+    [attr.aria-expanded]="qualityOpen()"
+    (click)="qualityOpen.set(!qualityOpen())"
+  >
+    <svg lucideGauge class="row-icon"></svg>
+    <span class="row-text">
+      <b>Qualité graphique</b>
+      <small>{{ qualityLabel() }}</small>
+    </span>
     @if (qualityOpen()) {
-      <div class="quality">
-        <div role="radiogroup" aria-label="Qualité">
-          @for (q of qualityChoices; track q.mode) {
-            <button
-              type="button"
-              role="radio"
-              [attr.aria-checked]="quality() === q.mode"
-              (click)="setQuality(q.mode)"
-            >
-              <b>{{ q.label }}</b>
-              <small>{{ q.hint }}</small>
-            </button>
-          }
-        </div>
-        <label class="check">
-          <input
-            type="checkbox"
-            [checked]="retro()"
-            (change)="setRetro($event)"
-          />
-          Rendu rétro : de gros pixels, comme sur une console portable
-        </label>
-        <label class="check">
-          <input
-            type="checkbox"
-            [checked]="smoothCamera()"
-            (change)="setSmoothCamera($event)"
-          />
-          Caméra glissante : elle suit le joueur avec un léger retard (décochée
-          : collée au joueur)
-        </label>
-        @if (hapticsSupported) {
-          <label class="check">
-            <input
-              type="checkbox"
-              [checked]="hapticsEnabled()"
-              (change)="setHaptics($event)"
-            />
-            Vibrations
-          </label>
+      <svg lucideChevronDown class="chevron"></svg>
+    } @else {
+      <svg lucideChevronRight class="chevron"></svg>
+    }
+  </button>
+  @if (qualityOpen()) {
+    <div class="quality">
+      <div role="radiogroup" aria-label="Qualité">
+        @for (q of qualityChoices; track q.mode) {
+          <button
+            type="button"
+            role="radio"
+            [attr.aria-checked]="quality() === q.mode"
+            (click)="setQuality(q.mode)"
+          >
+            <b>{{ q.label }}</b>
+            <small>{{ q.hint }}</small>
+          </button>
         }
       </div>
-    }
-    <button type="button" class="row" (click)="releaseNotes.emit()">
-      <svg lucideSparkles class="row-icon"></svg>
-      <span class="row-text"
-        ><b>Nouveautés</b><small>v{{ version() }}</small></span
-      >
-      <svg lucideChevronRight class="chevron"></svg>
-    </button>
-  </div>
-</section>
+      <label class="check">
+        <input
+          type="checkbox"
+          [checked]="retro()"
+          (change)="setRetro($event)"
+        />
+        Rendu rétro : de gros pixels, comme sur une console portable
+      </label>
+      <label class="check">
+        <input
+          type="checkbox"
+          [checked]="smoothCamera()"
+          (change)="setSmoothCamera($event)"
+        />
+        Caméra glissante : elle suit le joueur avec un léger retard (décochée :
+        collée au joueur)
+      </label>
+      @if (hapticsSupported) {
+        <label class="check">
+          <input
+            type="checkbox"
+            [checked]="hapticsEnabled()"
+            (change)="setHaptics($event)"
+          />
+          Vibrations
+        </label>
+      }
+    </div>
+  }
+  <button type="button" class="row" (click)="releaseNotes.emit()">
+    <svg lucideSparkles class="row-icon"></svg>
+    <span class="row-text"
+      ><b>Nouveautés</b><small>v{{ version() }}</small></span
+    >
+    <svg lucideChevronRight class="chevron"></svg>
+  </button>
+</div>
