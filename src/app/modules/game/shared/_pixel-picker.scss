@@ -1,0 +1,219 @@
+@use '../../../core/pixel';
+
+// A small choice asked by the game over the map (a gift to offer, a seed to plant), in the game's slate and gold: a
+// panel at the bottom of the screen on a phone, in the middle elsewhere, its title on a gold label astride its top
+// edge. Use: @use '../shared/pixel-picker'; with .backdrop, .dialog (header h2 + .close), .list of .line, .empty,
+// .foot, footer button.
+
+:host {
+  --inset: #141a2c;
+  --line: #2f3a5c;
+  --soft: #b9c0d8;
+
+  @include pixel.font;
+
+  position: absolute;
+  inset: 0;
+  z-index: 2000;
+  color: pixel.$text;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: #0a0c1899;
+  animation: picker-veil 200ms ease-out;
+}
+
+@keyframes picker-veil {
+  from {
+    opacity: 0;
+  }
+}
+
+.dialog {
+  @include pixel.panel;
+
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100dvh - 60px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 26px 12px 12px;
+  animation: picker-in 200ms steps(4) both;
+}
+
+@keyframes picker-in {
+  from {
+    translate: -50% calc(-50% + 12px);
+    opacity: 0;
+  }
+}
+
+header {
+  h2 {
+    position: absolute;
+    left: 12px;
+    top: 0;
+    translate: 0 -55%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 2px 12px 4px;
+    border: 3px solid pixel.$ink;
+    background: pixel.$gold;
+    box-shadow: inset 0 0 0 2px pixel.$text-gold, 0 3px 0 #0e122099;
+    color: pixel.$ink;
+    font-size: 17px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    svg {
+      width: 15px;
+      height: 15px;
+    }
+  }
+}
+
+.close {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--line);
+  font-size: 16px;
+
+  &:hover {
+    background: #3d4a70;
+  }
+}
+
+.list {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 8px;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 7px;
+  background: var(--inset);
+  text-align: left;
+  font-size: 16px;
+
+  &:hover:not(:disabled) {
+    background: #2a3554;
+    box-shadow: inset 3px 0 0 pixel.$gold;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  img, .icon {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    image-rendering: pixelated;
+  }
+
+  > svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    color: var(--soft);
+  }
+
+  .texts {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+
+    b {
+      font-weight: 400;
+    }
+
+    small {
+      font-size: 12px;
+      color: var(--soft);
+    }
+  }
+
+  /* (numbers are never bold: the pixel font's bold 2 and 3 read as 8) */
+  .count {
+    flex: none;
+    font-size: 15px;
+    color: pixel.$text-gold;
+  }
+}
+
+.empty, .foot {
+  margin: 0;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.empty {
+  padding: 10px 4px;
+  text-align: center;
+}
+
+footer button {
+  width: 100%;
+  padding: 8px 12px 10px;
+  background: var(--line);
+  font-size: 15px;
+
+  &:hover {
+    background: #3d4a70;
+  }
+}
+
+/* A phone held upright: at the bottom of the screen */
+@media (max-width: 599px) {
+  .dialog {
+    top: auto;
+    bottom: calc(12px + var(--safe-bottom, 0px));
+    translate: -50% 0;
+    animation-name: picker-up;
+  }
+}
+
+@keyframes picker-up {
+  from {
+    translate: -50% 16px;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop, .dialog {
+    animation-duration: 1ms;
+  }
+}

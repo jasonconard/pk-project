@@ -44,7 +44,7 @@ import { GameService } from "../shared/services/game.service";
         @for (g of gifts(); track g.id) {
           <button
             type="button"
-            class="gift"
+            class="line"
             (click)="give(g.id)">
             @if (g.icon) {
               <img
@@ -53,8 +53,10 @@ import { GameService } from "../shared/services/game.service";
             } @else {
               <svg lucideGift></svg>
             }
-            <span>{{ g.name }}</span>
-            <small>×{{ g.count }}</small>
+            <span class="texts"
+              ><b>{{ g.name }}</b></span
+            >
+            <span class="count">× {{ g.count }}</span>
           </button>
         } @empty {
           <p class="empty">

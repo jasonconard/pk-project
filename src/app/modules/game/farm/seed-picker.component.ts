@@ -27,11 +27,10 @@ import { gameCalendar } from "../shared/model/game-calendar";
       class="backdrop"
       (click)="done.emit(null)"></div>
     <section
-      class="dialog sheet"
+      class="dialog"
       role="dialog"
       aria-modal="true"
       aria-labelledby="seed-title">
-      <div class="grip"></div>
       <header>
         <h2 id="seed-title"><svg lucideSprout></svg> Planter quoi ?</h2>
         <button
@@ -46,24 +45,21 @@ import { gameCalendar } from "../shared/model/game-calendar";
         @for (s of seeds(); track s.id) {
           <button
             type="button"
-            class="seed"
-            [class.off]="!s.season"
+            class="line"
             [disabled]="!s.season"
             (click)="done.emit(s.id)">
-            <span class="icon">
-              @if (s.icon) {
-                <img
-                  [src]="s.icon"
-                  alt="" />
-              } @else {
-                <svg lucideSprout></svg>
-              }
-            </span>
+            @if (s.icon) {
+              <img
+                [src]="s.icon"
+                alt="" />
+            } @else {
+              <svg lucideSprout></svg>
+            }
             <span class="texts">
               <b>{{ s.name }}</b>
               <small [class.warn]="!s.season">{{ s.sub }}</small>
             </span>
-            <span class="count">×{{ s.count }}</span>
+            <span class="count">× {{ s.count }}</span>
           </button>
         } @empty {
           <p class="empty">

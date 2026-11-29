@@ -20,6 +20,7 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
     </div>
   `,
   styles: `
+    /* A slate and gold plaque, like the rest of the game (core/_pixel.scss) */
     .toast {
       position: fixed;
       top: calc(76px + var(--safe-top, 0px));
@@ -29,21 +30,21 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 10px 16px 10px 10px;
-      border-radius: 16px;
-      background: rgba(34, 35, 42, 0.95);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
-      color: white;
+      padding: 6px 14px 8px 8px;
+      border: 3px solid #d9b45a;
+      background: #1c2338;
+      box-shadow:
+        inset 0 0 0 2px #8a6a2c,
+        0 3px 0 #0e122099;
+      color: #f3ecd6;
+      font-family: "Pixelify Sans", Roboto, sans-serif;
+      white-space: nowrap;
       pointer-events: none;
     }
 
     img {
-      width: 40px;
-      height: 40px;
-      padding: 4px;
-      box-sizing: border-box;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.07);
+      width: 36px;
+      height: 36px;
       image-rendering: pixelated;
     }
 
@@ -52,24 +53,32 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
       flex-direction: column;
     }
 
+    /* (it may hold a number: never bold) */
     b {
-      font-size: 16px;
-      color: #7fd16b;
+      font-size: 17px;
+      font-weight: 500;
+      color: #5fd68a;
     }
 
     small {
-      font-size: 11px;
-      color: #b8bbc8;
+      font-size: 12px;
+      color: #b9c0d8;
     }
 
     .toast-in {
-      animation: toast-in 220ms ease-out;
+      animation: toast-in 200ms steps(4);
     }
 
     @keyframes toast-in {
       from {
         opacity: 0;
         translate: -50% -12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toast-in {
+        animation-duration: 1ms;
       }
     }
   `,

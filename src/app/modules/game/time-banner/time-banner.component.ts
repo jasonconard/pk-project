@@ -66,6 +66,7 @@ const SHOWN_MS = 3200;
     }
   `,
   styles: `
+    /* A slate band across the screen between two gold lines, like the rest of the game (core/_pixel.scss) */
     :host {
       position: absolute;
       left: 0;
@@ -79,15 +80,14 @@ const SHOWN_MS = 3200;
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      padding: 14px 0 16px;
-      background: linear-gradient(
-        90deg,
-        #1a1d3000,
-        #1a1d30d9 18%,
-        #1a1d30d9 82%,
-        #1a1d3000
-      );
-      color: #fff;
+      padding: 12px 0 14px;
+      border-block: 3px solid #d9b45a;
+      background: #1c2338e6;
+      box-shadow:
+        inset 0 2px 0 #8a6a2c,
+        inset 0 -2px 0 #8a6a2c;
+      color: #f3ecd6;
+      font-family: "Pixelify Sans", Roboto, sans-serif;
       text-align: center;
     }
     p {
@@ -97,47 +97,57 @@ const SHOWN_MS = 3200;
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 700;
-      letter-spacing: 0.02em;
+      color: #ffe9a8;
       svg {
         width: 22px;
         height: 22px;
-        color: #ffb04a;
+        color: #d9b45a;
       }
     }
+    /* (it holds the day's number: never bold) */
     .date {
-      font-size: 13px;
-      opacity: 0.75;
+      font-size: 14px;
+      color: #b9c0d8;
     }
     .moments {
       display: flex;
       gap: 4px;
       padding-top: 6px;
       span {
-        padding: 3px 8px;
-        border-radius: 10px;
-        background: #ffffff1f;
-        font-size: 11px;
-        opacity: 0.75;
+        padding: 2px 8px 4px;
+        background: #141a2c;
+        font-size: 12px;
+        color: #b9c0d8;
       }
       .on {
-        background: #ffb04a;
-        color: #1b1408;
+        background: #d9b45a;
+        color: #0e1220;
         font-weight: 700;
-        opacity: 1;
       }
     }
+    /* It opens from its middle line, in a few steps, and closes the same way */
     .banner-in {
-      animation: in 0.5s ease-out;
+      animation: in 0.4s steps(6) both;
     }
     .banner-out {
-      animation: in 0.6s ease-in reverse;
+      animation: in 0.4s steps(6) reverse both;
     }
     @keyframes in {
       from {
-        opacity: 0;
-        transform: translateY(-8px);
+        clip-path: inset(50% 0 50% 0);
+        opacity: 0.5;
+      }
+      to {
+        clip-path: inset(0);
+        opacity: 1;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .banner-in,
+      .banner-out {
+        animation-duration: 1ms;
       }
     }
   `,

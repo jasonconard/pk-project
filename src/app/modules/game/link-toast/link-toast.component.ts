@@ -64,6 +64,7 @@ const SHOWN_MS = 3800;
     }
   `,
   styles: `
+    /* A slate and gold card, like the rest of the game (core/_pixel.scss); the link's own colour is its pink */
     :host {
       position: absolute;
       left: 50%;
@@ -77,11 +78,14 @@ const SHOWN_MS = 3800;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding: 14px 16px;
-      border-radius: 18px;
-      border: 1.5px solid #ff6a8a;
-      background: #1b1c22f2;
-      color: #fff;
+      padding: 10px 12px 12px;
+      border: 3px solid #d9b45a;
+      background: #1c2338;
+      box-shadow:
+        inset 0 0 0 2px #8a6a2c,
+        0 3px 0 #0e122099;
+      color: #f3ecd6;
+      font-family: "Pixelify Sans", Roboto, sans-serif;
     }
     .head {
       display: flex;
@@ -90,9 +94,9 @@ const SHOWN_MS = 3800;
       img {
         width: 52px;
         height: 52px;
-        border-radius: 12px;
+        border: 2px solid #8a6a2c;
+        object-fit: cover;
         image-rendering: pixelated;
-        background: #2a2b33;
       }
     }
     .texts {
@@ -100,54 +104,57 @@ const SHOWN_MS = 3800;
       flex-direction: column;
       gap: 2px;
       b {
-        font-size: 16px;
+        font-size: 17px;
+        font-weight: 700;
       }
     }
+    /* (numbers are never bold: the pixel font's bold 2 and 3 read as 8) */
     .levels {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 13px;
-      color: #ffffffb3;
+      font-size: 14px;
+      color: #b9c0d8;
       svg {
         width: 13px;
         height: 13px;
       }
       svg:first-child {
-        color: #ff6a8a;
+        color: #ff7a90;
+        fill: #ff7a90;
       }
       strong {
-        color: #ff9ab0;
-        font-size: 15px;
+        color: #ffe9a8;
+        font-size: 16px;
+        font-weight: 500;
+        animation: level 0.5s steps(2, jump-none) 4;
       }
     }
     .bar {
       height: 8px;
-      border-radius: 4px;
       overflow: hidden;
-      background: #ffffff1a;
+      background: #0e1220;
       i {
         display: block;
         height: 100%;
-        background: #ff6a8a;
-        transition: width 0.8s ease-out;
+        background: #ff7a90;
+        transition: width 0.8s steps(8);
       }
     }
     small {
-      font-size: 12px;
-      color: #ffffffb3;
+      font-size: 13px;
+      color: #b9c0d8;
     }
     .gained {
       display: flex;
       align-items: center;
       gap: 8px;
       margin: 0;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: #ffb04a26;
-      color: #ffb04a;
-      font-size: 13px;
-      font-weight: 600;
+      padding: 6px 10px 8px;
+      background: #141a2c;
+      box-shadow: inset 3px 0 0 #d9b45a;
+      color: #ffe9a8;
+      font-size: 14px;
       svg {
         width: 14px;
         height: 14px;
@@ -155,15 +162,28 @@ const SHOWN_MS = 3800;
       }
     }
     .toast-in {
-      animation: toast 0.35s ease-out;
+      animation: toast 0.25s steps(4);
     }
     .toast-out {
-      animation: toast 0.4s ease-in reverse;
+      animation: toast 0.3s steps(4) reverse;
     }
     @keyframes toast {
       from {
         opacity: 0;
         transform: translateY(12px);
+      }
+    }
+    @keyframes level {
+      50% {
+        color: #fff;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .toast-in,
+      .toast-out,
+      .levels strong {
+        animation-duration: 1ms;
+        animation-iteration-count: 1;
       }
     }
   `,
