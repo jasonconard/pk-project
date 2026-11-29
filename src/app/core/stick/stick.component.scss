@@ -1,4 +1,12 @@
+@use '../pixel';
+
+/* The stick under the thumb, in the game's slate and gold: an eight-sided plate (a circle drawn in pixels), the thumb
+   a smaller gold one. */
+
 :host {
+  // An octagon: the corners cut at 29 %
+  --octagon: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%);
+
   position: absolute;
   left: 0;
   top: 0;
@@ -7,25 +15,38 @@
   z-index: 15;
   pointer-events: none;
 }
+
 .stick-circle {
-  border-radius: 50%;
   position: absolute;
   display: flex;
   justify-content: center;
   align-items: center;
+  clip-path: var(--octagon);
+  background: #{pixel.$gold}cc;
 
-  background: radial-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.3));
-  box-shadow: 0 0 2px rgba(255, 255, 255, 0.4);
+  // (the plate inside its gold edge)
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    clip-path: var(--octagon);
+    background: #1c2338b3;
+  }
 
   .stick-current {
     position: absolute;
-    width: 80px;
-    height: 80px;
-    transform: translate3d(-40px, -40px, 0);
-    background: white;
-    border-radius: 50%;
+    width: 64px;
+    height: 64px;
+    transform: translate3d(-32px, -32px, 0);
+    clip-path: var(--octagon);
+    background: pixel.$gold;
 
-    background: radial-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.4));
-    box-shadow: 0 0 2px rgba(255, 255, 255, 0.5);
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      clip-path: var(--octagon);
+      background: pixel.$text-gold;
+    }
   }
 }

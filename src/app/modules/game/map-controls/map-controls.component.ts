@@ -19,7 +19,6 @@ import {
   LucideSprout,
   LucideDroplets,
   LucideWheat,
-  LucideFootprints,
   LucideIcon,
   LucideMessageCircle,
 } from "@lucide/angular";
@@ -54,7 +53,7 @@ type ControlButton = "run" | "action";
  */
 @Component({
   selector: "game-map-controls",
-  imports: [LucideDynamicIcon, LucideFootprints],
+  imports: [LucideDynamicIcon],
   templateUrl: "./map-controls.component.html",
   styleUrl: "./map-controls.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,

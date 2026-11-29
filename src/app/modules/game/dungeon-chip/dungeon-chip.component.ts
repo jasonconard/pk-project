@@ -40,15 +40,19 @@ import { DungeonService } from "../shared/services/dungeon.service";
       z-index: 40;
       pointer-events: none;
     }
+    /* A slate and gold plaque, like the clock over it (core/_pixel.scss) */
     .chip {
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: #140f1ecc;
-      color: #f3eefc;
+      padding: 4px 10px 6px;
+      border: 3px solid #d9b45a;
+      background: #1c2338;
+      box-shadow:
+        inset 0 0 0 2px #8a6a2c,
+        0 3px 0 #0e122099;
+      color: #f3ecd6;
       font:
-        13px/1.35 Roboto,
+        14px/1.35 "Pixelify Sans",
+        Roboto,
         sans-serif;
-      border: 1px solid #c58af066;
     }
     p {
       display: flex;
@@ -56,18 +60,23 @@ import { DungeonService } from "../shared/services/dungeon.service";
       gap: 5px;
       margin: 0;
     }
+    /* (numbers are never bold: the pixel font's bold 2 and 3 read as 8) */
+    b {
+      font-weight: 500;
+      color: #ffe9a8;
+    }
     .info {
-      color: #c9bfdc;
-      font-size: 12px;
+      color: #b9c0d8;
+      font-size: 13px;
     }
     svg {
       width: 13px;
       height: 13px;
-      color: #c58af0;
+      color: #d9b45a;
     }
     .info svg:last-of-type {
       margin-left: 6px;
-      color: #e8895a;
+      color: #ff9a8a;
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

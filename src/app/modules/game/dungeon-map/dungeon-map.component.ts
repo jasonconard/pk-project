@@ -47,9 +47,12 @@ const CELL = 6;
       height: 110px;
       padding: 0;
       overflow: hidden;
-      border: 1px solid #c58af066;
-      border-radius: 10px;
-      background: #0e1220d9;
+      /* (a slate and gold frame, like the clock and the dungeon's plaque) */
+      border: 3px solid #d9b45a;
+      background: #0e1220e6;
+      box-shadow:
+        inset 0 0 0 2px #8a6a2c,
+        0 3px 0 #0e122099;
       cursor: pointer;
     }
     canvas {
