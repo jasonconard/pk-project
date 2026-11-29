@@ -13,6 +13,15 @@ L'écran de jeu est en ardoise et or, comme l'interface de combat.
 - **Au clavier** : l'action possible s'affiche au-dessus du joueur, avec la touche **E** sur un carré doré.
 - **Dans un donjon** : le bandeau du donjon sous l'horloge et la mini-carte en haut à droite ont le même cadre.
 
+## Les dialogues et les messages
+
+Un message du jeu (action d'événement « Message », voir [09](09-evenements.md)) s'affiche en bas de l'écran, dans une boîte ardoise et or.
+
+- **Qui parle** : son portrait à gauche, son nom sur une étiquette dorée à cheval sur le bord du haut.
+- **Le texte s'écrit lettre par lettre.** Un toucher ou une touche l'affiche d'un coup ; un second passe au message suivant. Une petite flèche dorée clignote quand on peut passer.
+- **Les choix** arrivent à droite, au-dessus de la boîte, une fois la question écrite. Le choix visé est doré, avec une flèche ; les flèches haut et bas changent de choix, la touche d'action valide, ou on le touche.
+- Avec le réglage « réduire les animations » de l'appareil, le texte s'affiche d'un coup.
+
 ## Le menu du jeu
 
 Le menu prend **tout l'écran**, comme dans un RPG.
@@ -70,8 +79,9 @@ Un outil qui essaie le jeu (combat simulé, donjon, variables, test) quitte l'é
 - `core/_pixel.scss` : le thème ardoise et or (police, panneau), commun au combat et au jeu. Chiffres jamais en gras.
 - `assets/game/ui/` : les icônes des rubriques, dessinées avec PixelLab.
 - `game/debug-panel/` : le Debug, avec `game/shared/_menu-sheet.scss` ; `game/shared/menu-keys.ts` : le clavier pris par un menu ouvert.
+- `core/message/` : les dialogues et messages (le texte lettre par lettre, les choix).
 - `weather-panel` avec `gameMode` : l'horloge seule, sans outils ni raccourcis.
 
 ## À venir
 
-Hors du menu, il reste à passer en pixel art : la boutique, les dialogues et les messages, les bandeaux et les toasts, le choix d'un cadeau et des graines, et le bandeau « Le soir tombe ».
+Hors du menu, il reste à passer en pixel art : la boutique, le choix d'un cadeau et des graines, les toasts (lien, récolte) et le bandeau « Le soir tombe ».

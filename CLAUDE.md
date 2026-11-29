@@ -30,7 +30,7 @@ Mobile-first (portrait + landscape), also desktop. Shipped as a PWA (GitHub Page
   `cachedFromStorage`… use it rather than `localStorage`), `text.ts` (`nameKey`, `searchKey` without accents), `omit.ts`. `shared/service/`: `core.service` (fullscreen…), `escape.service` (Escape /
   browser back / Android back close the last opened layer — register every closable layer there), `key`, `touch`,
   `gamepad`. `shared/app-visibility.ts` (`setGameCovered`/`isGameCovered`/`isGameAsleep`: game loops, sounds and
-  input listeners must respect it). `stick`, `message`, `update-prompt` (GitHub release check, live update).
+  input listeners must respect it). `stick`, `message` (the game's dialogues: slate and gold box, text written letter by letter, choices), `update-prompt` (GitHub release check, live update).
 - `modules/game/`: `game.component` (main view, game mode / edit mode, editor panels opened over the game via
   `editorPanel` + `@defer`). UI pieces: `editor-bar` (edit UI; `layout` signal, `editor-bar.wide.scss` for
   landscape/desktop, `editor-bar.selection.scss` the selected object's sheet), `game-menu`, `map-controls`, `map-manager` (the maps in sections by kind or made by hand, `SceneMap.section`; a map's settings; `map-manager.settings.scss`), `weather-panel`, `weather-catalog`,
